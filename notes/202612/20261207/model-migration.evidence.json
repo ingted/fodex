@@ -1,0 +1,2629 @@
+{
+  "phase": "source-checkpoint-rn-stopped",
+  "capturedUtc": "2026-12-07T07:07:31.3626067+00:00",
+  "baseline": "d985c54",
+  "branch": "20261114.PTC_Line_V3.2",
+  "headAtCapture": "4ac0e079fde949a915f55b985bc0d60bd0d263b8",
+  "sources": [
+    {
+      "path": "Fodex.Line.V4.Tests/LineV4LiveTests.fsx",
+      "sha256": "34DF1FECDC0B88562E021B5EE430D2864A1142B6AF5CF44C169DEC80CC18F921",
+      "bytes": 3491
+    },
+    {
+      "path": "Fodex.Line.V4/Fodex.Line.V4.fsproj",
+      "sha256": "107089197E26503EE4A6F35BBCF9B8CE585F3BD43AABCDE32AE0F82B7ECE251B",
+      "bytes": 3589
+    },
+    {
+      "path": "Fodex.Line.V4/LineV4Host.fsx",
+      "sha256": "B2AC36C017545271F997F8C66F082BD7A8B26485E769D151E091CD78009EFA97",
+      "bytes": 35027
+    },
+    {
+      "path": "Fodex.Line.V4/LineV4Options.fsx",
+      "sha256": "7CE759386092C5DE8D31125E62A54F8AC6C6721144C1A4A11F9B7C7D2453E0C3",
+      "bytes": 6336
+    },
+    {
+      "path": "Fodex.Line.V4/README.md",
+      "sha256": "308E6C4EEBB6DC40511C944E564AA12502C9A501794BE4274DFB867700ABEAAA",
+      "bytes": 13761
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ConsoleHostFodexFunV413Tests.fsx",
+      "sha256": "B26406B77A9205EE15266A5BF83F1C53ECD021C0739948BDCA50284C32F7C970",
+      "bytes": 2118
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ConsoleInputFodexFunV300Tests.fsx",
+      "sha256": "0A3D895CC4F5E292711A80A2095246959F8595DBA799242437F035F037F9E909",
+      "bytes": 6431
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ConsolePolicyFodexFunV411Tests.fsx",
+      "sha256": "8E90FFEB38E94F3A8147B6861A629D34EDF6FB4C1739737050D0F42A88EA9D8D",
+      "bytes": 5024
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+      "sha256": "76FB416EBB606D3203C99DA8409A534E7B3059ACB78BECEC912E35B6B0875E34",
+      "bytes": 32566
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/FodexAgentFodexFunV414Tests.fsx",
+      "sha256": "52FD7806BEB23E6A6B9D7F33272088F38809DC86CB15BD5126BEC1CBF69AC22A",
+      "bytes": 3249
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/FodexFunRegistrationV412Tests.fsx",
+      "sha256": "4A0B8F72828E22012002E000947983BD33698B93B2CB64D9EAB64410A5EA045D",
+      "bytes": 5476
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/M021MixedAgentTests.fsx",
+      "sha256": "53D6AAF477805208778B1C5DB6362A63A29B45474F715C1678EC0E810A228B89",
+      "bytes": 17723
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ModelMigrationPersistenceV101Tests.fsx",
+      "sha256": "EA4A58F604442AAC963E6E3946A2C3A023211034BD678FBED645CF6165B586F8",
+      "bytes": 6041
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ModelPolicySqlV101Tests.fsx",
+      "sha256": "3A7A63CB289440640ED03AFCBDC0AFDB3C54A2D784CF364B504C077E0F4E8F53",
+      "bytes": 2540
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/NativeAgyFodexFunV307Tests.fsx",
+      "sha256": "B679596B64DF06E97D3D40FD57186EE1A7F70F986A7E115823CA2F2CB04AB07F",
+      "bytes": 16118
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/NativeAgySettingsFodexFunV303Tests.fsx",
+      "sha256": "98966EDAAE1DDB41273EFFFDADBC434BF19A12A1446CE84F0354FBCFE53B2BF1",
+      "bytes": 6006
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/NativeAppServerFixtureV302.fsx",
+      "sha256": "1C741CA272109C5B358ECEAFE3995D5EC9267399354E266058A07BC9A99E2E8A",
+      "bytes": 6884
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/NativeAppServerV307Tests.fsx",
+      "sha256": "730CE689C28CB1777CEF88D3B16E8A7867A97E938638408254CF54FEEB87C0FF",
+      "bytes": 10125
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/NativeExecV307Tests.fsx",
+      "sha256": "14A69F0E6044674FA44E0E74758FC7EC2DA38A3E4BE0AA1B78A16E3FC2320351",
+      "bytes": 12968
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/NativeModelChangeFodexFunV101Tests.fsx",
+      "sha256": "29FF875CC9B163528EB02753022CC980DAD13300AD9B481FE367040C3834595F",
+      "bytes": 7025
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/NativeOwnerTestSupportV412.fsx",
+      "sha256": "2C8BC6EB3E522ACFAADC3BF7B57B12B086B9D29A9B9274F04EAA5E859B0D6621",
+      "bytes": 7641
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/NativePreflightFodexFunV101Tests.fsx",
+      "sha256": "ED29D3011126B1CD0AA671E6185F428EA5410B236D8219BC4AA37499FCFB73A0",
+      "bytes": 4741
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/NativeSettingsFodexFunV302Tests.fsx",
+      "sha256": "28831305EB412DF749DDACBBB9A8231BB68409558293688169431F00788FB988",
+      "bytes": 6659
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ParticipantManagerFodexFunV408Tests.fsx",
+      "sha256": "2FF673D08D1BF3AF2A84999ED249E9E8FBAA632BA60EDDEA0EE43FD41920A34F",
+      "bytes": 3439
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ProgramV300.fs",
+      "sha256": "86EEF32363169D09E91437A06B1F654C526D6DF780C7326D34A82CACD7495B24",
+      "bytes": 12791
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ServiceHostFodexFunV111Tests.fsx",
+      "sha256": "58AA924F29525D39DA75F328E4C5AF7D3EBF0FC8AA6AB1425DF84C0454F301E2",
+      "bytes": 6706
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ServiceHostOnNodeFodexFunV101Tests.fsx",
+      "sha256": "2F185980F54259B6F0372D02A4B0F5EFF29AAB14AC439F29C94855BE1D450150",
+      "bytes": 4285
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ServiceObservedWrapperFodexFunV101Tests.fsx",
+      "sha256": "E79B84AE87CCE2851E9D19632A5FA900B3EA7FB49D10C0C3B23AA5832D1A912F",
+      "bytes": 2263
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/ServiceWrapperFodexFunV109Tests.fsx",
+      "sha256": "30984D67E318C82BAEA664F56F016E2E39D2894AB08BC41A09A0CD40D6423B1C",
+      "bytes": 6933
+    },
+    {
+      "path": "Fodex.Supervisor.Tests/WrapperAgentV412Tests.fsx",
+      "sha256": "FC82293EA3691EE13B741D3B48843F21737B39F0D4F85F896582C262E89DA420",
+      "bytes": 6120
+    },
+    {
+      "path": "Fodex.Supervisor/ConsoleHostFodexFunV413.fsx",
+      "sha256": "F902270167AD56C2FD2909A08E1D31B5F0C349B856FC5B8C2F00CD95D3DCEEA8",
+      "bytes": 18006
+    },
+    {
+      "path": "Fodex.Supervisor/ConsolePolicyFodexFunV411.fsx",
+      "sha256": "26563F89654783359337F7A4C7BB93D71F79E8BA25430FEED7C48C8CB85E821E",
+      "bytes": 9666
+    },
+    {
+      "path": "Fodex.Supervisor/Fodex.Supervisor.fsproj",
+      "sha256": "21B235A2798F7D5589D63F541C7A79B7CADC8813DE3807F18ED4F244A926155C",
+      "bytes": 53463
+    },
+    {
+      "path": "Fodex.Supervisor/FodexAgentFodexFunV414.fsx",
+      "sha256": "BEDB9A6D0B264753E26C98139E217479C8861685FCCDF6EC30B4A030B0438CC6",
+      "bytes": 14896
+    },
+    {
+      "path": "Fodex.Supervisor/FodexFunctions.fsx",
+      "sha256": "52296E52C4C39517E936F562D87DB0959643A49248D2589710E2FF2D139B8C42",
+      "bytes": 14254
+    },
+    {
+      "path": "Fodex.Supervisor/FodexFunRegistrationV412.fsx",
+      "sha256": "BE5B2658370D7A36ABFA38A90E88392358BA2D9B4C22959285C5B76ECC69F995",
+      "bytes": 5051
+    },
+    {
+      "path": "Fodex.Supervisor/NativeAgentV307.fsx",
+      "sha256": "0471E330F4337C3C0565F519025A2A641FE5FB6061E1EDB9D5C9C642B718F5F7",
+      "bytes": 44389
+    },
+    {
+      "path": "Fodex.Supervisor/NativeAgyFodexFunV307.fsx",
+      "sha256": "07159B00DD61D7CE77B7C34FA5C655BC47946E8AA7BCFB878C1EF42BFD9DB391",
+      "bytes": 27435
+    },
+    {
+      "path": "Fodex.Supervisor/NativeAgySettingsFodexFunV303.fsx",
+      "sha256": "BDBDE251E2B9BDB778CE4DBB34AFA8C2B2F1159E6920ACBFAE6325991243874E",
+      "bytes": 5777
+    },
+    {
+      "path": "Fodex.Supervisor/NativeAppServerV307.fsx",
+      "sha256": "8742EEFF6CDAE8CECF057DA38A786A2895FDEC4BD102AFF64B7C1A332C50E5E1",
+      "bytes": 38153
+    },
+    {
+      "path": "Fodex.Supervisor/NativeModelChangeFodexFunV101.fsx",
+      "sha256": "6951C256008E7C636D5745FA61CB9B392F311BBDEE0191A855D25E7B9D082A96",
+      "bytes": 8517
+    },
+    {
+      "path": "Fodex.Supervisor/NativePreflightFodexFunV101.fsx",
+      "sha256": "634A91124A453CAACA105991FD21F4D3B45CB78D516D91334BC7610CA6509813",
+      "bytes": 3346
+    },
+    {
+      "path": "Fodex.Supervisor/NativeSettingsFodexFunV302.fsx",
+      "sha256": "CEBD18226ED72B4F7FC41A16E744CFB347D05BE9BE7FEF95415CE672558BB3DF",
+      "bytes": 5870
+    },
+    {
+      "path": "Fodex.Supervisor/ParticipantManagerFodexFunV408.fsx",
+      "sha256": "363D660EE91566EAE7121471A8200652D037D1387FF004BC8FADD18EAE050044",
+      "bytes": 64516
+    },
+    {
+      "path": "Fodex.Supervisor/ProgramV417.fs",
+      "sha256": "E79EE8FB838E2AEF97336FD5B4A9F33056ECF6DF0F4EDF11E50A661106EDC1EC",
+      "bytes": 6009
+    },
+    {
+      "path": "Fodex.Supervisor/README.md",
+      "sha256": "F4F70698B80EC601DEAA8ADAA3E7AFAD3A451A705A0F3F655A8AEDA3C23EE0AA",
+      "bytes": 10142
+    },
+    {
+      "path": "Fodex.Supervisor/ServiceHostFodexFunV111.fsx",
+      "sha256": "C4394F2A2FF7ABC1B21A5CBF080119748F4AEC6E5EDAB1060D0DB25C027BA400",
+      "bytes": 9254
+    },
+    {
+      "path": "Fodex.Supervisor/ServiceHostOnNodeFodexFunV101.fsx",
+      "sha256": "865DE59BBD0689B5AD36DC185805FFFF27CC16DD510F32338A551B6BE25DCE45",
+      "bytes": 7063
+    },
+    {
+      "path": "Fodex.Supervisor/ServiceObservedWrapperFodexFunV101.fsx",
+      "sha256": "8C4BEA0E13D35730A528B55F23FEEFFA55F7207CE6923A9753601B8F18B3324C",
+      "bytes": 8160
+    },
+    {
+      "path": "Fodex.Supervisor/ServiceWrapperFodexFunV109.fsx",
+      "sha256": "98ADCA4BEED571EE0F9A3CEF137556ECDE5183BCF9C0B258AC0A24172E401AA6",
+      "bytes": 7656
+    },
+    {
+      "path": "Fodex.Supervisor/WrapperAgentV412.fsx",
+      "sha256": "B1CE0B0A103CC903040318EB6667AB476CA4963F62DDBB0F7009F18F6921BA0F",
+      "bytes": 97560
+    }
+  ],
+  "binaries": [
+    {
+      "path": "Fodex.Supervisor/bin/Debug/net10.0/win-x64/Fodex.Supervisor.dll",
+      "sha256": "4658987C656E9243A5D8E50121CC487087E1D33CAE1BF58C1C97A5BBD80797F6",
+      "fileVersion": "0.0.1.0",
+      "lastWriteUtc": "2026-12-07T04:40:56.3503399Z"
+    },
+    {
+      "path": "Fodex.Supervisor/bin/Release/net10.0/win-x64/Fodex.Supervisor.dll",
+      "sha256": "68C3D35C2457E49B81E1E5E18A66033670D360DB76F5F132E977BBCCE5976177",
+      "fileVersion": "0.0.1.0",
+      "lastWriteUtc": "2026-12-07T04:52:09.1413102Z"
+    },
+    {
+      "path": "Fodex.Line.V4/bin/Release/net10.0/win-x64/Fodex.Line.V4.dll",
+      "sha256": "DDA579FA6CFA442942DD45F1473C96885BDC297BC0D649A88C9536BDA6B1AC30",
+      "fileVersion": "4.0.6.0",
+      "lastWriteUtc": "2026-12-07T04:52:42.644624Z"
+    }
+  ],
+  "checks": [
+    {
+      "label": "agy-live-high-r1",
+      "utc": "2026-12-07T04:46:08.3093199Z",
+      "exitCode": 0,
+      "seconds": 66.238,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:DEBUG",
+        "E:/deletable/fodex-model-migration-20261207/Live-NativeModels.fsx",
+        "--",
+        "--provider",
+        "agy",
+        "--adapter",
+        "agy",
+        "--model",
+        "gemini-4-hydrogen-high",
+        "--effort",
+        "high",
+        "--fast",
+        "false",
+        "--rounds",
+        "2"
+      ],
+      "logSha256": "4619383EF2F44F72CCD0183120CC2B08F18023CD581BFDE7029007DB8FA3845A"
+    },
+    {
+      "label": "agy-live-low-r1",
+      "utc": "2026-12-07T04:47:03.6782141Z",
+      "exitCode": 0,
+      "seconds": 36.693,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:DEBUG",
+        "E:/deletable/fodex-model-migration-20261207/Live-NativeModels.fsx",
+        "--",
+        "--provider",
+        "agy",
+        "--adapter",
+        "agy",
+        "--model",
+        "gemini-4-hydrogen-low",
+        "--effort",
+        "low",
+        "--fast",
+        "false",
+        "--rounds",
+        "2"
+      ],
+      "logSha256": "77B1918393426D8947AF3A391D8AC9AD7371187D6AD95A4D1604AFF37628824C"
+    },
+    {
+      "label": "agy-live-medium-r1",
+      "utc": "2026-12-07T04:47:44.1321896Z",
+      "exitCode": 0,
+      "seconds": 40.358,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:DEBUG",
+        "E:/deletable/fodex-model-migration-20261207/Live-NativeModels.fsx",
+        "--",
+        "--provider",
+        "agy",
+        "--adapter",
+        "agy",
+        "--model",
+        "gemini-4-hydrogen-medium",
+        "--effort",
+        "medium",
+        "--fast",
+        "false",
+        "--rounds",
+        "2"
+      ],
+      "logSha256": "368489B8E1E1782D93CC2A27130438C7A949DB322CC3DD17AE53D8F5F804F51F"
+    },
+    {
+      "label": "agy-live-xhigh-r1",
+      "utc": "2026-12-07T04:48:48.4686546Z",
+      "exitCode": 0,
+      "seconds": 64.329,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:DEBUG",
+        "E:/deletable/fodex-model-migration-20261207/Live-NativeModels.fsx",
+        "--",
+        "--provider",
+        "agy",
+        "--adapter",
+        "agy",
+        "--model",
+        "gemini-4-hydrogen-xhigh",
+        "--effort",
+        "xhigh",
+        "--fast",
+        "false",
+        "--rounds",
+        "2"
+      ],
+      "logSha256": "2EE38F8AA7BB2F7010972E36B65BA35D8E64B0EC66235816923499ADF7D13B73"
+    },
+    {
+      "label": "baseline-codex-pair-v301",
+      "utc": "2026-12-07T03:17:51.2783943Z",
+      "exitCode": 0,
+      "seconds": 7.523,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~Codex model pair V301",
+        "--logger",
+        "trx;LogFileName=baseline-codex-pair.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "881943B477BB2C15921C3946C871E6E24A30FD3D8377BA3462AE5A58D650C287"
+    },
+    {
+      "label": "codex-live-exec-r1",
+      "utc": "2026-12-07T04:36:57.5368082Z",
+      "exitCode": 0,
+      "seconds": 28.636,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:DEBUG",
+        "E:/deletable/fodex-model-migration-20261207/Live-NativeModels.fsx",
+        "--",
+        "--provider",
+        "codex",
+        "--adapter",
+        "exec",
+        "--model",
+        "gpt-6.2-sol",
+        "--effort",
+        "high",
+        "--fast",
+        "true",
+        "--rounds",
+        "2"
+      ],
+      "logSha256": "5364402D028748D056C48E33D9D29B3A3573DF28FBF19E1C9ACE34F115794692"
+    },
+    {
+      "label": "codex-live-priority-r1",
+      "utc": "2026-12-07T04:36:03.2125043Z",
+      "exitCode": 0,
+      "seconds": 47.614,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:DEBUG",
+        "E:/deletable/fodex-model-migration-20261207/Live-NativeModels.fsx",
+        "--",
+        "--provider",
+        "codex",
+        "--adapter",
+        "app-server",
+        "--model",
+        "gpt-6.2-sol",
+        "--effort",
+        "high",
+        "--fast",
+        "true",
+        "--rounds",
+        "2"
+      ],
+      "logSha256": "135A2C456FDE428D19A6A8D5E19D9CB868A9229513A0A00B4DE23B82B0047464"
+    },
+    {
+      "label": "codex-live-standard-r1",
+      "utc": "2026-12-07T04:32:32.32135Z",
+      "exitCode": 1,
+      "seconds": 32.835,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:DEBUG",
+        "E:/deletable/fodex-model-migration-20261207/Live-NativeModels.fsx",
+        "--",
+        "--provider",
+        "codex",
+        "--adapter",
+        "app-server",
+        "--model",
+        "gpt-6.2-sol",
+        "--effort",
+        "high",
+        "--fast",
+        "false",
+        "--rounds",
+        "2"
+      ],
+      "logSha256": "2042B9737C8A7609B9F7E79DC2B714F6C9AAAA041D8A2557B420089A54B0AD63"
+    },
+    {
+      "label": "codex-live-standard-r2",
+      "utc": "2026-12-07T04:33:23.5929371Z",
+      "exitCode": 1,
+      "seconds": 13.326,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:DEBUG",
+        "E:/deletable/fodex-model-migration-20261207/Live-NativeModels.fsx",
+        "--",
+        "--provider",
+        "codex",
+        "--adapter",
+        "app-server",
+        "--model",
+        "gpt-6.2-sol",
+        "--effort",
+        "high",
+        "--fast",
+        "false",
+        "--rounds",
+        "2"
+      ],
+      "logSha256": "0A0940CD1301786562F31145706391479AFE395F5E96081283BD1B8CE77B3855"
+    },
+    {
+      "label": "codex-live-standard-r3",
+      "utc": "2026-12-07T04:34:45.5901397Z",
+      "exitCode": 0,
+      "seconds": 44.302,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:DEBUG",
+        "E:/deletable/fodex-model-migration-20261207/Live-NativeModels.fsx",
+        "--",
+        "--provider",
+        "codex",
+        "--adapter",
+        "app-server",
+        "--model",
+        "gpt-6.2-sol",
+        "--effort",
+        "high",
+        "--fast",
+        "false",
+        "--rounds",
+        "2"
+      ],
+      "logSha256": "EDE14447D48925DBECF9882CA2F6D9984DB51F5BEF623A343F50F047D15AD31A"
+    },
+    {
+      "label": "codex-priority-old-red",
+      "utc": "2026-12-07T03:19:51.9229959Z",
+      "exitCode": 1,
+      "seconds": 17.528,
+      "expectedFailure": true,
+      "arguments": [
+        "fsi",
+        "--define:RELEASE",
+        "--exec",
+        "E:/deletable/fodex-model-migration-20261207/CodexPriorityRed.fsx"
+      ],
+      "logSha256": "A159F9E7C6B5140013ED71AB5F8BC82FB7608D38FE9E2D42AEFF9D7F6D79A001"
+    },
+    {
+      "label": "codex-v302-tests-r2",
+      "utc": "2026-12-07T03:27:26.7290681Z",
+      "exitCode": 0,
+      "seconds": 267.479,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~Codex catalog and payload V302|FullyQualifiedName~Codex model pair V301",
+        "--logger",
+        "trx;LogFileName=codex-v302-r2.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "B12856EA282F2F5EB14D02CF30C5E9B01923C5CCE0726656B834188B7783EFFB"
+    },
+    {
+      "label": "codex-v302-tests",
+      "utc": "2026-12-07T03:22:13.6673425Z",
+      "exitCode": 1,
+      "seconds": 82.803,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~Codex catalog and payload V302|FullyQualifiedName~Codex model pair V301",
+        "--logger",
+        "trx;LogFileName=codex-v302.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "DD3C02FD32C5FF5835ABBBA1BC2D67E791F392936E9000EDDBBC18F5E4B4532E"
+    },
+    {
+      "label": "cold-case-profile-r1",
+      "utc": "2026-12-07T06:35:44.5617773Z",
+      "exitCode": 0,
+      "seconds": 18.544,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "E:/deletable/fodex-model-migration-20261207/Profile-CoreCase.fsx"
+      ],
+      "logSha256": "E2AAD4BB4E6E1A226632532B455A45836B1D93C42A50C7BCB204FFD558FF9035"
+    },
+    {
+      "label": "contract-debug-full-r1",
+      "utc": "2026-12-07T05:49:32.8994693Z",
+      "exitCode": 0,
+      "seconds": 20.08,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Contract.Tests/Fodex.Supervisor.Contract.Tests.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--logger",
+        "trx;LogFileName=contract-debug-full-r1.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "0204914188167DD818D1E9FC5FD80CEBA5C1D1FEC1CD65765B1A80AD257245C7"
+    },
+    {
+      "label": "contract-release-full-r1",
+      "utc": "2026-12-07T05:01:55.5770637Z",
+      "exitCode": 0,
+      "seconds": 79.632,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Contract.Tests/Fodex.Supervisor.Contract.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--logger",
+        "trx;LogFileName=contract-release-full-r1.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "140DA77F981EEAC9B0586648CED94D20DBBB5B25ABDF6188FFFADF12A9BADA1F"
+    },
+    {
+      "label": "core-new-pins-debug-r2",
+      "utc": "2026-12-07T04:01:46.6408388Z",
+      "exitCode": 1,
+      "seconds": 76.635,
+      "expectedFailure": false,
+      "arguments": [
+        "build",
+        "Fodex.Supervisor/Fodex.Supervisor.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--verbosity",
+        "minimal"
+      ],
+      "logSha256": "DDFCEB7AC7684C52491EE1D8020FF2B688777B87D2705F92D0377D2F35C19DD9"
+    },
+    {
+      "label": "core-new-pins-debug-r3",
+      "utc": "2026-12-07T04:09:24.1161613Z",
+      "exitCode": 0,
+      "seconds": 123.071,
+      "expectedFailure": false,
+      "arguments": [
+        "build",
+        "Fodex.Supervisor/Fodex.Supervisor.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--verbosity",
+        "minimal"
+      ],
+      "logSha256": "CE4FE467BACCF847D8EDDF8CE86CECE46B2D2E6BA5EB89609C5D2BA91D679CB7"
+    },
+    {
+      "label": "core-new-pins-debug",
+      "utc": "2026-12-07T03:56:49.749841Z",
+      "exitCode": 1,
+      "seconds": 36.445,
+      "expectedFailure": false,
+      "arguments": [
+        "build",
+        "Fodex.Supervisor/Fodex.Supervisor.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--verbosity",
+        "minimal"
+      ],
+      "logSha256": "F85D7779D3B9589E10184035C4E20C9E7890D203365030309FEBFEFED50A74FB"
+    },
+    {
+      "label": "core-release-full-r1",
+      "utc": "2026-12-07T05:38:00.8831888Z",
+      "exitCode": 1,
+      "seconds": 1921.048,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--logger",
+        "trx;LogFileName=core-release-full-r1.trx",
+        "--logger",
+        "console;verbosity=normal",
+        "--blame-hang-timeout",
+        "2m",
+        "--blame-hang-dump-type",
+        "none",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "C94C14E793B153D1BBA83EFF0EC19F397A6789BA74C0B04C8FF938A68B6BD221"
+    },
+    {
+      "label": "core-release-partition-01",
+      "utc": "2026-12-07T06:08:14.2917819Z",
+      "exitCode": 0,
+      "seconds": 120.2,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~Actor order hub V103|FullyQualifiedName~Agy actor V304|FullyQualifiedName~Agy dynamic catalog V301|FullyQualifiedName~Agy model pair V302|FullyQualifiedName~Agy V301 initial settings|FullyQualifiedName~Agy V303 terminal ownership|FullyQualifiedName~Built-in initialization requirements|FullyQualifiedName~Codex async catalog V302|FullyQualifiedName~Codex catalog and payload V302|FullyQualifiedName~Codex model pair V301|FullyQualifiedName~Console host V403|FullyQualifiedName~Console host V404|FullyQualifiedName~Console host V405|FullyQualifiedName~Console host V407|FullyQualifiedName~Console host V408|FullyQualifiedName~Console host V409|FullyQualifiedName~Console output V405|FullyQualifiedName~Console policy V403|FullyQualifiedName~Console policy V404",
+        "--logger",
+        "trx;LogFileName=core-release-partition-01.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "0C055AEC4658B9C5DA877D97095884756537696EF79F856E38EBA0A243228152"
+    },
+    {
+      "label": "core-release-partition-02",
+      "utc": "2026-12-07T06:08:51.2200043Z",
+      "exitCode": 0,
+      "seconds": 36.872,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~Console policy V405|FullyQualifiedName~Console policy V406 mode port|FullyQualifiedName~Console policy V407 endpoints|FullyQualifiedName~Console printer V403|FullyQualifiedName~Demo hub HTTP client V101|FullyQualifiedName~Demo native order hub V104|FullyQualifiedName~Exec actor V304",
+        "--logger",
+        "trx;LogFileName=core-release-partition-02.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "032882A50B491A07BA96188E2C199D1A14B44A9E58376C2888726CEF794DEA3F"
+    },
+    {
+      "label": "core-release-partition-03",
+      "utc": "2026-12-07T06:11:12.7637792Z",
+      "exitCode": 0,
+      "seconds": 141.537,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~Explicit COT FodexFun V208|FullyQualifiedName~FodexAgent V402|FullyQualifiedName~FodexAgent V405|FullyQualifiedName~FodexAgent V406|FullyQualifiedName~FodexAgent V407 disposal|FullyQualifiedName~FodexAgent V409 shared entry|FullyQualifiedName~Hub client FodexFun V101|FullyQualifiedName~Hub client V102|FullyQualifiedName~Hub hosting V402|FullyQualifiedName~Hub hosting V405|FullyQualifiedName~IAgent FodexFun V200|FullyQualifiedName~IAgent Request V401|FullyQualifiedName~IAgent Request V402|FullyQualifiedName~M017 actor order hub|FullyQualifiedName~M017 command quotation|FullyQualifiedName~M017 context quotations",
+        "--logger",
+        "trx;LogFileName=core-release-partition-03.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "F18BD29B7BBDF874806E16DDE33FEB0D880EED2D0A6E3D0CF878462204FA5DD6"
+    },
+    {
+      "label": "core-release-partition-04",
+      "utc": "2026-12-07T06:12:27.5538852Z",
+      "exitCode": 1,
+      "seconds": 74.777,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~M017 draft quotations|FullyQualifiedName~M017 factory quotations|FullyQualifiedName~M017 handler SQL quotations|FullyQualifiedName~M017 model catalog quotation|FullyQualifiedName~M017 native setting quotations|FullyQualifiedName~M017 participant listing quotation|FullyQualifiedName~M017 remote control quotation|FullyQualifiedName~M017 SQL batch quotations|FullyQualifiedName~M017 subagent leadership quotation|FullyQualifiedName~M017 subagent owner topology|FullyQualifiedName~M017 topology quotations",
+        "--logger",
+        "trx;LogFileName=core-release-partition-04.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "446C2FC7538639F719DC5CEB04DE08BB1F73077590A780D7AE5DB4A4971281F8"
+    },
+    {
+      "label": "core-release-partition-05",
+      "utc": "2026-12-07T06:18:38.9340487Z",
+      "exitCode": 1,
+      "seconds": 371.364,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~M017 wrapper owner workflow|FullyQualifiedName~M018 console input quotation|FullyQualifiedName~M018 console output|FullyQualifiedName~M018 graph checkpoint quotations|FullyQualifiedName~M018 native compact quotations|FullyQualifiedName~M018 native output quotations|FullyQualifiedName~M018 participant control quotations|FullyQualifiedName~M019 console output isolation|FullyQualifiedName~M019 console submission|FullyQualifiedName~M021 live opt-in|FullyQualifiedName~Managed native command V100|FullyQualifiedName~Model catalog V301 quotation",
+        "--logger",
+        "trx;LogFileName=core-release-partition-05.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "A43F8DCFF6F89528CA68181291B63461F469712C5B5E53A482A7A2F0CB295BEA"
+    },
+    {
+      "label": "core-release-partition-06",
+      "utc": "2026-12-07T06:20:45.3047661Z",
+      "exitCode": 0,
+      "seconds": 126.358,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~Model directory V100|FullyQualifiedName~Native agent V200|FullyQualifiedName~Native agent V201|FullyQualifiedName~Native agent V202 YOLO|FullyQualifiedName~Native Agy FodexFun V300|FullyQualifiedName~Native agy terminal V301|FullyQualifiedName~Native app-server V202|FullyQualifiedName~Native cache MCP configuration V100|FullyQualifiedName~Native compact V301 quotations|FullyQualifiedName~Native factory V406|FullyQualifiedName~Native factory V408 candidate preflight|FullyQualifiedName~Native model change V100|FullyQualifiedName~Native output V301|FullyQualifiedName~Native ownership FodexFun V209|FullyQualifiedName~Native ownership lease V302|FullyQualifiedName~Native preflight V100|FullyQualifiedName~Native process async lifecycle V302",
+        "--logger",
+        "trx;LogFileName=core-release-partition-06.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "BA20701CF4488F0687E88C9F7D90C70E27AA49B34C05F52CAEC99C33E0736778"
+    },
+    {
+      "label": "core-release-partition-07",
+      "utc": "2026-12-07T06:23:42.6295155Z",
+      "exitCode": 0,
+      "seconds": 177.319,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~Native process Job lifecycle V303|FullyQualifiedName~Native process lifecycle V301|FullyQualifiedName~Native work classification V203|FullyQualifiedName~NLog IO logging|FullyQualifiedName~Participant arguments V402|FullyQualifiedName~Participant configuration V402|FullyQualifiedName~Participant configuration V403 async quotations|FullyQualifiedName~Participant handover V400|FullyQualifiedName~Participant handover V401 assets and identities|FullyQualifiedName~Participant listing V301 typed provider SID|FullyQualifiedName~Participant manager V402|FullyQualifiedName~Participant manager V404 full transition|FullyQualifiedName~Participant operations V402|FullyQualifiedName~Participant operations V405 wire|FullyQualifiedName~Participant restart operations V403 quotations|FullyQualifiedName~Participant restart V404 owning-node protocol|FullyQualifiedName~Proc Supervisor V201|FullyQualifiedName~ReActData IO trace V203",
+        "--logger",
+        "trx;LogFileName=core-release-partition-07.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "0BF94EC897C06273CEFA2D5B65209E823B2E9176A5681557143A01C542434BCB"
+    },
+    {
+      "label": "core-release-partition-08",
+      "utc": "2026-12-07T06:29:29.9686334Z",
+      "exitCode": 1,
+      "seconds": 347.345,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~ReActDataStore V200 SQL|FullyQualifiedName~ReActJson V200|FullyQualifiedName~ReActJson V301 restart codec|FullyQualifiedName~ReActLoop async operations V301|FullyQualifiedName~ReActTopology V301 session generation|FullyQualifiedName~Remote V210 shared cache receiving node|FullyQualifiedName~Restart atomic SQL V402|FullyQualifiedName~Restart checkpoint schema2|FullyQualifiedName~Restart handler V404 barriers|FullyQualifiedName~Service FodexAgent factory V408|FullyQualifiedName~Service host V100|FullyQualifiedName~Service host V101|FullyQualifiedName~Service host V107|FullyQualifiedName~Service host V110|FullyQualifiedName~Service host V111|FullyQualifiedName~Service MCP V100|FullyQualifiedName~Service on node V100|FullyQualifiedName~Service protocol V100|FullyQualifiedName~Service shutdown V101|FullyQualifiedName~Service shutdown V102|FullyQualifiedName~Service shutdown V103|FullyQualifiedName~Service supervisor V100|FullyQualifiedName~Service wrapper V100|FullyQualifiedName~Service wrapper V101|FullyQualifiedName~Service wrapper V102|FullyQualifiedName~Service wrapper V103|FullyQualifiedName~Service wrapper V104",
+        "--logger",
+        "trx;LogFileName=core-release-partition-08.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "A6CF6A1E6E6FBEB15E929F4E44F65DF5F7AEDDF04D41D89DFA8A1A2BBA4336A8"
+    },
+    {
+      "label": "core-release-partition-09",
+      "utc": "2026-12-07T06:33:15.8748618Z",
+      "exitCode": 0,
+      "seconds": 225.906,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~Service wrapper V106|FullyQualifiedName~Service wrapper V109|FullyQualifiedName~Shared cache checkpoint V302|FullyQualifiedName~Shared cache codec V302|FullyQualifiedName~Shared cache MCP V100|FullyQualifiedName~Shared cache operations V100|FullyQualifiedName~Shared cache owner V405|FullyQualifiedName~Shared cache SQL V403|FullyQualifiedName~Shared cache topology V302|FullyQualifiedName~Shared cache trace V302|FullyQualifiedName~SQL quotation requirements|FullyQualifiedName~Subagent creation V401|FullyQualifiedName~Subagent FodexFun V206|FullyQualifiedName~Subagent listing V303 typed provider SID|FullyQualifiedName~Subagent policy V302|FullyQualifiedName~V301 coordinator quotation|FullyQualifiedName~V301 FodexFun binding|FullyQualifiedName~V301 MCP host quotation|FullyQualifiedName~V301 order hub quotations|FullyQualifiedName~V301 subagent policy quotations|FullyQualifiedName~V301 wrapper factory and automatic results",
+        "--logger",
+        "trx;LogFileName=core-release-partition-09.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "9C0120C1EF72B13F61860C49027F5C5814A7E98FDB2AB3A142F46DF0590B76C1"
+    },
+    {
+      "label": "core-release-partition-10",
+      "utc": "2026-12-07T06:34:45.5792985Z",
+      "exitCode": 0,
+      "seconds": 89.701,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~V302 wrapper entry quotation|FullyQualifiedName~V400 context dependencies|FullyQualifiedName~V400 input-bound factories|FullyQualifiedName~V400 store dependencies|FullyQualifiedName~V401 input-bound factories|FullyQualifiedName~Whole wrapper turn timing|FullyQualifiedName~Wrapper agent V402|FullyQualifiedName~Wrapper agent V405|FullyQualifiedName~Wrapper model owner V410|FullyQualifiedName~Wrapper output V200|FullyQualifiedName~Wrapper output V201|FullyQualifiedName~Wrapper ownership V406|FullyQualifiedName~Wrapper V408 handover admission",
+        "--logger",
+        "trx;LogFileName=core-release-partition-10.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "3EBB883ACAF7280D757A73F2B04672353623F32D1442001183005CB61DC91B51"
+    },
+    {
+      "label": "core-release-recheck-r2",
+      "utc": "2026-12-07T06:53:03.3289144Z",
+      "exitCode": 0,
+      "seconds": 152.484,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~M018 console input quotation|FullyQualifiedName~Service host V107|FullyQualifiedName~Service host V110|FullyQualifiedName~M017 subagent owner topology|FullyQualifiedName~Service registration V412",
+        "--logger",
+        "trx;LogFileName=core-release-recheck-r2.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "AB52E76A4FE01A3A870B70E453F17A2FE6FD87E7AD3764C2246137FD3A961380"
+    },
+    {
+      "label": "core-test-discovery",
+      "utc": "2026-12-07T06:04:07.6631405Z",
+      "exitCode": 0,
+      "seconds": 5.164,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--list-tests"
+      ],
+      "logSha256": "79DA52331027EA194938061CBC437BCACC6F73731E824C6EE96BEE7744B30440"
+    },
+    {
+      "label": "fsi-ConsoleHostFodexFunV413Tests",
+      "utc": "2026-12-07T06:48:02.9501363Z",
+      "exitCode": 0,
+      "seconds": 20.437,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/ConsoleHostFodexFunV413Tests.fsx"
+      ],
+      "logSha256": "644BD29172559B40BC74F6091F3BF6C96B9EB79DC81102DAEF5F51363C07C116"
+    },
+    {
+      "label": "fsi-ConsolePolicyFodexFunV411Tests",
+      "utc": "2026-12-07T06:37:52.2150425Z",
+      "exitCode": 0,
+      "seconds": 15.126,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/ConsolePolicyFodexFunV411Tests.fsx"
+      ],
+      "logSha256": "7A484301A6982C5138486F5F7358DBCAA7205E3A23C4DBC1DE0CBD9010FE928E"
+    },
+    {
+      "label": "fsi-FodexAgentFodexFunV414Tests",
+      "utc": "2026-12-07T06:45:50.2330675Z",
+      "exitCode": 0,
+      "seconds": 46.142,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/FodexAgentFodexFunV414Tests.fsx"
+      ],
+      "logSha256": "D7923E238EC7F60E918E1ED004E5C44F78986606F453FC894B2DC7C85CBF32AE"
+    },
+    {
+      "label": "fsi-FodexFunRegistrationV412Tests",
+      "utc": "2026-12-07T06:45:04.0683946Z",
+      "exitCode": 1,
+      "seconds": 72.273,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/FodexFunRegistrationV412Tests.fsx"
+      ],
+      "logSha256": "07181E9B0FF789160E1959A717EDA9693F0818693404710267AB6BEC05B07673"
+    },
+    {
+      "label": "fsi-ModelMigrationPersistenceV101Tests",
+      "utc": "2026-12-07T06:43:31.2332566Z",
+      "exitCode": 0,
+      "seconds": 33.946,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/ModelMigrationPersistenceV101Tests.fsx"
+      ],
+      "logSha256": "31CA6027F5D56E9920CB8DC7A7C2F72F287CED6D6BD19D5E25A868764EC39039"
+    },
+    {
+      "label": "fsi-ModelPolicySqlV101Tests",
+      "utc": "2026-12-07T06:43:51.7940615Z",
+      "exitCode": 0,
+      "seconds": 20.555,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/ModelPolicySqlV101Tests.fsx"
+      ],
+      "logSha256": "BDE24E22EE6FF6FE3819D68F3DB0DDB74A7B26775BB3FCCB58A92EA7F4E51DB5"
+    },
+    {
+      "label": "fsi-NativeAgyFodexFunV307Tests",
+      "utc": "2026-12-07T06:40:49.7210631Z",
+      "exitCode": 0,
+      "seconds": 41.011,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/NativeAgyFodexFunV307Tests.fsx"
+      ],
+      "logSha256": "D101E0EAAB33A0B3168BFD26758BED9F6B2185F4C59AE5B6A3B2D567AE98FA54"
+    },
+    {
+      "label": "fsi-NativeAgySettingsFodexFunV303Tests",
+      "utc": "2026-12-07T06:37:37.0781614Z",
+      "exitCode": 0,
+      "seconds": 42.099,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/NativeAgySettingsFodexFunV303Tests.fsx"
+      ],
+      "logSha256": "08214AC6794796A01C60F47E60448CDB8EAF5B2789484508D5284A4B7226BC22"
+    },
+    {
+      "label": "fsi-NativeAppServerV307Tests",
+      "utc": "2026-12-07T06:40:08.7046679Z",
+      "exitCode": 0,
+      "seconds": 38.878,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/NativeAppServerV307Tests.fsx"
+      ],
+      "logSha256": "9AF667B4817782BCA116B0FCA00F7B79F669AA3FFF68735CA3064710900EC534"
+    },
+    {
+      "label": "fsi-NativeExecV307Tests",
+      "utc": "2026-12-07T06:39:29.8241057Z",
+      "exitCode": 0,
+      "seconds": 26.306,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/NativeExecV307Tests.fsx"
+      ],
+      "logSha256": "769DA32D9729FBFDF2F541A89BF03DAB08738EF95E0EA571B0D0BE9332C1CA56"
+    },
+    {
+      "label": "fsi-NativeModelChangeFodexFunV101Tests",
+      "utc": "2026-12-07T06:39:03.514837Z",
+      "exitCode": 0,
+      "seconds": 17.841,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/NativeModelChangeFodexFunV101Tests.fsx"
+      ],
+      "logSha256": "05D572786B836436764625102AF697B94171CDCD873D81E9B78967789997D84F"
+    },
+    {
+      "label": "fsi-NativePreflightFodexFunV101Tests",
+      "utc": "2026-12-07T06:38:45.6643592Z",
+      "exitCode": 0,
+      "seconds": 53.447,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/NativePreflightFodexFunV101Tests.fsx"
+      ],
+      "logSha256": "D8026A252898EE13A8C1EC229730B410AB4549077B0308A7245AD6A388BD24D5"
+    },
+    {
+      "label": "fsi-NativeSettingsFodexFunV302Tests",
+      "utc": "2026-12-07T06:36:54.8784849Z",
+      "exitCode": 0,
+      "seconds": 40.733,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/NativeSettingsFodexFunV302Tests.fsx"
+      ],
+      "logSha256": "96EA4E120BA746DAB46D8CCEA8849A9FF8825B22BDCD01AF6F23DB53E9F98868"
+    },
+    {
+      "label": "fsi-ParticipantManagerFodexFunV408Tests",
+      "utc": "2026-12-07T06:42:57.2782532Z",
+      "exitCode": 0,
+      "seconds": 64.165,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/ParticipantManagerFodexFunV408Tests.fsx"
+      ],
+      "logSha256": "2EF54E51C0FB9D5A84589B6A1AC8632AD666F20EFDFFDB209C9C0B1EE048D588"
+    },
+    {
+      "label": "fsi-registration-sequenced-r2",
+      "utc": "2026-12-07T06:49:45.1445173Z",
+      "exitCode": 0,
+      "seconds": 35.453,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/FodexFunRegistrationV412Tests.fsx"
+      ],
+      "logSha256": "9BD6B477171E67BF672D565E6225F32ED41403F9E7C887B36833EA2939BD432F"
+    },
+    {
+      "label": "fsi-ServiceHostFodexFunV111Tests",
+      "utc": "2026-12-07T06:47:42.5052694Z",
+      "exitCode": 0,
+      "seconds": 37.227,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/ServiceHostFodexFunV111Tests.fsx"
+      ],
+      "logSha256": "166117BA8BAF6B3ACB4052905B3B42BB95546FC79D20CB6693C8C0A34730CB2A"
+    },
+    {
+      "label": "fsi-ServiceHostOnNodeFodexFunV101Tests",
+      "utc": "2026-12-07T06:46:33.6882073Z",
+      "exitCode": 0,
+      "seconds": 24.666,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/ServiceHostOnNodeFodexFunV101Tests.fsx"
+      ],
+      "logSha256": "A1A7A892CF907193A2729B8F49C7540CED1F62A9AF45907EF9AEFEA1203CF3C6"
+    },
+    {
+      "label": "fsi-ServiceObservedWrapperFodexFunV101Tests",
+      "utc": "2026-12-07T06:46:09.0194775Z",
+      "exitCode": 0,
+      "seconds": 18.779,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/ServiceObservedWrapperFodexFunV101Tests.fsx"
+      ],
+      "logSha256": "FD82C4B7C28078D4DC06EC25BF91009375FF929081B6AB81E576F3A55495FC86"
+    },
+    {
+      "label": "fsi-ServiceWrapperFodexFunV109Tests",
+      "utc": "2026-12-07T06:47:05.2728369Z",
+      "exitCode": 0,
+      "seconds": 31.582,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/ServiceWrapperFodexFunV109Tests.fsx"
+      ],
+      "logSha256": "8AAAF9DF3C52F2A0CD4FDEB5425DA761A13E84BF69963FCC53D8A5900B500BAF"
+    },
+    {
+      "label": "fsi-WrapperAgentV412Tests",
+      "utc": "2026-12-07T06:41:53.1083705Z",
+      "exitCode": 0,
+      "seconds": 63.383,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--exec",
+        "Fodex.Supervisor.Tests/WrapperAgentV412Tests.fsx"
+      ],
+      "logSha256": "F284AE07FFC2B6C20B6CCDC7A8B6D8FCDDEB1FEC440CD01A02CD1B0874858316"
+    },
+    {
+      "label": "inventory-readonly-r1",
+      "utc": "2026-12-07T05:38:57.9813976Z",
+      "exitCode": 1,
+      "seconds": 5.437,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "E:/deletable/fodex-model-migration-20261207/Inventory-Models.fsx"
+      ],
+      "logSha256": "F8CA946C0D097884CD17FD0CA68E5EECAA1971582AA1F9EA73221F4951FEA870"
+    },
+    {
+      "label": "inventory-readonly-r2",
+      "utc": "2026-12-07T05:39:27.4894997Z",
+      "exitCode": 1,
+      "seconds": 5.197,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "E:/deletable/fodex-model-migration-20261207/Inventory-Models.fsx"
+      ],
+      "logSha256": "C257A9A9DF2E1F36A15B90EAFB36AABBE366F8EE6409764D38D5AEC58E8FBA59"
+    },
+    {
+      "label": "inventory-readonly-r3",
+      "utc": "2026-12-07T05:39:57.2273468Z",
+      "exitCode": 1,
+      "seconds": 9.975,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "E:/deletable/fodex-model-migration-20261207/Inventory-Models.fsx"
+      ],
+      "logSha256": "369F2207E195E9F1A5A0FE901F0214A042D1B74C7828A408D07C77CD921C1EA9"
+    },
+    {
+      "label": "inventory-readonly-r4",
+      "utc": "2026-12-07T05:42:07.1149844Z",
+      "exitCode": 1,
+      "seconds": 17.492,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "E:/deletable/fodex-model-migration-20261207/Inventory-Models.fsx"
+      ],
+      "logSha256": "ECF7D312AD225D374C9071E98CA3BC416263F727853F79157C548A9AA6497880"
+    },
+    {
+      "label": "inventory-readonly-r5",
+      "utc": "2026-12-07T05:45:35.8532202Z",
+      "exitCode": 0,
+      "seconds": 64.548,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "E:/deletable/fodex-model-migration-20261207/Inventory-Models.fsx"
+      ],
+      "logSha256": "84422EF6C3917871386CF61F3F96B5B479B49F835B578C45BDD354130E60CCA1"
+    },
+    {
+      "label": "migration-persistence-hosts-r7",
+      "utc": "2026-12-07T04:44:02.5909833Z",
+      "exitCode": 1,
+      "seconds": 284.394,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~Model migration persistence V101|FullyQualifiedName~Model policy SQL V101|FullyQualifiedName~actual turn start uses default or priority|FullyQualifiedName~first active AGY without SID|FullyQualifiedName~Service host V111|FullyQualifiedName~Service on node V101",
+        "--logger",
+        "trx;LogFileName=migration-persistence-hosts-r7.trx",
+        "--logger",
+        "console;verbosity=normal",
+        "--blame-hang-timeout",
+        "2m",
+        "--blame-hang-dump-type",
+        "none",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "0CDED395A90A9907C4E10A7B7D11B3D8D11B64CF0E87095BEDEEB170D13F058A"
+    },
+    {
+      "label": "migration-persistence-r6",
+      "utc": "2026-12-07T04:38:06.9170527Z",
+      "exitCode": 1,
+      "seconds": 33.566,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~Model migration persistence V101|FullyQualifiedName~Model policy SQL V101|FullyQualifiedName~actual turn start uses default or priority|FullyQualifiedName~first active AGY without SID",
+        "--logger",
+        "trx;LogFileName=migration-persistence-r6.trx",
+        "--logger",
+        "console;verbosity=normal",
+        "--blame-hang-timeout",
+        "2m",
+        "--blame-hang-dump-type",
+        "none",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "302B5F1EBB294A918CF5EA3DBF6BD57781A45A1E74C395922C50842C36EC6222"
+    },
+    {
+      "label": "native-mixed-codex-r3",
+      "utc": "2026-12-07T07:05:48.9396901Z",
+      "exitCode": 0,
+      "seconds": 145.329,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:LINE_V4_CLOSURE",
+        "--exec",
+        "Fodex.Line.V4.Tests/LineV4LiveTests.fsx",
+        "--",
+        "--execute-live",
+        "--main-provider",
+        "codex"
+      ],
+      "logSha256": "76D207DDF8DD84DAABA977AE3755421091C2FA1F43D94D32656538E92C1210FA"
+    },
+    {
+      "label": "native-mixed-matrix-r1",
+      "utc": "2026-12-07T06:54:00.2443551Z",
+      "exitCode": 1,
+      "seconds": 29.421,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:LINE_V4_CLOSURE",
+        "--exec",
+        "Fodex.Line.V4.Tests/LineV4LiveTests.fsx",
+        "--",
+        "--execute-live"
+      ],
+      "logSha256": "64B0DD2E49EFAECEF1941F9E96A003D6C946BB1A45CC48F098E863D50A8EDD22"
+    },
+    {
+      "label": "native-mixed-matrix-r2",
+      "utc": "2026-12-07T07:02:49.0751193Z",
+      "exitCode": 1,
+      "seconds": 490.972,
+      "expectedFailure": false,
+      "arguments": [
+        "fsi",
+        "--define:LINE_V4_CLOSURE",
+        "--exec",
+        "Fodex.Line.V4.Tests/LineV4LiveTests.fsx",
+        "--",
+        "--execute-live"
+      ],
+      "logSha256": "8D236809908F63912B6B4C59810C0ABE90977BF46E1CBEF7A553AB4A84FB9C04"
+    },
+    {
+      "label": "new-pins-tests-debug-r1",
+      "utc": "2026-12-07T04:10:04.4720302Z",
+      "exitCode": 1,
+      "seconds": 24.366,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~ModelMigration1207",
+        "--logger",
+        "trx;LogFileName=migration-new-debug-r1.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "220E8BC8D1C01FE6CBDB7F5862B9F13C48210CAF6EC894D908AAE8F1C1B513ED"
+    },
+    {
+      "label": "new-pins-tests-debug-r2",
+      "utc": "2026-12-07T04:10:59.7273112Z",
+      "exitCode": 1,
+      "seconds": 34.927,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~ModelMigration1207",
+        "--logger",
+        "trx;LogFileName=migration-new-debug-r2.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "9ED3F44E613F7CF5614F3C3C00360F5F1DA4375DFA339C2354489130C9672AFE"
+    },
+    {
+      "label": "new-pins-tests-debug-r3",
+      "utc": "2026-12-07T04:12:54.6275952Z",
+      "exitCode": 0,
+      "seconds": 79.911,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~ModelMigration1207",
+        "--logger",
+        "trx;LogFileName=migration-new-debug-r3.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "1744FB91AC3BF98D1CE1B880C049D74BA466157DE991666F1EDB3CBAB9634D9F"
+    },
+    {
+      "label": "new-pins-tests-debug-r4",
+      "utc": "2026-12-07T04:20:14.441201Z",
+      "exitCode": 1,
+      "seconds": 415.709,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Debug",
+        "--no-build",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~AGY Hydrogen pair V303|FullyQualifiedName~Console policy V411|FullyQualifiedName~Native preflight V101|FullyQualifiedName~Native model change V101|FullyQualifiedName~Exec actor V307|FullyQualifiedName~Codex app-server actor V307|FullyQualifiedName~Agy actor V307|FullyQualifiedName~Wrapper model owner V412|FullyQualifiedName~Participant manager model V408|FullyQualifiedName~Service registration V412|FullyQualifiedName~FodexAgent shared entry V414|FullyQualifiedName~Observed wrapper V101|FullyQualifiedName~Service on node V101|FullyQualifiedName~Service wrapper V109|FullyQualifiedName~Service host V111|FullyQualifiedName~Console host V413",
+        "--logger",
+        "trx;LogFileName=migration-new-debug-r4.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "47AB4D3C26A55ACFE764E16E5F0BA8CC1F0D00285C6C713D79F5E50967C3F3D7"
+    },
+    {
+      "label": "owners-policy-debug-r5",
+      "utc": "2026-12-07T04:29:42.6035022Z",
+      "exitCode": 1,
+      "seconds": 493.922,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~Wrapper model owner V412|FullyQualifiedName~Participant manager model V408|FullyQualifiedName~Console policy V411|FullyQualifiedName~Codex app-server actor V307",
+        "--logger",
+        "trx;LogFileName=migration-owners-policy-debug-r5.trx",
+        "--logger",
+        "console;verbosity=normal",
+        "--blame-hang-timeout",
+        "2m",
+        "--blame-hang-dump-type",
+        "none",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "C688385DDBFA51870166C94EA2C6A35313326C8655B79B7C1944B7274B233AE1"
+    },
+    {
+      "label": "rpc-capture-debug-r8",
+      "utc": "2026-12-07T04:50:02.7720326Z",
+      "exitCode": 0,
+      "seconds": 55.076,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~actual turn start uses default or priority",
+        "--logger",
+        "trx;LogFileName=rpc-capture-debug-r8.trx",
+        "--logger",
+        "console;verbosity=normal",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "2CBFC3D48559A2FBF50765EFC2685A70A2167923CA7AC722CFB1839C957B4975"
+    },
+    {
+      "label": "service-release-isolated-r2",
+      "utc": "2026-12-07T05:48:20.0267958Z",
+      "exitCode": 0,
+      "seconds": 58.928,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Supervisor.Tests/Fodex.Supervisor.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~Service host V111|FullyQualifiedName~Service wrapper V109.real create|FullyQualifiedName~Service on node V100.real borrowed",
+        "--logger",
+        "trx;LogFileName=service-release-isolated-r2.trx",
+        "--logger",
+        "console;verbosity=normal",
+        "--diag",
+        "E:/deletable/fodex-model-migration-20261207/vstest-service-r2.diag.log",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "8B1F791DEA33A6DBF0C31C7E916285FD4E20B92F2AB0030E1388E66666B72D4D"
+    },
+    {
+      "label": "v4-debug-full-r1",
+      "utc": "2026-12-07T05:03:35.1650211Z",
+      "exitCode": 0,
+      "seconds": 99.559,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Line.V4.Tests/Fodex.Line.V4.Tests.fsproj",
+        "-c",
+        "Debug",
+        "--no-restore",
+        "--logger",
+        "trx;LogFileName=v4-debug-full-r1.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "4B6E6EEF38B890D95B3EBEA645D948191CAA24CF81C2B2C18647E6B2A004AD5D"
+    },
+    {
+      "label": "v4-release-build-r1",
+      "utc": "2026-12-07T04:52:43.1036212Z",
+      "exitCode": 0,
+      "seconds": 160.26,
+      "expectedFailure": false,
+      "arguments": [
+        "build",
+        "Fodex.Line.V4/Fodex.Line.V4.fsproj",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--verbosity",
+        "minimal"
+      ],
+      "logSha256": "303B40C695E58CDE9E5574FABB4FD81BFD2A7170A06B6074AD790A61E2EBF942"
+    },
+    {
+      "label": "v4-release-tests-r1",
+      "utc": "2026-12-07T04:55:41.5681408Z",
+      "exitCode": 0,
+      "seconds": 116.834,
+      "expectedFailure": false,
+      "arguments": [
+        "test",
+        "Fodex.Line.V4.Tests/Fodex.Line.V4.Tests.fsproj",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--logger",
+        "trx;LogFileName=v4-release-r1.trx",
+        "--results-directory",
+        "E:/deletable/fodex-model-migration-20261207/results"
+      ],
+      "logSha256": "7577E633F575A871971673570F21BC78A0BC053777184F6D3B466A535FBE21FA"
+    }
+  ],
+  "testRuns": [
+    {
+      "file": "baseline-codex-pair.trx",
+      "sha256": "180F4969B41EC99C186F6174AA43620BB94F7F945D599C6F42CB1C80E6167CB7",
+      "outcome": "Completed",
+      "total": "2",
+      "passed": "2",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "file": "codex-v302-r2.trx",
+      "sha256": "0EF0066CD9F706809C2C8C3DD615602D07097931DC093909F4B335704A550580",
+      "outcome": "Completed",
+      "total": "10",
+      "passed": "10",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "file": "contract-debug-full-r1.trx",
+      "sha256": "94EB747D161BE7F94D0EE8679DBFE2AA0EC293002AD2152EBEA7C6207398D727",
+      "outcome": "Completed",
+      "total": "112",
+      "passed": "112",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 112
+        }
+      ]
+    },
+    {
+      "file": "contract-release-full-r1.trx",
+      "sha256": "32A14ECD6E85CFDF695D9E1E2E62421C425C0FAA0265CC6FFD9207B09F8CDCD3",
+      "outcome": "Completed",
+      "total": "112",
+      "passed": "112",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 112
+        }
+      ]
+    },
+    {
+      "file": "core-release-full-r1.trx",
+      "sha256": "B54A4BE86BBB28AD8F1AFEB32A97755B6D8959E9963D157B19F3759A148A0085",
+      "outcome": "Failed",
+      "total": "337",
+      "passed": "328",
+      "failed": "9",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Failed",
+          "count": 9
+        },
+        {
+          "outcome": "Passed",
+          "count": 328
+        }
+      ]
+    },
+    {
+      "file": "core-release-partition-01.trx",
+      "sha256": "97F154B9FD907AC38790503F5E3AA9158B65FF00525368CB3221CC853F80B655",
+      "outcome": "Completed",
+      "total": "74",
+      "passed": "74",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 74
+        }
+      ]
+    },
+    {
+      "file": "core-release-partition-02.trx",
+      "sha256": "3F180CD6617386E8278D5DEB8EC80822B038EB0C024C839244B5F3504CA81EE0",
+      "outcome": "Completed",
+      "total": "71",
+      "passed": "71",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 71
+        }
+      ]
+    },
+    {
+      "file": "core-release-partition-03.trx",
+      "sha256": "FAD15017C65061A65FA8CB151806AF898ACA0ADC9DBDF9259067DE3872BD6317",
+      "outcome": "Completed",
+      "total": "71",
+      "passed": "71",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 71
+        }
+      ]
+    },
+    {
+      "file": "core-release-partition-04.trx",
+      "sha256": "B1C6958C5C7FE0667598C9A12518AB60F3498EAFF5B7187A9FEA3C2401C2A22C",
+      "outcome": "Failed",
+      "total": "57",
+      "passed": "56",
+      "failed": "1",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Failed",
+          "count": 1
+        },
+        {
+          "outcome": "Passed",
+          "count": 56
+        }
+      ]
+    },
+    {
+      "file": "core-release-partition-05.trx",
+      "sha256": "7729F61F3A709387F2D142A04FCBB38A6E5135D11C8FE7537D35E708C2545BAB",
+      "outcome": "Failed",
+      "total": "75",
+      "passed": "72",
+      "failed": "1",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Failed",
+          "count": 1
+        },
+        {
+          "outcome": "NotExecuted",
+          "count": 2
+        },
+        {
+          "outcome": "Passed",
+          "count": 72
+        }
+      ]
+    },
+    {
+      "file": "core-release-partition-06.trx",
+      "sha256": "2E291F2CCC47FA098DC174655DF5324B529A44EDA1198496C4D51C494D8374BE",
+      "outcome": "Completed",
+      "total": "75",
+      "passed": "75",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 75
+        }
+      ]
+    },
+    {
+      "file": "core-release-partition-07.trx",
+      "sha256": "2670121519CCC011D3023FF7D37534CAE55915947AD79710F9A0600B1BE641EC",
+      "outcome": "Completed",
+      "total": "73",
+      "passed": "73",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 73
+        }
+      ]
+    },
+    {
+      "file": "core-release-partition-08.trx",
+      "sha256": "D2181571BBA658296782E7D89A0DF85BB65B74BE5661529D16750170D4212FA7",
+      "outcome": "Failed",
+      "total": "74",
+      "passed": "72",
+      "failed": "2",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Failed",
+          "count": 2
+        },
+        {
+          "outcome": "Passed",
+          "count": 72
+        }
+      ]
+    },
+    {
+      "file": "core-release-partition-09.trx",
+      "sha256": "762ABFCA3F4AB3D6DFF69B0918327471703859A54940D927D4984C1FD0093E38",
+      "outcome": "Completed",
+      "total": "75",
+      "passed": "75",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 75
+        }
+      ]
+    },
+    {
+      "file": "core-release-partition-10.trx",
+      "sha256": "B5914AD70E2A7550A59AB4DA0786B634564B130C3DFC1117E1644376A28A3EF4",
+      "outcome": "Completed",
+      "total": "38",
+      "passed": "38",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 38
+        }
+      ]
+    },
+    {
+      "file": "core-release-recheck-r2.trx",
+      "sha256": "60C625B96F281A1154A627822EFB7DA96977BA2C74247AE59D8B240843DFEC12",
+      "outcome": "Completed",
+      "total": "21",
+      "passed": "21",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 21
+        }
+      ]
+    },
+    {
+      "file": "migration-new-debug-r3.trx",
+      "sha256": "8C68F72B17BD25BCB5BACB4F84B1287C255C0C807839CED9CC0C8E3C9475C810",
+      "outcome": "Completed",
+      "total": "0",
+      "passed": "0",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": []
+    },
+    {
+      "file": "migration-new-debug-r4.trx",
+      "sha256": "1E09559904DEDC499F4145A23D2A3C7F67FE672718D77628BE398F7127D32A65",
+      "outcome": "Failed",
+      "total": "66",
+      "passed": "53",
+      "failed": "13",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Failed",
+          "count": 13
+        },
+        {
+          "outcome": "Passed",
+          "count": 53
+        }
+      ]
+    },
+    {
+      "file": "migration-owners-policy-debug-r5.trx",
+      "sha256": "0D366C1CB0D2345F4FD8FC2ABBBF59489A1EEC88A600BF9255C1A9174181EDF4",
+      "outcome": "Failed",
+      "total": "19",
+      "passed": "18",
+      "failed": "1",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Failed",
+          "count": 1
+        },
+        {
+          "outcome": "Passed",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "file": "migration-persistence-hosts-r7.trx",
+      "sha256": "85110D728E811B093F798FE359CC14E2A43360728106807BAE7D2819825A3B98",
+      "outcome": "Failed",
+      "total": "14",
+      "passed": "13",
+      "failed": "1",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Failed",
+          "count": 1
+        },
+        {
+          "outcome": "Passed",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "file": "rpc-capture-debug-r8.trx",
+      "sha256": "5F6FA0645B6ED9CE636DE915D60A3A23512AB890545A86DE2A6236AF1B6439C8",
+      "outcome": "Completed",
+      "total": "1",
+      "passed": "1",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "service-release-isolated-r2.trx",
+      "sha256": "B017F1F7B9577F3515E891F2C4542CC1C07937210B98C8058C57087AE88F2C63",
+      "outcome": "Completed",
+      "total": "4",
+      "passed": "4",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "file": "v4-debug-full-r1.trx",
+      "sha256": "26A75BB20F457C614E461E2B767A79981125FA53C38B12E67B196DB0AA1E5002",
+      "outcome": "Completed",
+      "total": "62",
+      "passed": "62",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 62
+        }
+      ]
+    },
+    {
+      "file": "v4-release-r1.trx",
+      "sha256": "F71A7739AD5AAFAB21B701FBE004B6D4489382C2519E032193D55DFE136D4E4E",
+      "outcome": "Completed",
+      "total": "62",
+      "passed": "62",
+      "failed": "0",
+      "notExecuted": "0",
+      "actualResultOutcomes": [
+        {
+          "outcome": "Passed",
+          "count": 62
+        }
+      ]
+    }
+  ],
+  "coreCoverage": [
+    {
+      "configuration": "release",
+      "interpretation": "Latest per-case outcomes across partitions/retries; not one all-green full run.",
+      "covered": 995,
+      "outcomes": [
+        {
+          "outcome": "NotExecuted",
+          "count": 2
+        },
+        {
+          "outcome": "Passed",
+          "count": 993
+        }
+      ],
+      "notPassed": [
+        {
+          "name": "M021 live opt-in.agy main / four mixed sub kinds",
+          "outcome": "NotExecuted"
+        },
+        {
+          "name": "M021 live opt-in.codex main / four mixed sub kinds",
+          "outcome": "NotExecuted"
+        }
+      ]
+    },
+    {
+      "configuration": "debug",
+      "interpretation": "Latest per-case outcomes across partitions/retries; not one all-green full run.",
+      "covered": 0,
+      "outcomes": [],
+      "notPassed": []
+    }
+  ],
+  "native": [
+    {
+      "case": "20261207-043416-codex-app-server-898d53f0dc404ffb88f538a81f6ea1c9",
+      "passed": true,
+      "turns": [
+        {
+          "adapter": "app-server",
+          "completed": true,
+          "effort": "high",
+          "fast": false,
+          "model": "gpt-6.2-sol",
+          "nativeSid": "NativeAgentSessionId (\"codex\", \"01a24ec8-2310-7db0-a35b-1824fc91958c\")",
+          "provider": "codex",
+          "requestedTier": "default",
+          "round": 1,
+          "seconds": 8.5488901,
+          "servedTier": null,
+          "utc": "2026-12-07T12:34:41.3568336+08:00"
+        },
+        {
+          "adapter": "app-server",
+          "completed": true,
+          "effort": "high",
+          "fast": false,
+          "model": "gpt-6.2-sol",
+          "nativeSid": "NativeAgentSessionId (\"codex\", \"01a24ec8-2310-7db0-a35b-1824fc91958c\")",
+          "provider": "codex",
+          "requestedTier": "default",
+          "round": 2,
+          "seconds": 3.7084926,
+          "servedTier": null,
+          "utc": "2026-12-07T12:34:45.0715228+08:00"
+        }
+      ],
+      "sha256": "177B7B493E6DA808EAC51B3E3B16ADB9EF3FB1849D8DBD285195EDF362B82496"
+    },
+    {
+      "case": "20261207-043547-codex-app-server-2a67a6c0b7134b9e8224b5a6be6adc14",
+      "passed": true,
+      "turns": [
+        {
+          "adapter": "app-server",
+          "completed": true,
+          "effort": "high",
+          "fast": true,
+          "model": "gpt-6.2-sol",
+          "nativeSid": "NativeAgentSessionId (\"codex\", \"01a24ec9-6800-7f51-8887-3ca0b7dcccd6\")",
+          "provider": "codex",
+          "requestedTier": "priority",
+          "round": 1,
+          "seconds": 3.9418238,
+          "servedTier": null,
+          "utc": "2026-12-07T12:35:57.6570829+08:00"
+        },
+        {
+          "adapter": "app-server",
+          "completed": true,
+          "effort": "high",
+          "fast": true,
+          "model": "gpt-6.2-sol",
+          "nativeSid": "NativeAgentSessionId (\"codex\", \"01a24ec9-6800-7f51-8887-3ca0b7dcccd6\")",
+          "provider": "codex",
+          "requestedTier": "priority",
+          "round": 2,
+          "seconds": 5.1434366,
+          "servedTier": null,
+          "utc": "2026-12-07T12:36:02.8068178+08:00"
+        }
+      ],
+      "sha256": "694200F1263E8A7738E0554690C08AB25C674A94B7276D8F6BDFBF727998CA9E"
+    },
+    {
+      "case": "20261207-043638-codex-exec-592dd7a0c74847228f0a7c2f26df70f3",
+      "passed": true,
+      "turns": [
+        {
+          "adapter": "exec",
+          "completed": true,
+          "effort": "high",
+          "fast": true,
+          "model": "gpt-6.2-sol",
+          "nativeSid": "NativeAgentSessionId (\"codex\", \"01a24eca-3280-71c0-b995-dc5036b9a0c9\")",
+          "provider": "codex",
+          "requestedTier": "priority",
+          "round": 1,
+          "seconds": 8.432495,
+          "servedTier": null,
+          "utc": "2026-12-07T12:36:50.7034962+08:00"
+        },
+        {
+          "adapter": "exec",
+          "completed": true,
+          "effort": "high",
+          "fast": true,
+          "model": "gpt-6.2-sol",
+          "nativeSid": "NativeAgentSessionId (\"codex\", \"01a24eca-3280-71c0-b995-dc5036b9a0c9\")",
+          "provider": "codex",
+          "requestedTier": "priority",
+          "round": 2,
+          "seconds": 6.1663437,
+          "servedTier": null,
+          "utc": "2026-12-07T12:36:56.8771327+08:00"
+        }
+      ],
+      "sha256": "DB54154C1663D075F9D534A40D1E0F600847F8B7C460A9891BEE269104ADA91D"
+    },
+    {
+      "case": "20261207-044539-agy-agy-a56a266a394442d3a547d1bc4a6e9d51",
+      "passed": true,
+      "turns": [
+        {
+          "adapter": "agy",
+          "completed": true,
+          "effort": "high",
+          "fast": false,
+          "model": "gemini-4-hydrogen-high",
+          "nativeSid": "NativeAgentSessionId (\"agy\", \"4cfedd83-6284-48f1-8d37-47b54231ffc9\")",
+          "provider": "agy",
+          "requestedTier": null,
+          "round": 1,
+          "seconds": 10.6861632,
+          "servedTier": null,
+          "utc": "2026-12-07T12:45:58.1532583+08:00"
+        },
+        {
+          "adapter": "agy",
+          "completed": true,
+          "effort": "high",
+          "fast": false,
+          "model": "gemini-4-hydrogen-high",
+          "nativeSid": "NativeAgentSessionId (\"agy\", \"4cfedd83-6284-48f1-8d37-47b54231ffc9\")",
+          "provider": "agy",
+          "requestedTier": null,
+          "round": 2,
+          "seconds": 9.8284586,
+          "servedTier": null,
+          "utc": "2026-12-07T12:46:07.9877052+08:00"
+        }
+      ],
+      "sha256": "0933EE8A2CB1ACFF0D80F862B1755C5E7E6458052369F603F928186292E12C9F"
+    },
+    {
+      "case": "20261207-044636-agy-agy-2fd91fa5f4604cf1b57c070885ec3fbd",
+      "passed": true,
+      "turns": [
+        {
+          "adapter": "agy",
+          "completed": true,
+          "effort": "low",
+          "fast": false,
+          "model": "gemini-4-hydrogen-low",
+          "nativeSid": "NativeAgentSessionId (\"agy\", \"9fffbb9b-a7c1-42fc-8fc1-25fda9e50bdc\")",
+          "provider": "agy",
+          "requestedTier": null,
+          "round": 1,
+          "seconds": 10.8113054,
+          "servedTier": null,
+          "utc": "2026-12-07T12:46:54.0696541+08:00"
+        },
+        {
+          "adapter": "agy",
+          "completed": true,
+          "effort": "low",
+          "fast": false,
+          "model": "gemini-4-hydrogen-low",
+          "nativeSid": "NativeAgentSessionId (\"agy\", \"9fffbb9b-a7c1-42fc-8fc1-25fda9e50bdc\")",
+          "provider": "agy",
+          "requestedTier": null,
+          "round": 2,
+          "seconds": 9.2725259,
+          "servedTier": null,
+          "utc": "2026-12-07T12:47:03.3487958+08:00"
+        }
+      ],
+      "sha256": "77B88310AFB1949FAADF2C9A3D5A4E2AAE23E0358265D79B1FE40F9908530747"
+    },
+    {
+      "case": "20261207-044713-agy-agy-00127449fdb6496d8eee8def984bbce7",
+      "passed": true,
+      "turns": [
+        {
+          "adapter": "agy",
+          "completed": true,
+          "effort": "medium",
+          "fast": false,
+          "model": "gemini-4-hydrogen-medium",
+          "nativeSid": "NativeAgentSessionId (\"agy\", \"e588a726-333a-4150-96bf-cd8d5f1f93de\")",
+          "provider": "agy",
+          "requestedTier": null,
+          "round": 1,
+          "seconds": 13.8117266,
+          "servedTier": null,
+          "utc": "2026-12-07T12:47:32.4991024+08:00"
+        },
+        {
+          "adapter": "agy",
+          "completed": true,
+          "effort": "medium",
+          "fast": false,
+          "model": "gemini-4-hydrogen-medium",
+          "nativeSid": "NativeAgentSessionId (\"agy\", \"e588a726-333a-4150-96bf-cd8d5f1f93de\")",
+          "provider": "agy",
+          "requestedTier": null,
+          "round": 2,
+          "seconds": 11.3491663,
+          "servedTier": null,
+          "utc": "2026-12-07T12:47:43.8542836+08:00"
+        }
+      ],
+      "sha256": "9031BAEA63AB3F6BAF43709C4711C7D38E806A323527B3215319520B1B28D396"
+    },
+    {
+      "case": "20261207-044802-agy-agy-e697f44ce7c64da68e79561969517ef9",
+      "passed": true,
+      "turns": [
+        {
+          "adapter": "agy",
+          "completed": true,
+          "effort": "xhigh",
+          "fast": false,
+          "model": "gemini-4-hydrogen-xhigh",
+          "nativeSid": "NativeAgentSessionId (\"agy\", \"1453a1a6-7854-4723-a6ce-41d3bf463c78\")",
+          "provider": "agy",
+          "requestedTier": null,
+          "round": 1,
+          "seconds": 21.4176551,
+          "servedTier": null,
+          "utc": "2026-12-07T12:48:37.2984797+08:00"
+        },
+        {
+          "adapter": "agy",
+          "completed": true,
+          "effort": "xhigh",
+          "fast": false,
+          "model": "gemini-4-hydrogen-xhigh",
+          "nativeSid": "NativeAgentSessionId (\"agy\", \"1453a1a6-7854-4723-a6ce-41d3bf463c78\")",
+          "provider": "agy",
+          "requestedTier": null,
+          "round": 2,
+          "seconds": 10.8965407,
+          "servedTier": null,
+          "utc": "2026-12-07T12:48:48.201007+08:00"
+        }
+      ],
+      "sha256": "A0754A2D6F42A50D4003512048A9CFEABD445450050D06C61BD9562D221CB379"
+    }
+  ],
+  "matrix": [
+    {
+      "case": "20261207-070026-agy-b6238afb4fb74c2c8ec7d50e82817ad2",
+      "rows": [
+        {
+          "completed": 2,
+          "mainProvider": "agy",
+          "n": 3,
+          "nativeSid": "01a24f4e-f49f-73e3-815c-9d0708ad3ad6",
+          "subMode": "wrapper",
+          "subProvider": "codex",
+          "who": "sub-1"
+        },
+        {
+          "completed": 2,
+          "mainProvider": "agy",
+          "n": 5,
+          "nativeSid": "2e0143dd-9672-4d84-acbb-7c08be4e88db",
+          "subMode": "wrapper",
+          "subProvider": "agy",
+          "who": "sub-2"
+        },
+        {
+          "completed": 2,
+          "mainProvider": "agy",
+          "n": 7,
+          "nativeSid": "01a24f4f-0f51-77b2-a4de-cc809ecb3b11",
+          "subMode": "raw",
+          "subProvider": "codex",
+          "who": "sub-3"
+        },
+        {
+          "completed": 2,
+          "mainProvider": "agy",
+          "n": 8,
+          "nativeSid": "edd60949-7fb8-43b3-b5b5-85113e41994d",
+          "subMode": "raw",
+          "subProvider": "agy",
+          "who": "sub-4"
+        }
+      ],
+      "health": {
+        "accepted": 8,
+        "completed": 8,
+        "failed": 0,
+        "participants": [
+          {
+            "completed": 2,
+            "sessionIds": [
+              "01a24f4e-f49f-73e3-815c-9d0708ad3ad6"
+            ],
+            "who": "sub-1"
+          },
+          {
+            "completed": 2,
+            "sessionIds": [
+              "2e0143dd-9672-4d84-acbb-7c08be4e88db"
+            ],
+            "who": "sub-2"
+          },
+          {
+            "completed": 2,
+            "sessionIds": [
+              "01a24f4f-0f51-77b2-a4de-cc809ecb3b11"
+            ],
+            "who": "sub-3"
+          },
+          {
+            "completed": 2,
+            "sessionIds": [
+              "edd60949-7fb8-43b3-b5b5-85113e41994d"
+            ],
+            "who": "sub-4"
+          }
+        ],
+        "pending": 0
+      },
+      "summarySha256": "EB0A6C867CF7EC021B636BBD606B644A0BD7980E2C0B7E71822DA5C1FB79621D"
+    },
+    {
+      "case": "20261207-070438-codex-4af2f74b190649e69f83dde8b1106ca6",
+      "rows": [
+        {
+          "completed": 2,
+          "mainProvider": "codex",
+          "n": 3,
+          "nativeSid": "01a24f52-2469-7443-8af2-7f0b52b44810",
+          "subMode": "wrapper",
+          "subProvider": "codex",
+          "who": "sub-1"
+        },
+        {
+          "completed": 2,
+          "mainProvider": "codex",
+          "n": 5,
+          "nativeSid": "fbacb176-79f9-4e12-9bbc-d76bb6632d65",
+          "subMode": "wrapper",
+          "subProvider": "agy",
+          "who": "sub-2"
+        },
+        {
+          "completed": 2,
+          "mainProvider": "codex",
+          "n": 7,
+          "nativeSid": "01a24f52-22e5-72e1-87cf-e45843c3f77d",
+          "subMode": "raw",
+          "subProvider": "codex",
+          "who": "sub-3"
+        },
+        {
+          "completed": 2,
+          "mainProvider": "codex",
+          "n": 8,
+          "nativeSid": "703f4856-5435-484a-b37d-a178d5380827",
+          "subMode": "raw",
+          "subProvider": "agy",
+          "who": "sub-4"
+        }
+      ],
+      "health": {
+        "accepted": 8,
+        "completed": 8,
+        "failed": 0,
+        "participants": [
+          {
+            "completed": 2,
+            "sessionIds": [
+              "01a24f52-2469-7443-8af2-7f0b52b44810"
+            ],
+            "who": "sub-1"
+          },
+          {
+            "completed": 2,
+            "sessionIds": [
+              "fbacb176-79f9-4e12-9bbc-d76bb6632d65"
+            ],
+            "who": "sub-2"
+          },
+          {
+            "completed": 2,
+            "sessionIds": [
+              "01a24f52-22e5-72e1-87cf-e45843c3f77d"
+            ],
+            "who": "sub-3"
+          },
+          {
+            "completed": 2,
+            "sessionIds": [
+              "703f4856-5435-484a-b37d-a178d5380827"
+            ],
+            "who": "sub-4"
+          }
+        ],
+        "pending": 0
+      },
+      "summarySha256": "29CB8E8EB61B830EB9401158BD88BF1253E1E68524F7AF6366A2ED96E87D57E9"
+    }
+  ],
+  "inventory": {
+    "configWrites": 0,
+    "database": "FodexM018",
+    "dryRun": true,
+    "generationCalls": 0,
+    "rows": [
+      {
+        "classification": "Unknown",
+        "lifecycle": "MigrationAmbiguous",
+        "reason": "Existing root has no authoritative provider/arguments or is not Ready",
+        "rootProvider": null,
+        "topic": "main",
+        "wrapperId": "25ba0327-65ca-4ac7-a792-08607803e060"
+      },
+      {
+        "classification": "Unknown",
+        "lifecycle": "MigrationAmbiguous",
+        "reason": "Existing root has no authoritative provider/arguments or is not Ready",
+        "rootProvider": null,
+        "topic": "legacy-2D9D5F06-4A68-4B03-808D-4F651CAA13FD",
+        "wrapperId": "2d9d5f06-4a68-4b03-808d-4f651caa13fd"
+      },
+      {
+        "classification": "Unknown",
+        "lifecycle": "MigrationAmbiguous",
+        "reason": "Existing root has no authoritative provider/arguments or is not Ready",
+        "rootProvider": null,
+        "topic": "main",
+        "wrapperId": "c9284f1b-1184-4745-9282-5f0bb6ec1c69"
+      },
+      {
+        "classification": "Unknown",
+        "lifecycle": "MigrationAmbiguous",
+        "reason": "Existing root has no authoritative provider/arguments or is not Ready",
+        "rootProvider": null,
+        "topic": "legacy-0F2F4247-C163-41B0-8419-8A573D06D84A",
+        "wrapperId": "0f2f4247-c163-41b0-8419-8a573d06d84a"
+      },
+      {
+        "classification": "Unknown",
+        "lifecycle": "MigrationAmbiguous",
+        "reason": "Existing root has no authoritative provider/arguments or is not Ready",
+        "rootProvider": null,
+        "topic": "main",
+        "wrapperId": "c089f533-8ed1-44fa-ac45-f1b649c5b58a"
+      },
+      {
+        "classification": "Unknown",
+        "lifecycle": "MigrationAmbiguous",
+        "reason": "Existing root has no authoritative provider/arguments or is not Ready",
+        "rootProvider": null,
+        "topic": "main",
+        "wrapperId": "964f2408-cf84-4a3b-880e-f3d8e5f5ce40"
+      },
+      {
+        "adapter": "app-server",
+        "argumentHash": "FC01B2528D1404AC83F3A3B8027AC138B4BC9A5AD1A4125A89281DB64EC8D660",
+        "catalogAt": "2026-12-07T13:45:03.3581772+08:00",
+        "classification": "Valid",
+        "conversationHash": "88BEADD6DBBBE66E8A8180B9E76943B4C16D7BC64FC12C9F8272A503C1338ABE",
+        "effort": "high",
+        "fast": false,
+        "kind": "Native",
+        "memory": true,
+        "model": "gpt-6.1-sol",
+        "number": 2,
+        "participant": "(2L, (83ef32b4-52de-4dad-b407-ff552c6b5c85, None))",
+        "proposal": null,
+        "provider": "codex",
+        "reason": null,
+        "rootArgumentsHash": "026F8DF1EA03D7B70EFB271B507932207D936AB682263415230B2CDC0AE3567A",
+        "rootProvider": "codex",
+        "sessionId": "NativeAgentSessionId (\"codex\", \"01a1f0a4-cbd5-79e0-9581-caf3bb46ea4d\")",
+        "topic": "POC1114Codex",
+        "wrapperId": "83ef32b4-52de-4dad-b407-ff552c6b5c85"
+      },
+      {
+        "classification": "Unknown",
+        "number": 4,
+        "reason": "Nested/raw participant has no persisted native arguments",
+        "topic": "POC1114Codex",
+        "wrapperId": "83ef32b4-52de-4dad-b407-ff552c6b5c85"
+      },
+      {
+        "adapter": "agy",
+        "argumentHash": "C613162DFC5F6DCDC129A50DA628803BCDB82839A84CCC8D3242499EA90E38F0",
+        "catalogAt": "2026-12-07T13:45:10.3437991+08:00",
+        "classification": "Invalid",
+        "conversationHash": "88BEADD6DBBBE66E8A8180B9E76943B4C16D7BC64FC12C9F8272A503C1338ABE",
+        "effort": "high",
+        "fast": false,
+        "kind": "Native",
+        "memory": true,
+        "model": "gemini-3.8-flash-high",
+        "number": 2,
+        "participant": "(2L, (3249c0bf-c9ac-4d60-93ef-fe91760877c0, None))",
+        "proposal": {
+          "Item1": "gemini-4-hydrogen-high",
+          "Item2": "high"
+        },
+        "provider": "agy",
+        "reason": "AGY model gemini-3.8-flash-high with effort high is unavailable; selectable models: gemini-4-hydrogen-high, gemini-4-hydrogen-xhigh, gemini-4-hydrogen-medium, gemini-4-hydrogen-low (Parameter 'model')",
+        "rootArgumentsHash": "DA9708CD5BD28DFCE95D9675B7BF810A82F4774FBF3691629BF538D031F006D4",
+        "rootProvider": "agy",
+        "sessionId": "NativeAgentSessionId (\"agy\", \"893da261-cb22-40d1-9fd4-4e4cb4173e60\")",
+        "topic": "V4AGY1119",
+        "wrapperId": "3249c0bf-c9ac-4d60-93ef-fe91760877c0"
+      },
+      {
+        "adapter": "agy",
+        "argumentHash": "C613162DFC5F6DCDC129A50DA628803BCDB82839A84CCC8D3242499EA90E38F0",
+        "catalogAt": "2026-12-07T13:45:23.5084541+08:00",
+        "classification": "Invalid",
+        "conversationHash": "036862B98A06BC29C21EDB73D01BEDE6023D362AD2BDAC83D0B3FC4D8D77A474",
+        "effort": "high",
+        "fast": false,
+        "kind": "Native",
+        "memory": true,
+        "model": "gemini-3.8-flash-high",
+        "number": 2,
+        "participant": "(2L, (fbbf505e-e95d-4e9e-bd91-7d381bd3039d, None))",
+        "proposal": {
+          "Item1": "gemini-4-hydrogen-high",
+          "Item2": "high"
+        },
+        "provider": "agy",
+        "reason": "AGY model gemini-3.8-flash-high with effort high is unavailable; selectable models: gemini-4-hydrogen-high, gemini-4-hydrogen-xhigh, gemini-4-hydrogen-medium, gemini-4-hydrogen-low (Parameter 'model')",
+        "rootArgumentsHash": "DA9708CD5BD28DFCE95D9675B7BF810A82F4774FBF3691629BF538D031F006D4",
+        "rootProvider": "agy",
+        "sessionId": "NativeAgentSessionId (\"agy\", \"a35cf592-1b04-4813-b585-a501828baae9\")",
+        "topic": "main",
+        "wrapperId": "fbbf505e-e95d-4e9e-bd91-7d381bd3039d"
+      },
+      {
+        "adapter": "agy",
+        "argumentHash": "C613162DFC5F6DCDC129A50DA628803BCDB82839A84CCC8D3242499EA90E38F0",
+        "catalogAt": "2026-12-07T13:45:35.6141587+08:00",
+        "classification": "Invalid",
+        "conversationHash": "27CDBFEC0D7835F357379530A80896ECFA80902C6B5F273D7746BA0D3F293FEA",
+        "effort": "high",
+        "fast": false,
+        "kind": "Native",
+        "memory": true,
+        "model": "gemini-3.8-flash-high",
+        "number": 2,
+        "participant": "(2L, (7e68d6f3-558d-4835-bcff-560dec61894c, None))",
+        "proposal": {
+          "Item1": "gemini-4-hydrogen-high",
+          "Item2": "high"
+        },
+        "provider": "agy",
+        "reason": "AGY model gemini-3.8-flash-high with effort high is unavailable; selectable models: gemini-4-hydrogen-high, gemini-4-hydrogen-xhigh, gemini-4-hydrogen-medium, gemini-4-hydrogen-low (Parameter 'model')",
+        "rootArgumentsHash": "DA9708CD5BD28DFCE95D9675B7BF810A82F4774FBF3691629BF538D031F006D4",
+        "rootProvider": "agy",
+        "sessionId": "NativeAgentSessionId (\"agy\", \"beeddd62-2188-4a49-84de-27a55ab2ff2a\")",
+        "topic": "main",
+        "wrapperId": "7e68d6f3-558d-4835-bcff-560dec61894c"
+      }
+    ],
+    "selections": [
+      {
+        "conversationHash": "036862B98A06BC29C21EDB73D01BEDE6023D362AD2BDAC83D0B3FC4D8D77A474",
+        "defaultRoot": "fbbf505e-e95d-4e9e-bd91-7d381bd3039d",
+        "selected": "fbbf505e-e95d-4e9e-bd91-7d381bd3039d"
+      },
+      {
+        "conversationHash": "27CDBFEC0D7835F357379530A80896ECFA80902C6B5F273D7746BA0D3F293FEA",
+        "defaultRoot": "7e68d6f3-558d-4835-bcff-560dec61894c",
+        "selected": "7e68d6f3-558d-4835-bcff-560dec61894c"
+      },
+      {
+        "conversationHash": "88BEADD6DBBBE66E8A8180B9E76943B4C16D7BC64FC12C9F8272A503C1338ABE",
+        "defaultRoot": "83ef32b4-52de-4dad-b407-ff552c6b5c85",
+        "selected": "83ef32b4-52de-4dad-b407-ff552c6b5c85"
+      }
+    ],
+    "utc": "2026-12-07T13:45:35.6153778+08:00"
+  },
+  "isolatedColdCaseProfile": {
+    "exitCode": 0,
+    "seconds": 3.2031685,
+    "sqlOperations": 256,
+    "maxSqlOperationMs": 346.38149999999996,
+    "peakPendingThreadPoolItems": 1.0,
+    "sha256": "BA5DF256FF02F12AACD2A3CFC0E82455448C188B599619DAAAF46FAC8B57AFBE",
+    "scope": "Isolated retry only; not a trace of the earlier failing full-suite run."
+  },
+  "sharedRnPolicy": "User requested RN remain stopped; formal LINE migration apply and LINE acceptance pending.",
+  "servedTier": "Not reported; requested tier does not prove served tier."
+}

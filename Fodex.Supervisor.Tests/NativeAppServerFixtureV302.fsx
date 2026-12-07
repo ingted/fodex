@@ -83,6 +83,10 @@ let serve endpoint folder = task {
                     | _ -> JsonSerializer.SerializeToElement {| |}
                 let response = JsonSerializer.SerializeToUtf8Bytes {| id=id;result=result |}
                 do! socket.SendAsync(ArraySegment<byte>(response),WebSocketMessageType.Text,true,timeout.Token)
+                // 此 peer 的 turn/start 只模擬 ACK，不模擬模型生成／turn/completed。
+                // payload 測試等待這個 receipt，既確認 request JSON 已關閉，也不偽造 End。
+                if methodName="turn/start" then
+                    writeText (Path.Combine(folder,"turn-start.acknowledged")) "sent"
                 if methodName="thread/compact/start" then
                     // ACK 不是完成。terminal 在另外一個 gate 後才產生，取消則由真正 Proc Stop 結束 peer。
                     writeText (Path.Combine(folder,"compact.pending")) "acknowledged"

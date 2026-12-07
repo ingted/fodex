@@ -166,7 +166,11 @@ let runCase (options:ParseResults<MatrixArgument>) provider =
             let prompt = leader+"\n這是 ECHO 整合測試。現有四個 sub 都已由 wrapper 建立，不要再建立任何 participant。\n"+
                          "工具若失敗，不重送、不自行修復、不改用其他指令，回報錯誤後結束本輪；不讀取或修改檔案。\n"+
                          "請在這一輪發出下面全部八筆 order（同一 who 的兩輪由 hub 依序執行），派完只回 DISPATCHED 並結束本輪。\n"+
-                         "不要 receive、不要等候、不要輪詢。wrapper 會自動把八筆結果作為新 prompt 送回。收到後核對每筆輸出，只有全數正確才最終回覆 "+marker+"。\n"+orders
+                         "不要 receive、不要等候、不要輪詢。wrapper 會自動把八筆結果作為新 prompt 送回。\n"+
+                         // 與下方確定性 graph assertion 的 text.Trim() 一致；native 回答的正常尾端 LF 不是錯字。
+                         // 產品保留原始文字，不能為了 ECHO 驗收而 trim 所有使用者／模型內容。
+                         "收到後依 who/round 核對八筆完整回答：比對時只忽略每筆回答首尾空白與 CR/LF，其餘字元必須完全相同。\n"+
+                         "只有八筆全數正確才最終回覆 "+marker+"。\n"+orders
             printfn "M021_BEGIN main=%s wrapperSid=%A evidence=%s" provider sid evidence
             dispatchStarted <- true
             turnWatch <- Some(Stopwatch.StartNew())

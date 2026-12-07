@@ -12,6 +12,22 @@ namespace Fodex.Supervisor
 module FodexFunctions =
     let builtins =
         [|
+            NativeAgySettingsFodexFunV303.Definitions.builtins
+            ConsolePolicyFodexFunV411.Definitions.builtins
+            NativePreflightFodexFunV101.Definitions.builtins
+            NativeModelChangeFodexFunV101.Definitions.builtins
+            NativeAppServerV307.Definitions.builtins
+            NativeExecV307.Definitions.builtins
+            NativeAgyV307.Definitions.builtins
+            WrapperAgentV412.Definitions.builtins
+            FodexFunRegistrationV412.Definitions.builtins
+            ParticipantManagerFodexFunV408.Definitions.builtins
+            FodexAgentFodexFunV414.Definitions.builtins
+            ServiceObservedWrapperFodexFunV101.Definitions.builtins
+            ServiceHostOnNodeFodexFunV101.Definitions.builtins
+            ServiceWrapperFodexFunV109.Definitions.builtins
+            ServiceHostFodexFunV111.Definitions.builtins
+            ConsoleHostFodexFunV413.Definitions.builtins
             ServiceObservedWrapperFodexFunV100.Definitions.builtins
             ServiceHostOnNodeFodexFunV100.Definitions.builtins
             ServiceAssetReconciliationFodexFunV100.Definitions.builtins
@@ -108,6 +124,7 @@ module FodexFunctions =
             NativeModelCatalogFodexFunV302.Definitions.builtins
             NativeModelDirectoryFodexFunV100.Definitions.builtins
             NativeSettingsFodexFunV301.Definitions.builtins
+            NativeSettingsFodexFunV302.Definitions.builtins
             NativeAgySettingsFodexFunV302.Definitions.builtins
             SharedCacheMcpFodexFunV100.Definitions.builtins
             NativeMcpConfigurationFodexFunV100.Definitions.builtins

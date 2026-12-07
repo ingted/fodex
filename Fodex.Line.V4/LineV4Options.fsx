@@ -84,8 +84,8 @@ let common (ctx:UniContext) (parsed:ParseResults<Argument>) =
         | _ -> None
     let values=parsed.GetAllResults() |> List.choose convert
     let fallback=defaults.GetAllResults() |> List.choose convert
-    let parse=FodexFunctions.pinBase<_,ParseResults<ConsoleArgumentV405>> "4.0.5" "Console.ParseStartup"
-    parse(ctx,ConsolePolicyFodexFunV405.defaults,ConsolePolicyFodexFunV405.parser.PrintCommandLineArguments fallback)
+    let parse=FodexFunctions.pinBase<_,ParseResults<ConsoleArgumentV405>> "4.1.1" "Console.ParseStartup"
+    parse(ctx,ConsolePolicyFodexFunV411.defaults,ConsolePolicyFodexFunV405.parser.PrintCommandLineArguments fallback)
     |> Result.bind(fun settings ->
         let defaultText=ConsolePolicyFodexFunV405.parser.PrintCommandLineArguments(settings.GetAllResults()) |> ConsolePolicyFodexFunV410.quoteTokens
         parse(ctx,defaultText,ConsolePolicyFodexFunV405.parser.PrintCommandLineArguments values))

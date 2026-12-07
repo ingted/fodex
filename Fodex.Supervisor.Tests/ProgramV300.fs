@@ -12,6 +12,26 @@ let main argv =
     | Some serving -> serving.GetAwaiter().GetResult()
     | None ->
         testList "Supervisor" [
+            testList "ModelMigration1207" [
+                NativeAgySettingsFodexFunV303Tests.tests
+                ConsolePolicyFodexFunV411Tests.tests
+                NativePreflightFodexFunV101Tests.tests
+                NativeModelChangeFodexFunV101Tests.tests
+                NativeExecV307Tests.tests
+                NativeAppServerV307Tests.tests
+                NativeAgyFodexFunV307Tests.tests
+                WrapperAgentV412Tests.tests
+                ParticipantManagerFodexFunV408Tests.tests
+                ModelMigrationPersistenceV101Tests.tests
+                ModelPolicySqlV101Tests.tests
+                FodexFunRegistrationV412Tests.tests
+                FodexAgentFodexFunV414Tests.tests
+                ServiceObservedWrapperFodexFunV101Tests.tests
+                ServiceHostOnNodeFodexFunV101Tests.tests
+                ServiceWrapperFodexFunV109Tests.tests
+                ServiceHostFodexFunV111Tests.tests
+                ConsoleHostFodexFunV413Tests.tests
+            ]
             testList "LineV4Core" [ ServiceObservedWrapperFodexFunV100Tests.tests; ServiceHostOnNodeFodexFunV100Tests.tests; ConsoleFrontendFodexFunV100Tests.tests; ConversationProjectionFodexFunV100Tests.tests ]
             testList "1116" [ FodexAgentFodexFunV413Tests.tests; ConsoleHostFodexFunV412Tests.tests; ServiceWrapperFodexFunV108Tests.tests; ServiceHostFodexFunV110Tests.tests; NativeAgyFodexFunV306Tests.tests; NativeExecV306Tests.tests; NativeAppServerV306Tests.tests; NativeCompactFodexFunV304Tests.tests; WrapperAgentV411Tests.tests; ParticipantManagerFodexFunV407Tests.tests; FodexFunRegistrationV411Tests.tests; ConsoleHostFodexFunV411Tests.tests; ServiceWrapperFodexFunV107Tests.tests; ServiceSupervisorFodexFunV107Tests.tests; ServiceMcpFodexFunV102Tests.tests; ServiceHostFodexFunV109Tests.tests; FodexAgentFodexFunV412Tests.tests; NativeProcessFodexFunV304Tests.tests; ServiceProtocolFodexFunV103Tests.tests; ServiceRequestStoreFodexFunV101Tests.tests ]
             testList "Infrastructure" [
@@ -41,6 +61,7 @@ let main argv =
                 NativeModelCatalogFodexFunV302Tests.tests
                 NativeModelDirectoryFodexFunV100Tests.tests
                 NativeSettingsFodexFunV301Tests.tests
+                NativeSettingsFodexFunV302Tests.tests
                 NativeAgySettingsFodexFunV302Tests.tests
                 NativeMcpConfigurationFodexFunV100Tests.tests
                 NativePreflightFodexFunV100Tests.tests

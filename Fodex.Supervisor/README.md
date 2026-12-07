@@ -3,6 +3,18 @@
 目前互動入口請看 [M022：同一 Fodex.Supervisor.exe 的互動模式](README.M022.md)；
 原有 main/sub、wrapper/raw、agy/codex 組合測試保留於 [M021](README.M021.md)。下方是早期版本說明。
 
+## 2026-12-07 model policy／既有 session migration
+
+Program V417 共用 Console.ParseStartup 4.1.1：main 預設 AGY `gemini-4-hydrogen-high/high`，sub 預設 Codex wrapper/exec `gpt-6.2-sol/high`，Fast=false、memory=true。指定 `--mainagent-type codex` 時 main 預設 app-server；明確 `--native-adapter exec` 優先。新預設不覆蓋明確或持久化的設定；帳戶目錄暫時不可用不代表舊模型已撤除。
+
+- CLI／service／v4 的共用 factory 是 FodexAgent 4.1.4，wrapper/registration 4.1.2、manager 4.0.8、adapters 3.0.7。舊版檔與 registry pin 保留。
+- Codex Settings 3.0.2 按目前 model 的 advertised efforts／serviceTiers 檢查，Fast 的 wire tier 統一 `priority`，Standard 為 `default`；`ultra` effort 與 `ultrafast` tier 不混用。不從「Fast」顯示名稱猜能力。
+- AGY Settings 3.0.3 支援帳戶 Fresh 目錄中的 Hydrogen low/medium/high/xhigh canonical pair。單欄 `/effort xhigh` 解析為 xhigh/xhigh；明確的完整 pair 若互相矛盾即拒絕。未知 family/Orchestrator 的 scalar effort 明確 unsupported。
+- 管理操作透過 IAgent／ReActLoop owner，先驗 provider/SID、Fresh catalog 與完整設定，才取消／保存／套用。SQL 保存失敗不套用 native；舊 AGY alias 在成功的明確變更時移除，重啟讀回 canonical pair。首次 AGY turn 尚無真 SID 時保留工作並拒絕變更。
+- 既有 root 用 service `set_model` 或 LINE `**model <SID或Topic> <model> <effort>`；既有 sub 用 ReActLoop.SetNativeModel／編號命令。先 inventory／dry run，再明確套用失效項目；保留有效選擇、provider、N、WSID、native SID 與名冊，不直接 UPDATE SQL。
+
+實際測試、候選與 migration 進度以 [WBS](../notes/202612/20261207/00035.agent%20更新.fix與migration.WBS.md) 為準；這段使用說明不代表尚未驗收的 LINE／部署已通過。下列 V100/V101 內容繼續作歷史參考。
+
 目前的 M010–M016 腳本、共用 logger 與驗收方式請看 [README.M010-M016.md](README.M010-M016.md)。
 
 目前 FGL-native 核心開發請看 [README.V200.md](README.V200.md)。以下保留 V100/V101 歷史說明；

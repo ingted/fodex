@@ -15,6 +15,7 @@ open System.Text
 open Expecto
 open ImplementationTestSupportV300
 open Fodex.Supervisor
+open Fodex.Supervisor.Contracts.Concepts
 
 let key code character shift ctrl = ConsoleKeyInfo(character,code,shift,false,ctrl)
 let withEdit action=withNode(fun node ->
@@ -24,8 +25,13 @@ let withEdit action=withNode(fun node ->
 [<Tests>]
 let tests=testList "M018 console input quotation" [
     testCase "host exit quotation uses Argu and never consumes ordinary prompts" <| fun () -> withNode(fun node ->
-        ConsoleInputFodexFunV300.registerExit node ctx
-        let check=evaluated<string,bool> node ConsoleInputFodexFunV300.targetExit
+        // V300 捕獲 live ctx，不能寫入現在的 quotation SQL。保留此 root-cause assertion，
+        // 再驗證 CLI 實際使用的 input-bound V403；不以停用 serializer 掩蓋舊形狀的問題。
+        FodexFunctions.initialize()
+        Expect.throwsT<ArgumentException> (fun () -> ConsoleInputFodexFunV300.registerExit node ctx)
+            "a live context must be supplied as input, never captured in persisted quotation"
+        let operation=FodexFunBinding.pin<LoggerUtil.UniContext*string,bool> node (Some "4.0.3") ConsolePolicyFodexFunV403.targetExit
+        let check text=operation(ctx,text)
         Expect.equal (check " /exit " |> required) true "host exit"
         Expect.equal (check "explain /exit" |> required) false "ordinary text still goes to wrapper"
         Expect.equal (check "/stop main" |> required) false "wrapper owns stop"

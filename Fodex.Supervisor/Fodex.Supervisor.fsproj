@@ -90,6 +90,7 @@
     <Compile Include="NativeAgentV208.fsx"><Link>fodexFun/NativeAgent/NativeAgentV208.fsx</Link></Compile>
     <Compile Include="NativeSettingsFodexFunV300.fsx"><Link>fodexFun/NativeSettings/NativeSettingsFodexFunV300.fsx</Link></Compile>
     <Compile Include="NativeSettingsFodexFunV301.fsx"><Link>fodexFun/NativeSettings/NativeSettingsFodexFunV301.fsx</Link></Compile>
+    <Compile Include="NativeSettingsFodexFunV302.fsx"><Link>fodexFun/NativeSettings/NativeSettingsFodexFunV302.fsx</Link></Compile>
     <Compile Include="NativeCompactFodexFunV300.fsx"><Link>fodexFun/NativeCompact/NativeCompactFodexFunV300.fsx</Link></Compile>
     <Compile Include="NativeCompactFodexFunV301.fsx"><Link>fodexFun/NativeCompact/NativeCompactFodexFunV301.fsx</Link></Compile>
     <Compile Include="ParticipantListingFodexFunV300.fsx"><Link>fodexFun/ParticipantListing/ParticipantListingFodexFunV300.fsx</Link></Compile>
@@ -303,6 +304,22 @@
     <Compile Include="ConsoleFrontendFodexFunV101.fsx"><Link>fodexFun/ConsoleFrontendFodexFunV101/V101.fsx</Link></Compile>
     <Compile Include="ConsoleFrontendFodexFunV102.fsx" />
     <Compile Include="ConversationProjectionFodexFunV100.fsx"><Link>fodexFun/ConversationProjectionFodexFunV100/V100.fsx</Link></Compile>
+    <Compile Include="NativeAgySettingsFodexFunV303.fsx"><Link>fodexFun/NativeAgySettings/NativeAgySettingsFodexFunV303.fsx</Link></Compile>
+    <Compile Include="ConsolePolicyFodexFunV411.fsx"><Link>fodexFun/ConsolePolicy/ConsolePolicyFodexFunV411.fsx</Link></Compile>
+    <Compile Include="NativePreflightFodexFunV101.fsx"><Link>fodexFun/NativePreflight/NativePreflightFodexFunV101.fsx</Link></Compile>
+    <Compile Include="NativeModelChangeFodexFunV101.fsx"><Link>fodexFun/NativeModelChange/NativeModelChangeFodexFunV101.fsx</Link></Compile>
+    <Compile Include="NativeAppServerV307.fsx"><Link>fodexFun/NativeAppServer/NativeAppServerV307.fsx</Link></Compile>
+    <Compile Include="NativeAgentV307.fsx"><Link>fodexFun/NativeAgent/NativeAgentV307.fsx</Link></Compile>
+    <Compile Include="NativeAgyFodexFunV307.fsx"><Link>fodexFun/NativeAgyFodexFun/NativeAgyFodexFunV307.fsx</Link></Compile>
+    <Compile Include="WrapperAgentV412.fsx"><Link>fodexFun/WrapperAgent/WrapperAgentV412.fsx</Link></Compile>
+    <Compile Include="FodexFunRegistrationV412.fsx"><Link>fodexFun/FodexFunRegistration/FodexFunRegistrationV412.fsx</Link></Compile>
+    <Compile Include="ParticipantManagerFodexFunV408.fsx"><Link>fodexFun/ParticipantManager/ParticipantManagerFodexFunV408.fsx</Link></Compile>
+    <Compile Include="FodexAgentFodexFunV414.fsx"><Link>fodexFun/FodexAgent/FodexAgentFodexFunV414.fsx</Link></Compile>
+    <Compile Include="ServiceObservedWrapperFodexFunV101.fsx"><Link>fodexFun/ServiceObservedWrapper/ServiceObservedWrapperFodexFunV101.fsx</Link></Compile>
+    <Compile Include="ServiceHostOnNodeFodexFunV101.fsx"><Link>fodexFun/ServiceHostOnNode/ServiceHostOnNodeFodexFunV101.fsx</Link></Compile>
+    <Compile Include="ServiceWrapperFodexFunV109.fsx"><Link>fodexFun/ServiceWrapper/ServiceWrapperFodexFunV109.fsx</Link></Compile>
+    <Compile Include="ServiceHostFodexFunV111.fsx"><Link>fodexFun/ServiceHost/ServiceHostFodexFunV111.fsx</Link></Compile>
+    <Compile Include="ConsoleHostFodexFunV413.fsx"><Link>fodexFun/ConsoleHost/ConsoleHostFodexFunV413.fsx</Link></Compile>
     <Compile Include="FodexFunctions.fsx" />
     <Compile Include="FodexAgent.fsx" />
     <None Include="FodexEntry.fsx"><Link>Archive/FodexEntry.fsx</Link></None>
@@ -345,7 +362,8 @@
     <None Include="ProgramV413.fs"><Link>Archive/entrypoint/ProgramV413.fs</Link></None>
     <None Include="ProgramV414.fs"><Link>Archive/ProgramV414.fs</Link></None>
     <None Include="ProgramV415.fs"><Link>Archive/ProgramV415.fs</Link></None>
-    <Compile Include="ProgramV416.fs" />
+    <None Include="ProgramV416.fs"><Link>Archive/entrypoint/ProgramV416.fs</Link></None>
+    <Compile Include="ProgramV417.fs" />
     <!-- Link changes only the project view; explicit TargetPath preserves runtime config lookup. -->
     <None Include="NLog.conf" CopyToOutputDirectory="PreserveNewest"><Link>Archive/NLog.conf</Link><TargetPath>NLog.conf</TargetPath></None>
     <None Include="NLog.M017.conf" CopyToOutputDirectory="PreserveNewest"><Link>Demo/NLog.M017.conf</Link><TargetPath>NLog.M017.conf</TargetPath></None>
