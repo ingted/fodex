@@ -14,7 +14,9 @@ Evaluator 固定 2.2.2、FCS 固定 43.12.403、v4 的 FSharp.Core 固定 10.1.4
 
 執行目錄為 `bin/<configuration>/net10.0/win-x64/`。`--help` 可離線顯示全部 Argu options，不建立 node、不讀 LINE 設定或啟動 native。預設值集中在 [LineV4Options.fsx](LineV4Options.fsx) 的 `defaultArgumentsText`。編譯時使用本機既有 `$HOME/.codex/lib/ParseLine.fsx`；執行時沒有 runtime FSI。
 
-4.0.6 的新建政策與 CLI/service 共用 Console.ParseStartup 4.1.1：main 預設 AGY `gemini-4-hydrogen-high/high`，sub 預設 Codex wrapper/exec `gpt-6.2-sol/high`；Fast=false、memory=true。`--mainagent-type codex` 預設 app-server，明確 `--native-adapter exec` 優先。這些只補未指定項目，不覆蓋已保存的設定或把有效的 `gpt-6.1-sol` 自動換掉。
+4.0.6 起的新建政策與 CLI/service 共用 Console.ParseStartup 4.1.1：main 預設 AGY `gemini-4-hydrogen-high/high`，sub 預設 Codex wrapper/exec `gpt-6.2-sol/high`；Fast=false、memory=true。`--mainagent-type codex` 預設 app-server，明確 `--native-adapter exec` 優先。這些只補未指定項目，不覆蓋已保存的設定或把有效的 `gpt-6.1-sol` 自動換掉。
+
+4.0.7 將同步 wrapper bootstrap 與其首次 quotation SQL resolve 放到專用短命 thread，避免它占住正在等待的 actor/SQL worker；Core console 亦補齊既有 shared-cache MCP 的生命週期，保留沒有 native SID 時的原始錯誤。當前新增的 32 案在 Debug／Release 依各案最後結果全數通過，保留初輪失敗與逾時，不稱一次整套全綠。4.0.7 Release v4 62/62，以及同一 Release Core 的實際 CLI（Codex／AGY 各一輪）、遠端 actor service（各兩輪同 SID）已通過。這些是本機入口證據；RN 仍依使用者要求停止，正式 LINE migration／LINE／PTCS 沒有驗收。完整命令、hash、獨立 FSI 與候選位置見上述 WBS。
 
 先以 `**model list agy`／`**model list codex` 查目前帳戶的 Fresh 目錄。既有 wrapper 用 `**model <SID或Topic> <model> <effort>` 明確修改完整 pair；例如 Hydrogen-medium 必須搭配 medium，不是 high。CLI `/model gemini-4-hydrogen-medium` 或 `/effort medium` 是單欄操作，Core 會解成完整的 medium/medium 並保存，重啟不會被舊 Native_Agy_* alias 蓋回。sub 用同樣的編號命令，由實際 owner 處理。失效設定不默默換模型；目錄暫時不可用亦不視為模型已撤除。執行中 AGY 尚無真正 SID 時先拒絕變更、保留工作。版本與 migration／實際驗收進度見 [WBS](../notes/202612/20261207/00035.agent%20更新.fix與migration.WBS.md)。
 
@@ -74,6 +76,6 @@ CLI 原始 submission、實際 service text、operationId、凍結 WSID／genera
 
 `/exit` 與其他 editor submission 一樣以 `;;` 提交；EOF 或第一次 Ctrl+C 亦進入有界 cleanup。第二次 Ctrl+C 或逾期只結束本 executable 的 own tree。borrowed service library disposal 不終止 caller node；app 最後才關自己建立的 node。停止不刪 SQL、不換 WSID、不清空 transcript。
 
-真實 native 矩陣的 opt-in 入口是 `Fodex.Line.V4.Tests/LineV4LiveTests.fsx`，沿用 M021 fixture，選該次建置的 v4 closure 與 FodexAgent 4.1.4；未傳 `--execute-live` 不啟模型。預設使用可重用的 FodexM021Automation，避免把矩陣測試寫進正式 LINE DB。automation 以 `dotnet fsi --define:LINE_V4_CLOSURE --exec Fodex.Line.V4.Tests/LineV4LiveTests.fsx -- --execute-live` 執行；也可在 FSI 修改完整 defaultArgumentsText。此項驗 Core main/sub 回灌，CLI／LINE／PTCS 仍以另外的真實收發證據驗收。
+真實 native 矩陣的 opt-in 入口是 `Fodex.Line.V4.Tests/LineV4LiveTests.fsx`，沿用 M021 fixture，選該次建置的 v4 closure 與 FodexAgent 4.1.5；未傳 `--execute-live` 不啟模型。預設使用可重用的 FodexM021Automation，避免把矩陣測試寫進正式 LINE DB。automation 以 `dotnet fsi --define:LINE_V4_CLOSURE --exec Fodex.Line.V4.Tests/LineV4LiveTests.fsx -- --execute-live` 執行；也可在 FSI 修改完整 defaultArgumentsText。此項驗 Core main/sub 回灌，CLI／LINE／PTCS 仍以另外的真實收發證據驗收。
 
 回退 v3 前先保存 v4 pending／claimed／Unknown／Delivered 數量與輸出指紋。v3 不認得新 CLI transcript tables，未交付片段須在交付紀錄中列出；不能藉改回 Pending、換 resultRef 或重新發送模型補救。舊 authority、roster、default／selected、SID、argv、output cursor 與 immutable output 均須保留。

@@ -285,15 +285,15 @@
     <Compile Include="NativeAgyFodexFunV306.fsx"><Link>fodexFun/NativeAgyFodexFun/NativeAgyFodexFunV306.fsx</Link></Compile>
     <Compile Include="WrapperAgentV411.fsx"><Link>fodexFun/WrapperAgent/WrapperAgentV411.fsx</Link></Compile>
     <Compile Include="FodexFunRegistrationV411.fsx"><Link>fodexFun/FodexFunRegistration/FodexFunRegistrationV411.fsx</Link></Compile>
-    <Compile Include="ParticipantManagerFodexFunV407.fsx"><Link>fodexFun/ParticipantManagerFodexFun/ParticipantManagerFodexFunV407.fsx</Link></Compile>
-    <Compile Include="FodexAgentFodexFunV412.fsx"><Link>fodexFun/FodexAgentFodexFun/FodexAgentFodexFunV412.fsx</Link></Compile>
+    <Compile Include="ParticipantManagerFodexFunV407.fsx"><Link>fodexFun/ParticipantManager/ParticipantManagerFodexFunV407.fsx</Link></Compile>
+    <Compile Include="FodexAgentFodexFunV412.fsx"><Link>fodexFun/FodexAgent/FodexAgentFodexFunV412.fsx</Link></Compile>
     <Compile Include="ConsoleHostFodexFunV411.fsx"><Link>fodexFun/ConsoleHost/ConsoleHostFodexFunV411.fsx</Link></Compile>
     <Compile Include="ServiceRequestStoreFodexFunV101.fsx"><Link>fodexFun/ServiceRequestStoreFodexFun/ServiceRequestStoreFodexFunV101.fsx</Link></Compile>
     <Compile Include="ServiceWrapperFodexFunV107.fsx"><Link>fodexFun/ServiceWrapperFodexFun/ServiceWrapperFodexFunV107.fsx</Link></Compile>
     <Compile Include="ServiceSupervisorFodexFunV107.fsx"><Link>fodexFun/ServiceSupervisorFodexFun/ServiceSupervisorFodexFunV107.fsx</Link></Compile>
     <Compile Include="ServiceMcpFodexFunV102.fsx"><Link>fodexFun/ServiceMcpFodexFun/ServiceMcpFodexFunV102.fsx</Link></Compile>
     <Compile Include="ServiceHostFodexFunV109.fsx"><Link>fodexFun/ServiceHostFodexFun/ServiceHostFodexFunV109.fsx</Link></Compile>
-    <Compile Include="FodexAgentFodexFunV413.fsx"><Link>fodexFun/FodexAgentFodexFun/FodexAgentFodexFunV413.fsx</Link></Compile>
+    <Compile Include="FodexAgentFodexFunV413.fsx"><Link>fodexFun/FodexAgent/FodexAgentFodexFunV413.fsx</Link></Compile>
     <Compile Include="ConsoleHostFodexFunV412.fsx"><Link>fodexFun/ConsoleHostFodexFun/ConsoleHostFodexFunV412.fsx</Link></Compile>
     <Compile Include="ServiceWrapperFodexFunV108.fsx"><Link>fodexFun/ServiceWrapperFodexFun/ServiceWrapperFodexFunV108.fsx</Link></Compile>
     <Compile Include="ServiceHostFodexFunV110.fsx"><Link>fodexFun/ServiceHostFodexFun/ServiceHostFodexFunV110.fsx</Link></Compile>
@@ -315,11 +315,20 @@
     <Compile Include="FodexFunRegistrationV412.fsx"><Link>fodexFun/FodexFunRegistration/FodexFunRegistrationV412.fsx</Link></Compile>
     <Compile Include="ParticipantManagerFodexFunV408.fsx"><Link>fodexFun/ParticipantManager/ParticipantManagerFodexFunV408.fsx</Link></Compile>
     <Compile Include="FodexAgentFodexFunV414.fsx"><Link>fodexFun/FodexAgent/FodexAgentFodexFunV414.fsx</Link></Compile>
+    <Compile Include="WrapperAgentV413.fsx"><Link>fodexFun/WrapperAgent/WrapperAgentV413.fsx</Link></Compile>
+    <Compile Include="FodexFunRegistrationV413.fsx"><Link>fodexFun/FodexFunRegistration/FodexFunRegistrationV413.fsx</Link></Compile>
+    <Compile Include="ParticipantManagerFodexFunV409.fsx"><Link>fodexFun/ParticipantManager/ParticipantManagerFodexFunV409.fsx</Link></Compile>
+    <Compile Include="FodexAgentFodexFunV415.fsx"><Link>fodexFun/FodexAgent/FodexAgentFodexFunV415.fsx</Link></Compile>
     <Compile Include="ServiceObservedWrapperFodexFunV101.fsx"><Link>fodexFun/ServiceObservedWrapper/ServiceObservedWrapperFodexFunV101.fsx</Link></Compile>
     <Compile Include="ServiceHostOnNodeFodexFunV101.fsx"><Link>fodexFun/ServiceHostOnNode/ServiceHostOnNodeFodexFunV101.fsx</Link></Compile>
     <Compile Include="ServiceWrapperFodexFunV109.fsx"><Link>fodexFun/ServiceWrapper/ServiceWrapperFodexFunV109.fsx</Link></Compile>
     <Compile Include="ServiceHostFodexFunV111.fsx"><Link>fodexFun/ServiceHost/ServiceHostFodexFunV111.fsx</Link></Compile>
     <Compile Include="ConsoleHostFodexFunV413.fsx"><Link>fodexFun/ConsoleHost/ConsoleHostFodexFunV413.fsx</Link></Compile>
+    <Compile Include="ServiceWrapperFodexFunV110.fsx"><Link>fodexFun/ServiceWrapper/ServiceWrapperFodexFunV110.fsx</Link></Compile>
+    <Compile Include="ServiceObservedWrapperFodexFunV102.fsx"><Link>fodexFun/ServiceObservedWrapper/ServiceObservedWrapperFodexFunV102.fsx</Link></Compile>
+    <Compile Include="ServiceHostOnNodeFodexFunV102.fsx"><Link>fodexFun/ServiceHostOnNode/ServiceHostOnNodeFodexFunV102.fsx</Link></Compile>
+    <Compile Include="ServiceHostFodexFunV112.fsx"><Link>fodexFun/ServiceHost/ServiceHostFodexFunV112.fsx</Link></Compile>
+    <Compile Include="ConsoleHostFodexFunV414.fsx"><Link>fodexFun/ConsoleHost/ConsoleHostFodexFunV414.fsx</Link></Compile>
     <Compile Include="FodexFunctions.fsx" />
     <Compile Include="FodexAgent.fsx" />
     <None Include="FodexEntry.fsx"><Link>Archive/FodexEntry.fsx</Link></None>
@@ -363,7 +372,8 @@
     <None Include="ProgramV414.fs"><Link>Archive/ProgramV414.fs</Link></None>
     <None Include="ProgramV415.fs"><Link>Archive/ProgramV415.fs</Link></None>
     <None Include="ProgramV416.fs"><Link>Archive/entrypoint/ProgramV416.fs</Link></None>
-    <Compile Include="ProgramV417.fs" />
+    <None Include="ProgramV417.fs"><Link>Archive/ProgramV417.fs</Link></None>
+    <Compile Include="ProgramV418.fs" />
     <!-- Link changes only the project view; explicit TargetPath preserves runtime config lookup. -->
     <None Include="NLog.conf" CopyToOutputDirectory="PreserveNewest"><Link>Archive/NLog.conf</Link><TargetPath>NLog.conf</TargetPath></None>
     <None Include="NLog.M017.conf" CopyToOutputDirectory="PreserveNewest"><Link>Demo/NLog.M017.conf</Link><TargetPath>NLog.M017.conf</TargetPath></None>

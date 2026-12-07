@@ -13,6 +13,11 @@ let main argv =
     | None ->
         testList "Supervisor" [
             testList "ModelMigration1207" [
+                ServiceWrapperFodexFunV110Tests.tests
+                ServiceObservedWrapperFodexFunV102Tests.tests
+                ServiceHostOnNodeFodexFunV102Tests.tests
+                ServiceHostFodexFunV112Tests.tests
+                ConsoleHostFodexFunV414Tests.tests
                 NativeAgySettingsFodexFunV303Tests.tests
                 ConsolePolicyFodexFunV411Tests.tests
                 NativePreflightFodexFunV101Tests.tests
@@ -20,6 +25,10 @@ let main argv =
                 NativeExecV307Tests.tests
                 NativeAppServerV307Tests.tests
                 NativeAgyFodexFunV307Tests.tests
+                WrapperAgentV413Tests.tests
+                FodexFunRegistrationV413Tests.tests
+                ParticipantManagerFodexFunV409Tests.tests
+                FodexAgentFodexFunV415Tests.tests
                 WrapperAgentV412Tests.tests
                 ParticipantManagerFodexFunV408Tests.tests
                 ModelMigrationPersistenceV101Tests.tests

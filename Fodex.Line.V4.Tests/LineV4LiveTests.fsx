@@ -1,6 +1,6 @@
 // Real native matrix using the existing M021 fixture and the built v4 runtime closure.
 // Automation: dotnet fsi --define:LINE_V4_CLOSURE --exec LineV4LiveTests.fsx -- --execute-live
-// This tests Core V414 main/sub backfeed; LINE/CLI delivery has separate live evidence.
+// This tests Core V415 main/sub backfeed; LINE/CLI delivery has separate live evidence.
 #if !LINE_V4_CLOSURE
 #error "Run with --define:LINE_V4_CLOSURE to select the v4 runtime references."
 #endif
@@ -27,7 +27,7 @@ let defaultArgumentsText="""
 --codex-model gpt-6.2-sol --codex-effort high
 --agy-model gemini-4-hydrogen-high --agy-effort high
 --main-provider codex --main-provider agy --hub-port 18841 --timeout-seconds 300
---fodex-version 4.1.4
+--fodex-version 4.1.5
 """
 let defaults=parser.ParseCommandLine(PL.parseLine [|' '|] (Some '"') None true (defaultArgumentsText.ReplaceLineEndings(" "))).GetAllResults()
 let overrides=parser.ParseCommandLine(fsi.CommandLineArgs |> Array.skip 1 |> Array.filter((<>) "--")).GetAllResults()

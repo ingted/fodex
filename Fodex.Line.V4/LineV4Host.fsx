@@ -134,7 +134,7 @@ let run (parsed:ParseResults<Options.Argument>) (input:TextReader) (output:TextW
         node<-Some system
         let mutable eventActor:IActorRef option=None
         let notify message=eventActor |> Option.iter(fun actor -> actor.Tell message)
-        let start=FodexFunctions.pinBase<ServiceOnNodeInputV100,Task<Result<IActorRef*IAsyncDisposable,exn>>> "1.0.1" "Service.StartOnNode"
+        let start=FodexFunctions.pinBase<ServiceOnNodeInputV100,Task<Result<IActorRef*IAsyncDisposable,exn>>> "1.0.2" "Service.StartOnNode"
         let! started=FodexFunBinding.invokeAsync start (system,ctx,cs,options,cache,(fun sid edge -> notify(Edge(sid,edge))),(fun sid batch -> notify(Native(sid,batch))),ct)
         let supervisor,owned=required started
         service<-Some owned

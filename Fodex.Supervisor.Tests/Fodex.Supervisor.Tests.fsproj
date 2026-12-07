@@ -323,6 +323,8 @@
     <Compile Include="NativePreflightFodexFunV101Tests.fsx"><Link>fodexFun/NativePreflight/NativePreflightFodexFunV101Tests.fsx</Link></Compile>
     <Compile Include="NativeModelChangeFodexFunV101Tests.fsx"><Link>fodexFun/NativeModelChange/NativeModelChangeFodexFunV101Tests.fsx</Link></Compile>
     <Compile Include="NativeOwnerTestSupportV412.fsx"><Link>Fixtures/NativeOwnerTestSupportV412.fsx</Link></Compile>
+    <Compile Include="NativeOwnerTestSupportV413.fsx"><Link>Fixtures/NativeOwnerTestSupportV413.fsx</Link></Compile>
+    <None Include="CompiledFixtureReferences.fsx"><Link>Fixtures/CompiledFixtureReferences.fsx</Link></None>
     <Compile Include="NativeExecV307Tests.fsx"><Link>fodexFun/NativeExec/NativeExecV307Tests.fsx</Link></Compile>
     <Compile Include="NativeAppServerV307Tests.fsx"><Link>fodexFun/NativeAppServer/NativeAppServerV307Tests.fsx</Link></Compile>
     <Compile Include="NativeAgyFodexFunV307Tests.fsx"><Link>fodexFun/NativeAgy/NativeAgyFodexFunV307Tests.fsx</Link></Compile>
@@ -332,11 +334,20 @@
     <Compile Include="ModelPolicySqlV101Tests.fsx"><Link>ModelMigration/ModelPolicySqlV101Tests.fsx</Link></Compile>
     <Compile Include="FodexFunRegistrationV412Tests.fsx"><Link>fodexFun/FodexFunRegistration/FodexFunRegistrationV412Tests.fsx</Link></Compile>
     <Compile Include="FodexAgentFodexFunV414Tests.fsx"><Link>fodexFun/FodexAgent/FodexAgentFodexFunV414Tests.fsx</Link></Compile>
+    <Compile Include="WrapperAgentV413Tests.fsx"><Link>fodexFun/WrapperAgent/WrapperAgentV413Tests.fsx</Link></Compile>
+    <Compile Include="FodexFunRegistrationV413Tests.fsx"><Link>fodexFun/FodexFunRegistration/FodexFunRegistrationV413Tests.fsx</Link></Compile>
+    <Compile Include="ParticipantManagerFodexFunV409Tests.fsx"><Link>fodexFun/ParticipantManager/ParticipantManagerFodexFunV409Tests.fsx</Link></Compile>
+    <Compile Include="FodexAgentFodexFunV415Tests.fsx"><Link>fodexFun/FodexAgent/FodexAgentFodexFunV415Tests.fsx</Link></Compile>
     <Compile Include="ServiceObservedWrapperFodexFunV101Tests.fsx"><Link>fodexFun/ServiceObservedWrapper/ServiceObservedWrapperFodexFunV101Tests.fsx</Link></Compile>
     <Compile Include="ServiceHostOnNodeFodexFunV101Tests.fsx"><Link>fodexFun/ServiceHostOnNode/ServiceHostOnNodeFodexFunV101Tests.fsx</Link></Compile>
     <Compile Include="ServiceWrapperFodexFunV109Tests.fsx"><Link>fodexFun/ServiceWrapper/ServiceWrapperFodexFunV109Tests.fsx</Link></Compile>
     <Compile Include="ServiceHostFodexFunV111Tests.fsx"><Link>fodexFun/ServiceHost/ServiceHostFodexFunV111Tests.fsx</Link></Compile>
     <Compile Include="ConsoleHostFodexFunV413Tests.fsx"><Link>fodexFun/ConsoleHost/ConsoleHostFodexFunV413Tests.fsx</Link></Compile>
+    <Compile Include="ServiceWrapperFodexFunV110Tests.fsx"><Link>fodexFun/ServiceWrapper/ServiceWrapperFodexFunV110Tests.fsx</Link></Compile>
+    <Compile Include="ServiceObservedWrapperFodexFunV102Tests.fsx"><Link>fodexFun/ServiceObservedWrapper/ServiceObservedWrapperFodexFunV102Tests.fsx</Link></Compile>
+    <Compile Include="ServiceHostOnNodeFodexFunV102Tests.fsx"><Link>fodexFun/ServiceHostOnNode/ServiceHostOnNodeFodexFunV102Tests.fsx</Link></Compile>
+    <Compile Include="ServiceHostFodexFunV112Tests.fsx"><Link>fodexFun/ServiceHost/ServiceHostFodexFunV112Tests.fsx</Link></Compile>
+    <Compile Include="ConsoleHostFodexFunV414Tests.fsx"><Link>fodexFun/ConsoleHost/ConsoleHostFodexFunV414Tests.fsx</Link></Compile>
     <Compile Include="ProgramV300.fs" />
     <None Include="TestCases.BeforeRefactor.md" />
   </ItemGroup>
