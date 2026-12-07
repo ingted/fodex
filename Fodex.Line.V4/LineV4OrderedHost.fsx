@@ -50,13 +50,13 @@ let loadApprovedBindings path =
 /// No ActorSystem/process/native is started here. The service connection is the
 /// same typed JSON wire used by Legacy, while generation work uses Ordered SQL.
 let start (system:ActorSystem) (settings:Settings) providerId allowedUser owner
-          (bindings:ApprovedBinding array) metadata materialize (call:Exchange) onAccepted onFocusChanged = task {
+          (bindings:ApprovedBinding array) metadata materialize (call:Exchange) onAccepted onFocusChanged prepareReply = task {
     let store=OrderedStore(AsyncStore settings.ConnectionString,providerId)
     do! store.InitializeAsync CancellationToken.None
     let work=WorkStore store
     do! work.InitializeAsync CancellationToken.None
     let native=OrderedNative(call,onAccepted=onAccepted)
-    let execution=Execution(work,native,materialize)
+    let execution=Execution(work,native,materialize,prepareReply=prepareReply)
     let controls=Controls(work,native,execution)
     let coordinator=WorkCoordinator(system,work,owner,settings.MaxActive,controls.ExecuteAsync)
     try

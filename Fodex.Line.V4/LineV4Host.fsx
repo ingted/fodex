@@ -249,7 +249,8 @@ let run (parsed:ParseResults<Options.Argument>) (input:TextReader) (output:TextW
                  | :? PulseTrade.Comm.ResourceNode.Dynamic.ProviderRegistrationRejected as rejected -> mediaReady.TrySetException(InvalidOperationException rejected.ReasonCode) |> ignore
                  | _ -> ()} |> ignore
         do! mediaReady.Task.WaitAsync(TimeSpan.FromSeconds 30.,ct)
-        let materialize=LineV4OrderedMaterialize.prepare (Options.nativeImageRoot parsed) reader.ReadContentStateAsync reader.ReadImageAsync
+        let materializeInput=
+            LineV4OrderedMaterialize.prepare (Options.nativeImageRoot parsed) reader.ReadContentStateAsync reader.ReadImageAsync
                             (fun (sid,id,payload,token) -> task {
                                 let text=payload.GetRawText()
                                 let! data=call({Wire.request "asset_import" sid with id=id.ToString("N");text=text},token)
@@ -266,9 +267,20 @@ let run (parsed:ParseResults<Options.Argument>) (input:TextReader) (output:TextW
                                         return JsonSerializer.SerializeToElement(required repaired)
                                     | _ -> return invalidOp("Asset import is not complete: "+state.GetString())
                                 else return data })
+        let replyDirectory (head:LineV4Batch.BatchHead)=
+            LineV4ImageReply.turnDirectory (options.GetResult ConsoleArgumentV405.Output_Directory) head.Mapping.WrapperId head.Id
+        let materialize(head,members,renew,token)=task {
+            let! prompt=materializeInput(head,members,renew,token)
+            return prompt |> Option.map(fun text ->
+                let directory=replyDirectory head
+                Directory.CreateDirectory directory |> ignore
+                LineV4ImageReply.describe directory text) }
+        let prepareReply(head,reply:LineV4Protocol.TurnReply,token)=
+            let directory=replyDirectory head
+            LineV4ImageReply.prepare directory (LineV4ImageReply.publish mediaConnection imageStore (head.Id.ToString("N"))) reply.Text token
         let owner=Guid.NewGuid()
         let! endpoint=LineV4OrderedHost.start system settings "fodex-line-v3" allowed owner bindings reader.ReadMetadataAsync materialize call
-                          (fun (sid,id,prompt) -> notify(LineAccepted(sid,id,prompt))) (fun () -> notify FocusChanged)
+                          (fun (sid,id,prompt) -> notify(LineAccepted(sid,id,prompt))) (fun () -> notify FocusChanged) prepareReply
         provider<-Some endpoint
         let native=OrderedNative(call)
         let logicalCreate (root:RootSession) token=task {

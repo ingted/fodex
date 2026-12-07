@@ -10,7 +10,7 @@ dotnet test Fodex.Line.V4.Tests/Fodex.Line.V4.Tests.fsproj
 dotnet build Fodex.Line.V4/Fodex.Line.V4.fsproj -c Release
 ```
 
-Evaluator 固定 2.2.2、FCS 固定 43.12.403、v4 的 FSharp.Core 固定 10.1.403；既有 Core／Contract pins 保留。本輪依使用者確認，範圍限 CLI／LINE 輸入輸出整合，縮圖產生暫緩；v4 已移除 ImageSharp 直接依賴，也未新增 SkiaSharp 直接依賴。PTC 原本的收圖／JPEG storage 處理保留。
+Evaluator 固定 2.2.2、FCS 固定 43.12.403、v4 的 FSharp.Core 固定 10.1.403；既有 Core／Contract pins 保留。v4 沒有 ImageSharp 或 SkiaSharp 直接套件依賴；4.0.5 的發圖功能沿用 PTC 已固定版本的 JPEG encoder。PTC 原本的收圖／JPEG storage 處理保留。
 
 執行目錄為 `bin/<configuration>/net10.0/win-x64/`。`--help` 可離線顯示全部 Argu options，不建立 node、不讀 LINE 設定或啟動 native。預設值集中在 [LineV4Options.fsx](LineV4Options.fsx) 的 `defaultArgumentsText`。編譯時使用本機既有 `$HOME/.codex/lib/ParseLine.fsx`；執行時沒有 runtime FSI。
 
@@ -50,7 +50,15 @@ LINE 收圖後，v4 沿既有 RN media authority 讀取已保存 JPEG，提供 l
 
 executable 從明確的 data-directory 推導 `native-images`，在 process 範圍設定既有 service 使用的非機密 `FODEX_LINE_IMAGE_ROOT`；與繼承設定衝突時在 hosting 前失敗，結束時恢復原值。圖片 materialization 持有既有 physical root lease，避免另一個處理程序同時操作相同 route 暫存檔。
 
-LINE 的 [Image message 規格](https://developers.line.biz/en/reference/messaging-api/#image-message) 要求機器人發送圖片時提供 original／preview URL，預覽上限 1 MB；這不要求本輪的文字回覆與收到圖片交給模型流程自行縮圖。往後新增發圖功能時再補實作與驗收。
+LINE 的 [Image message 規格](https://developers.line.biz/en/reference/messaging-api/nojs/#image-message) 要求機器人發送圖片時提供 HTTPS original／preview URL，預覽上限 1 MB。4.0.5 新增的發圖流程先將圖片正規化成符合此限制的 JPEG，再使用既有 media provider；不改上述收圖流程與 `tryPreviewJpeg` 的原始行為。
+
+### 模型回傳圖片（4.0.5）
+
+LINE batch 的 model envelope 會增加 `outputImageDirectory`，值為 `--output-directory/line-images/<WSID>/<batch ID>`。模型實際產生 PNG/JPEG 後，使用一般 Markdown 圖片引用，例如 `![畫面截圖](<完整檔案路徑>)`；v4 將圖片存入既有 `PtcLineMediaV1`，透過既有 Dynamic provider 核發 original／preview HTTPS URL，再組成 LINE `image` message。純文字回答仍沿用原分頁；圖文混合保留順序。Markdown 程式碼區塊中的範例不會發布成圖片。
+
+僅接受本輪目錄內的實體 PNG/JPEG，拒絕外部 URL、跨目錄與 symbolic link／junction。來源上限 10,000,000 bytes／4,000 萬 pixels；沿用 PTC encoder 將最長邊縮至 2048，必要時降低 JPEG quality，使送出的原圖／預覽共用不超過 1,000,000 bytes 的 JPEG。來源檔案不改寫。capability 有效期 30 天，圖片與 capability 都存 SQL；Ready output 一旦提交就保留原 URL／digest，恢復與 `/next` 不會重新生成或重新核發 URL。
+
+圖片不存在或損毀會明示交付失敗，不再呼叫 native 生成。這是**圖片交付能力**，不會替模型執行截圖，也不繞過 native 工具的拒絕。工作超過原 LINE reply window 時，仍依既有 `/next` 取結果，不使用 LINE Push。程式、SQL、FSI、adapter 與真 LINE 驗收分別記於 [圖片交付紀錄](../doc/LineV4.ImageReply.20261127.md)。
 
 ## Transcript 與恢復
 

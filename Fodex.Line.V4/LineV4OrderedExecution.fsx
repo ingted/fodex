@@ -21,15 +21,18 @@ open LineV4OrderedNative
 module G = PulseTrade.Comm.ResourceNode.Line.LineGeneratorProtocol
 module Commands = LineV4Commands
 
-let outputs (saved:AdmissionRow) outcome (text:string option) =
+let outputsFromPages (saved:AdmissionRow) outcome (pages:byte[][] option) =
     let scope=G.conversationOf saved.Header
     let binding=saved.Binding |> Option.defaultWith(fun () -> invalidOp "ordered-work-binding-missing")
     let make ordinal disposition bytes=
         let reference:G.ResultRef={GeneratorProviderId=scope.GeneratorProviderId;StorageIdentity=scope.StorageIdentity;OriginRef=saved.Origin;OutputOrdinal=ordinal;ResultVersion=1L}
         output reference binding.DisplayScope outcome disposition bytes
-    match text with
-    | Some text -> textPages G.defaultLimits text |> Array.mapi(fun ordinal bytes -> make ordinal G.ResultDisposition.Reply bytes)
+    match pages with
+    | Some pages -> pages |> Array.mapi(fun ordinal bytes -> make ordinal G.ResultDisposition.Reply bytes)
     | None -> [|make 0 (G.ResultDisposition.Ignore "batch-coalesced") [||]|]
+
+let outputs saved outcome text =
+    outputsFromPages saved outcome (text |> Option.map(textPages G.defaultLimits))
 
 let rootValues (root:RootSession)=["@w",box root.Mapping.WrapperId;"@g",box root.Mapping.Generation;"@k",box root.Mapping.Key]
 
@@ -48,13 +51,17 @@ let underRootAsync (sql:AsyncStore) owner (root:RootSession) ct body=task {
 /// Materialize returns None while authoritative media is Pending. It receives a
 /// renew callback for bounded per-item work; it must not wait indefinitely for media.
 type MaterializeBatch = BatchHead*BatchMember array*(unit->Task<unit>)*CancellationToken -> Task<string option>
+/// Prepare immutable LINE message pages before opening the completion transaction.
+/// The default preserves existing text-only callers and control/error replies.
+type PrepareReply = BatchHead*TurnReply*CancellationToken -> Task<byte[][]>
 exception MaterializationFailed of string
 exception MaterializationPending
 
-type Execution(work:WorkStore,native:OrderedNative,materialize:MaterializeBatch) =
+type Execution(work:WorkStore,native:OrderedNative,materialize:MaterializeBatch,?prepareReply:PrepareReply) =
     let store=work.Store
     let sql=store.BaseStore
     let materializing=new SemaphoreSlim(2,2)
+    let prepareReply=defaultArg prepareReply (fun (_,reply,_) -> Task.FromResult(textPages G.defaultLimits reply.Text))
     let intent (lease:WorkLease)=jsonElement lease.Row.Intent
     let root lease ct=task {
         let bound=lease.Row.Binding |> Option.bind _.Root |> Option.defaultWith(fun () -> invalidOp "ordered-root-binding-required")
@@ -82,15 +89,17 @@ type Execution(work:WorkStore,native:OrderedNative,materialize:MaterializeBatch)
         do! execute db ct "UPDATE dbo.LineFodexV3Sessions SET OrderedControlId=@id,OrderedControlEpoch=OrderedControlEpoch+1,OrderedControlState='Pending' WHERE KeyHash=@k AND WrapperId=@w AND Generation=@g AND OrderedControlId IS NULL" values
         let! actual=Sql.scalar db ct "SELECT OrderedControlId FROM dbo.LineFodexV3Sessions WHERE KeyHash=@k AND WrapperId=@w AND Generation=@g" values
         return actual=box(originId lease.Row.Origin) }),ct)
-    let completeBatch db ct (head:BatchHead) (reply:TurnReply) outcome =task {
+    let completeBatchPages db ct (head:BatchHead) (reply:TurnReply) outcome pages =task {
         let! admitted=Sql.rows db ct ("SELECT "+columns+" FROM dbo.LineFodexV3OrderedAdmissions WHERE Kind='BatchMember' AND JSON_VALUE(IntentJson,'$.batchId')=@batch ORDER BY RNSequence") ["@batch",box(head.Id.ToString())] row
         if admitted.Length=0 then invalidOp "ordered-batch-members-missing"
         let carrier=head.ReplyRoute |> Option.defaultWith(fun () -> invalidOp "ordered-batch-carrier-missing")
         for memberRow in admitted do
-            let text=if memberRow.Header.RequestRoute=carrier then Some reply.Text else None
-            do! store.CompleteInTransactionAsync(db,memberRow,outputs memberRow outcome text,(fun _ -> Task.FromResult()),ct)
+            let selected=if memberRow.Header.RequestRoute=carrier then Some pages else None
+            do! store.CompleteInTransactionAsync(db,memberRow,outputsFromPages memberRow outcome selected,(fun _ -> Task.FromResult()),ct)
         let state=if outcome=G.WorkOutcome.Cancelled then "Cancelled" elif outcome=G.WorkOutcome.Indeterminate then "Indeterminate" else "Completed"
         do! sql.CompleteBatchInTransactionAsync(db,"OrderedAdmissionV1",head,reply,state,None,(fun (_,text) -> text),(fun _ -> ""),ct) }
+    let completeBatch db ct head reply outcome =
+        completeBatchPages db ct head reply outcome (textPages G.defaultLimits reply.Text)
     let batch lease ct=task {
         let id=(intent lease).GetProperty("batchId").GetGuid()
         let! head,members=work.CommitAsync(lease,(fun db -> task {
@@ -109,7 +118,17 @@ type Execution(work:WorkStore,native:OrderedNative,materialize:MaterializeBatch)
         elif head.State="Sending" || lease.Stage="DispatchStarted" then
             let! observed=underRoot lease target ct (fun () -> native.ObserveAsync(target.Mapping.WrapperId,id,ct))
             match observed with
-            | TurnCompleted reply -> do! work.CommitAsync(lease,(fun db -> completeBatch db ct head reply G.WorkOutcome.Succeeded),ct)
+            | TurnCompleted reply ->
+                // Native generation is already complete. Publication failure must
+                // never cause a second SendAsync or hold a SQL completion lock.
+                let! reply,outcome,pages=task {
+                    try
+                        let! pages=prepareReply(head,reply,ct)
+                        return reply,G.WorkOutcome.Succeeded,pages
+                    with LineV4ImageReply.ImageReplyFailed reason ->
+                        let failed={reply with Text="圖片未能交付："+reason}
+                        return failed,G.WorkOutcome.Failed,textPages G.defaultLimits failed.Text }
+                do! work.CommitAsync(lease,(fun db -> completeBatchPages db ct head reply outcome pages),ct)
             | _ -> () // Unknown is observation-only; no automatic resend.
         elif head.Prompt.IsNone then
             do! create lease target ct
