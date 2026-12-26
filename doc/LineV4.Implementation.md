@@ -267,3 +267,20 @@ Core Debug／Release build 成功。新四份 tests 合計 **13/13 passed**；�
 Core 證據同在上述暫存目錄：`core-tests.log`、`core-regression.log`、`core-recovery.log`、`core-release-regression.log`、`core-fsi.status.json` 與四份 `fsi-*FodexFunV100.log`。最終檢查 61 個任務文字檔 strict UTF-8／無 NUL／無 U+FFFD，五個既有修改檔 BOM 與 HEAD 一致；Fodex 敏感掃描 57 檔 High=0、Medium=0。全部本輪自有建置／測試 jobs 已結束，未留下自有常駐服務。
 
 恢復邊界：本輪已正式切換 v4，current release 與實測結果見 SECTION 2 最新段落；沒有 production rollback 動作。不得以刪 SQL 或重建 native session 處理後續恢復。
+
+### 2026-12-26 — V4重接獨立RN Node的候選
+
+4.0.8保留既有CLI/service/SQL authority與binding identity，只把RN consumer pins同步為Line0.1.20、Dynamic0.1.18、DurableProxy0.2.29，使用minimal `/resource-node/bootstrap`；Node ActorSystem採bootstrap address.System。否則舊64KiB SDK reader會擋較大的health，固定system name也不能加入具獨立identity的test cluster。既有V4自有node啟停仍保留CancellationToken與timeout，不以只等待SDK Task的wrapper掩蓋取消後的ActorSystem生命週期。
+
+Release build與原dotnet test通過62/62，TRX executed=62/passed=62/failed=0/notExecuted=0；TRX在Fodex.Line.V4.Tests/TestResults/Administrator_Z170-PG_2026-12-26_19_11_45_net10.0.trx。這含原SQL測試，不代表部署中V4 provider已在線或真LINE/native已驗。Root證據 G:/PulseTrade.fs/doc/20261006.REFACTOR/evidence/00351/20261226-sdui-v2/fodex-v408-candidate.json 保存source/binary/TRX hashes。
+
+LINE domain Node與Fodex provider Node為兩個不同程序；domain/SQL/worker不會因Fodex exe啟動就自動嵌入V4，provider不在時RN health仍可成功。logicalBindingId及state路徑中的歷史名稱屬既有authority，不能按名稱判成執行版本或擅自改名。可重做命令：在F:/fodex執行 `dotnet test Fodex.Line.V4.Tests/Fodex.Line.V4.Tests.fsproj -c Release --no-build --no-restore --logger trx`；本次測試選已建的4.0.8 closure。0 tests或全skipped不得列PASS，LINE實際收發仍須另列live證據。
+### V4的核心定位：CLI wrapper，Akka actor是另一個入口
+
+依使用者再次確認，`F:/fodex/Fodex.Line.V4` 的本體是CLI wrapper，本身也能作CLI；為了作為RN Node，另外expose Akka actor供外部使用同一套能力，取代STDIO入口。前文只稱「Fodex execution provider Node」過於簡化，不應據此把它理解成另一套LINE domain後端。Console與actor入口接同一個Service／wrapper／WSID／native session，不另造一套模型執行流程。
+
+實作依據：`F:/fodex/Fodex.Line.V4/LineV4Host.fsx` 在caller-owned node上呼叫 `Service.StartOnNode` 1.0.2，取得supervisor actor後以 `LineV4Transport.exchange supervisor` 建立共同exchange；CLI指令及LINE adapter沿這個service呼叫。`LineV4OrderedHost.fsx` 在同一個V4 ActorSystem建立 `/user/line-fodex-v4-ordered`，作為LINE ordered protocol入口；它是wrapper能力的actor adapter，並非把完整LINE domain/SQL worker搬進V4。`ServiceHostOnNodeFodexFunV102.fsx` 建立service與shared-cache MCP並負責dispose，borrowed service disposal不終止caller-owned node。
+
+因此，V4啟動後預期自己持有15979 Akka port及18825 shared-cache MCP；V4未啟動時沒有18825 listener，不能直接判成另一個外部cache服務遺失，也不應因此額外安裝一個cache。這兩個port仍以實際啟動設定為準。LINE domain Node的8806/19789則屬另一個process；RN Host的8799/19779是第三個process。此處列的是目前prod參考設定，test各port/ActorSystem依安裝profile，不由service或state路徑名字推定。
+
+可區分的驗收是：CLI可使用同一wrapper/session；外部actor呼叫可使用同一wrapper/session；RN registration可達；LINE domain到V4再到回覆carrier的真實鏈路可完成。cluster Up或62/62測試都不能單獨取代後三者的live驗收。MSI版本、V4 assembly版本及deployment environment仍分別從安裝metadata、assembly metadata及profile讀取。

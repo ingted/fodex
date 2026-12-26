@@ -29,7 +29,7 @@ let parser=ArgumentParser.Create<Argument>(programName="Fodex.Line.V4")
 /// FSI users edit this text. The executable parses argv only, with sparse defaults.
 let defaultArgumentsText="""
 --line-account d9System_test2 --akkaport 15979 --cluster-host 127.0.0.1
---bootstrap-health-url http://127.0.0.1:8799/resource-node/healthz
+--bootstrap-health-url http://127.0.0.1:8799/resource-node/bootstrap
 --line-catalog G:/PulseTrade.fs/deployment/services/prod/PulseTradeCommResourceNode/config/line-catalog.json
 --data-directory G:/PulseTrade.fs/deployment/process/dev/Fodex.Line.V4/shared-cli-line/state
 --bindings G:/PulseTrade.fs/deployment/process/dev/Fodex.Line.V4/shared-cli-line/config/ordered-bindings.json

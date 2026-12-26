@@ -1,6 +1,6 @@
 # Fodex LINE v4
 
-本 application 將 v3 ordered provider 編譯成 `Fodex.Line.V4.exe`，CLI 與 LINE 使用同一 node、Service bridge、WSID、wrapper 與 native session。施工與驗收狀態見 [LineV4.Implementation.md](../doc/LineV4.Implementation.md)；正式切換仍須完成其中未結驗收。
+V4 的本體是 CLI wrapper，本身也提供 CLI 操作。為接入 RN，它另外 expose Akka actor，讓外部系統透過 actor 使用同一套能力，取代 STDIO 入口；Console 與 actor 共用同一 node、Service bridge、WSID、wrapper 與 native session。LINE domain/SQL/worker 仍由獨立的 `PulseTrade.Comm.ResourceNode.Line.Host` 提供。施工與驗收狀態見 [LineV4.Implementation.md](../doc/LineV4.Implementation.md)；正式切換仍須完成其中未結驗收。
 
 ## 建置與設定
 
@@ -79,3 +79,15 @@ CLI 原始 submission、實際 service text、operationId、凍結 WSID／genera
 真實 native 矩陣的 opt-in 入口是 `Fodex.Line.V4.Tests/LineV4LiveTests.fsx`，沿用 M021 fixture，選該次建置的 v4 closure 與 FodexAgent 4.1.5；未傳 `--execute-live` 不啟模型。預設使用可重用的 FodexM021Automation，避免把矩陣測試寫進正式 LINE DB。automation 以 `dotnet fsi --define:LINE_V4_CLOSURE --exec Fodex.Line.V4.Tests/LineV4LiveTests.fsx -- --execute-live` 執行；也可在 FSI 修改完整 defaultArgumentsText。此項驗 Core main/sub 回灌，CLI／LINE／PTCS 仍以另外的真實收發證據驗收。
 
 回退 v3 前先保存 v4 pending／claimed／Unknown／Delivered 數量與輸出指紋。v3 不認得新 CLI transcript tables，未交付片段須在交付紀錄中列出；不能藉改回 Pending、換 resultRef 或重新發送模型補救。舊 authority、roster、default／selected、SID、argv、output cursor 與 immutable output 均須保留。
+
+## 4.0.8 候選：接回重構後的RN
+
+V4改用exact RN dependencies：Line0.1.20、Dynamic0.1.18、DurableProxy0.2.29。bootstrap預設使用 `http://127.0.0.1:8799/resource-node/bootstrap` 的小型契約；SDK仍對回應設定1MiB的application-level上限，這不是Akka.Remote的封包規範。啟動ActorSystem時採bootstrap回傳的明確system name，與seed一致，不再固定為舊常數；test cluster可以使用不同名稱及port。
+
+`PulseTrade.Comm.ResourceNode.Line.Host`是獨立LINE domain/SQL/worker Node；本exe則是Fodex execution provider Node。LINE業務路徑需要兩者：V4讀取已配置的LINE domain/SQL事件、註冊自己的generation endpoint，並經既有carrier/receipt交付結果。RN Host本身在線不能證明V4正在執行，V4的cluster Up也不能代替LINE實際回覆。
+
+正式起動入口仍是本exe，於 `F:/fodex` 執行 `./Fodex.Line.V4/bin/Release/net10.0/win-x64/Fodex.Line.V4.exe`；它需要目前設定的SQL、本機加密LINE catalog、shared-cache MCP及可用15979 port。CLI各option稀疏覆寫既有defaults；另選RN時可明傳 `--bootstrap-health-url http://127.0.0.1:<RN_HTTP_PORT>/resource-node/bootstrap` 及 `--akkaport <未占用port>`，同時必須提供該環境自己的LINE catalog、data-directory、bindings、database與output-directory，不能只改port就借用正式authority。關閉以 `/exit;;`、EOF或第一次Ctrl+C走有界cleanup，不刪DB/state或改binding revision。
+
+本節為候選設定說明；build/tests、獨立Node啟動與LINE/native實測結果分開補記。既有state路徑名稱含dev，或logicalBindingId保留歷史字樣，都不是目前部署環境/執行版本的判定依據；以實際啟動參數、bootstrap、assembly metadata與已核准binding為準。
+
+4.0.8候選驗證補記：Release build及原V4 suite62/62通過，TRX核executed62／passed62／failed0／skipped0。這是建置與測試層，live provider與LINE/native收發仍待本輪驗證；詳見上述Implementation紀錄及G:/PulseTrade.fs/doc/20261006.REFACTOR/evidence/00351/20261226-sdui-v2/fodex-v408-candidate.json。

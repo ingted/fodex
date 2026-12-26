@@ -44,7 +44,7 @@ let start (options:ProviderClusterOptions) (ct:CancellationToken) = task {
                    .WithFallback(ActorArguFCell2StringSerialization.config())
                    .WithFallback(ConfigurationFactory.ParseString "akka.cluster.failure-detector.acceptable-heartbeat-pause=9s")
                    .WithFallback(ProviderCluster.config options)
-    let node=ActorSystem.Create(DynamicCluster.ActorSystemName,config)
+    let node=ActorSystem.Create(address.System,config)
     try
         let cluster=Cluster.Get node
         let ready=TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously)

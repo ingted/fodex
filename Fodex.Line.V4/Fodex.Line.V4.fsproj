@@ -5,7 +5,7 @@
     <SelfContained>false</SelfContained>
     <OutputType>Exe</OutputType>
     <AssemblyName>Fodex.Line.V4</AssemblyName>
-    <Version>4.0.7</Version>
+    <Version>4.0.8</Version>
     <LangVersion>preview</LangVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <GenerateProgramFile>false</GenerateProgramFile>
@@ -61,9 +61,9 @@
     <PackageReference Include="Akka.Cluster" Version="[1.5.74]" />
     <PackageReference Include="FAkka.Argu" Version="[10.2.1]" />
     <PackageReference Include="FAkka.FCell2" Version="[10.2.3]" />
-    <PackageReference Include="PulseTrade.Comm.ResourceNode.Line" Version="[0.1.14]" />
-    <PackageReference Include="PulseTrade.Comm.ResourceNode.Dynamic" Version="[0.1.7]" />
-    <PackageReference Include="PulseTrade.Comm.ResourceNode.DurableProxy" Version="[0.2.14]" />
+    <PackageReference Include="PulseTrade.Comm.ResourceNode.Line" Version="[0.1.20]" />
+    <PackageReference Include="PulseTrade.Comm.ResourceNode.Dynamic" Version="[0.1.18]" />
+    <PackageReference Include="PulseTrade.Comm.ResourceNode.DurableProxy" Version="[0.2.29]" />
     <PackageReference Include="FAkka.FSharp.Quotations.Evaluator" Version="[2.2.2]" />
     <PackageReference Include="FSharp.Compiler.Service" Version="[43.12.403]" />
     <PackageReference Update="FSharp.Core" Version="10.1.403" />
