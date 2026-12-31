@@ -48,3 +48,9 @@ dotnet fsi G:\PulseTrade.fs\misc\Read-Chrome-Line.fsx -- --port 9222 --sendTo "d
 ## Backend reopen 後的只讀 checkpoint
 
 00351.iso 於 2026-12-31T09:18:56.9757994Z 通知原版本 SPA／原 PCSL 已完成 backend reopen。fodex 的新狀態 ACK 獲 status=ok、messageId=msg-fsi-c6979c1185f44157aeed95c518bb5594。其後只讀原 LINE message ID 之後的 received，仍為 0；沒有追加 LINE 輸入或重發舊 indeterminate。此為新 COMM 提交恢復的證據，不能推論 LINE 閉環或最早故障根因已修復。時間與欄位追加在 evidence.json 的 afterBackendReopen。
+
+## 暖機確認與兩種 indeterminate 時序
+
+00351.iso 的訊息 msg-fsi-95af68b5a7d946e9bc9307cc94bfe90e 回報：同址 reopen 後，首筆新 append 花 116 秒，SPA 最終在 17:18:57 回 200，GW 已先回 indeterminate。這是協作者的後端觀察，並非本輪自行量測；不能拿它改寫 reopen 前 ce3914 只花約 17ms 的 ingress-response-failed。兩個階段都保留。
+
+fodex 於 17:27:45+08:00 再做唯讀確認：原 LINE message 之後 received 仍為 0；V4 PID90292 未變，新的 list request56cc3d52253a42fd89a67f1198e4575a 仍 ok=true/data=[]。回報已以新的 COMM message msg-fsi-83bfb13435da49ac94088e07b6959def 成功提交。空 runtime 清單不等於持久映射遺失，沒有為取得 ready 而 create/attach。

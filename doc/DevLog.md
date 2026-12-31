@@ -13,3 +13,5 @@ PTC 對話頁最初選 d9System_test、清單為空；改選明確的 d9System_t
 另有 COMM message submit 的 `response-parse / ingress-response-failed / CommitState=indeterminate`。辨識後不重發、不假造 message ID 或繞過正式入口；保留 request ID，將確認送達與待確認回報分開。這與新 LINE 入站缺口是否同根因尚未成立，由 PTC owner 續查。未啟停服務、改 generation、改產品程式或觸碰 test／TA；本輪仍維持 COMM 前景協作，未宣稱全部完成。
 
 後續 checkpoint：00351.iso 在 09:18:56Z 回報同版本／同 PCSL 的 backend reopen；新 ACK 可提交（msg-fsi-c6979c1185f44157aeed95c518bb5594），而原 LINE 訊息之後的 received 仍為 0。這把『新提交可用』與『舊不確定操作是否執行／LINE 是否恢復』分開；沒有重送來換取綠燈，原始根因仍待 PTC owner 查證。
+
+晚到成功的反例：00351.iso 在新的暖機確認（msg-fsi-95af68b5a7d946e9bc9307cc94bfe90e）回報首筆 append 花116秒，SPA最終200晚於GW的indeterminate。故呼叫端逾時／不確定不證明後端未執行，應查原request/receipt，不換ID重送；但這與reopen前17ms的ingress失敗是兩段觀察，不混成同一根因。本方17:27:45只讀原LINE與V4 runtime狀態，仍無received、runtime wrappers=0；持久化映射未因此被判失或重建。
