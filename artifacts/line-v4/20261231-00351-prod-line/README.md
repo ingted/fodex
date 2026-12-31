@@ -1,0 +1,46 @@
+# 00351.iso：prod LINE 與對話頁驗證（2026-12-31）
+
+本次由 `fodex` 支援 `00351.iso`，只驗 prod；test、TA、服務重啟及 generation 變更不在本次操作內。**新 LINE 收發閉環尚未通過**。本目錄保存已成立的分層證據，不能以歷史圖片或 supervisor 回應代替新訊息抵達 native 與回覆 LINE。
+
+## 本次唯一正常訊息
+
+- 收件好友：`d9System_test2`，LINE 客戶端顯示發話者 `NorthPole`。
+- 內容：`接線驗證，請只回覆：FDX00351_PROD_LINE_20261231_161540_92dd8a24`。
+- LINE message ID：`647388579655319808`；客戶端時間 `2026-12-31T08:16:07.229Z`。
+- 只提交一次。`line-sent.png` 實際顯示綠色送出泡泡、Read 與 4:16 PM；因此送出證據不只來自工具 exit 0。
+- 本輪讀回只見這筆 sent，未觀察到 received。`00351.iso` 當時回報 SQL 尚無此次新 route；這是協作者的時點觀察，不是本文件自行驗過所有後端。
+
+## 分層結果
+
+| 層次 | 結果與限制 |
+|---|---|
+| V4 程序 | 本輪觀察 PID 90292、FileVersion 4.0.8.0；歷史 PID 只作此時點證據，不作後續停止指令。 |
+| V4 actor | 既有 ServiceProtocol V101 的 `list` 回 `ok=true`、`kind=wrappers`、`data=[]`；request ID `80b6938250e649f2ac6f8b71be9678d1`。沒有 create、attach 或額外 send；診斷 client ActorSystem 已終止。這不證明 native ready。 |
+| PTC 對話頁 | 同一個 CDP 9222 Chrome，由人類完成登入後驗 `https://my-ai.co.in:81/line`；畫面版本 PTC.SPA 0.3.20、已連線。 |
+| 歷史資料 | 選 `d9System_test2` → `NorthPole`，刷新前後各有 200 個已載入訊息 ID，最大為 8377；本次 marker 未出現。 |
+| 刷新選擇 | 刷新立即把帳號篩選重設為 `d9System_test`；重新選回 test2/NorthPole 後歷史仍在。這是選擇狀態改變，不能宣稱資料遺失。 |
+| 圖片 | 8307、8309、8362、8369 的預覽及原圖視窗均實際解碼顯示；原圖 URL 的路徑種類為 `/original`，其餘三張也核對與 preview source 不同。四次關閉均完成 hidden postcondition。 |
+| 新訊息 E2E | 未完成：尚無新 marker 在 PTC 對話頁、V4 turn 或 LINE 回覆的成立證據。 |
+| COMM 回報 | 出現 `FabricSubmitFailed`，request `gw-durable-ce3914d4c3e64ad69899c286f933cb6b`，stage `response-parse`、reason `ingress-response-failed`、commit `indeterminate`。辨識此狀態後停止重發，不能標為已送達。 |
+
+圖片自然尺寸依序為 1600×837、1281×745、640×320、640×320。8362/8369 是歷史傳輸 fixture，畫面明寫 `NOT A DESKTOP SCREENSHOT`，不能作為本次 native 真實截圖生成證據。各檔案 hash 與觀察欄位見 `evidence.json`。
+
+## 人類可重做的讀取與判讀
+
+位置：本機 Windows，沿用已登入 LINE 的 CDP 9222 Chrome；不要另起 Chrome 或切換 profile。以下是 automation 用法，Visual Studio FSI 使用者可改原腳本 `defaultArgumentsText`。
+
+```powershell
+dotnet fsi G:\PulseTrade.fs\misc\Read-Chrome-Line.fsx -- --port 9222 --sendTo "d9System_test2" --limit 10 --after 647388579655319808 --direction received --max-chars 1200 --json true
+```
+
+這只查目前已載入的 LINE 訊息；空陣列不能單獨證明所有後端都沒有資料。若只是好友資料頁，先確認唯一的 test2 好友，再按綠色 Chat 進入對話；保留任何未送草稿。原共用導航在本次首次聯絡情境停在資料頁，這項工具行為沒有在本輪改碼修復。
+
+瀏覽器驗證：登入 `/line`，以 account option 的 value `d9System_test2` 選定帳號，再點 NorthPole。標籤實際使用全形括號 `（enabled）`，自動化不應假設 ASCII 括號。刷新後先核對帳號，再判讀訊息是否消失。點圖片應開原圖視窗，確認可讀、自然尺寸及關閉可用。不要重送上述歷史 marker；新一輪發送需先與 coordinator 對齊。
+
+## 本輪診斷誤差的原因與修正
+
+第一次原圖關閉探查失敗，原因是 PowerShell → `dotnet fsi` stdin 編碼不一致：PowerShell 原字串碼點正確，管線為 UTF-8/65001，但子 FSI 的 `Console.InputEncoding.CodePage` 是 950。中文定位文字變成其他碼點，關閉鈕未匹配，後續點圖才被殘留遮罩攔截。只改 PowerShell `$OutputEncoding` 仍不足。
+
+本輪以 ASCII F# 原始碼中的 `"\u95dc\u9589\u5716\u7247"` 建立同一個「關閉圖片」字串，先驗碼點 `[38364;38281;22294;29255]`，再驗關閉與其他三張原圖。沒有改產品、expected、圖片資料或延長 5 秒 action/hidden 上限。這份結果撤回「可能是產品關閉失效」的推論；失敗 raw 仍保留於當時 E 槽診斷資料。
+
+後續可重做腳本應保存為明確 UTF-8 檔後交給 `dotnet fsi --exec`，或同時核實管線兩端編碼；不要只看 shell 端設定。E 槽原始診斷可清空，重要結論與選定畫面已保存在本目錄。

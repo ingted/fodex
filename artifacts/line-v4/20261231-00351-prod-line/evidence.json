@@ -1,0 +1,161 @@
+{
+  "observedAtUtc": "2026-12-31T16:48:48.1758643+08:00",
+  "participant": "fodex",
+  "coordinator": "00351.iso",
+  "scope": "prod only; operator explicitly excluded test and TA",
+  "marker": "FDX00351_PROD_LINE_20261231_161540_92dd8a24",
+  "line": {
+    "receiver": "d9System_test2",
+    "sender": "NorthPole",
+    "messageId": "647388579655319808",
+    "timestampUtc": "2026-12-31T08:16:07.229Z",
+    "sendCount": 1,
+    "clientScreenshotReadBadge": true,
+    "receivedCountObserved": 0,
+    "status": "fresh end-to-end NOT PASSED; no resend",
+    "receivedCheckpointUtc": "2026-12-31T08:53:04.1528404Z"
+  },
+  "v4": {
+    "processId": 90292,
+    "pidObservedAt": "2026-12-31T08:14:34.9181984Z",
+    "fileVersion": "4.0.8.0",
+    "actor": "akka.tcp://PulseTradeCommResourceNode@127.0.0.1:15979/user/fodex-supervisor",
+    "operation": "list",
+    "reply": {
+      "data": [],
+      "id": "80b6938250e649f2ac6f8b71be9678d1",
+      "kind": "wrappers",
+      "ok": true,
+      "sid": "00000000-0000-0000-0000-000000000000",
+      "v": 1
+    },
+    "status": "read-only actor response confirmed; zero materialized wrappers; no native readiness claim"
+  },
+  "ptc": {
+    "url": "https://my-ai.co.in:81/line",
+    "uiVersion": "0.3.20",
+    "account": "d9System_test2",
+    "historicalConversation": "NorthPole",
+    "beforeRefreshCount": 200,
+    "afterRefreshCount": 200,
+    "maxLoadedMessageId": 8377,
+    "freshMarkerPresent": false,
+    "accountImmediatelyAfterRefresh": "d9System_test",
+    "accountAfterManualReselection": "d9System_test2",
+    "status": "history retained; UI account selection resets on refresh"
+  },
+  "images": [
+    {
+      "messageId": 8307,
+      "direction": "received",
+      "width": 1600,
+      "height": 837,
+      "previewDecoded": true,
+      "originalRouteDecoded": true
+    },
+    {
+      "messageId": 8309,
+      "direction": "received",
+      "width": 1281,
+      "height": 745,
+      "previewDecoded": true,
+      "originalRouteDecoded": true
+    },
+    {
+      "messageId": 8362,
+      "direction": "accepted",
+      "width": 640,
+      "height": 320,
+      "previewDecoded": true,
+      "originalRouteDecoded": true,
+      "content": "historical transport fixture, not desktop screenshot"
+    },
+    {
+      "messageId": 8369,
+      "direction": "accepted",
+      "width": 640,
+      "height": 320,
+      "previewDecoded": true,
+      "originalRouteDecoded": true,
+      "content": "historical transport fixture, not desktop screenshot"
+    }
+  ],
+  "commFailure": {
+    "requestId": "gw-durable-ce3914d4c3e64ad69899c286f933cb6b",
+    "stage": "response-parse",
+    "reason": "ingress-response-failed",
+    "commitState": "indeterminate",
+    "notResubmittedAfterIdentification": true
+  },
+  "diagnosticEncoding": {
+    "powershellLiteralCodepoints": [
+      38364,
+      38281,
+      22294,
+      29255
+    ],
+    "pipeCodePage": 65001,
+    "fsiInputCodePage": 950,
+    "malformedLabelCodepoints": [
+      63,
+      60462,
+      63,
+      63,
+      59518,
+      63
+    ],
+    "correctedLiteral": "ASCII source with FSharp Unicode escapes",
+    "closeHiddenVerified": true,
+    "productChange": false
+  },
+  "files": [
+    {
+      "name": "line-sent.png",
+      "bytes": 17735,
+      "sha256": "F80268C5B06224A51E3E7BD3346FA048D3634E46EE97E47A2AC4CFD90A4514E8"
+    },
+    {
+      "name": "original-8307.png",
+      "bytes": 140267,
+      "sha256": "9DA640C6C6A012D5F0F951026071E18263F88BBC235CDBA83B64C2A89742CAD3"
+    },
+    {
+      "name": "original-8309.png",
+      "bytes": 306414,
+      "sha256": "F98287B0819538E1D83A4CE3641B5562BE15B2E59C8E525F16D6CCD9179C5333"
+    },
+    {
+      "name": "original-8362.png",
+      "bytes": 103518,
+      "sha256": "EBE9FE9BF4DAD3F9A82B8BDEA544750C84F6F550E31AF95361FFF8A472BD78A9"
+    },
+    {
+      "name": "original-8369.png",
+      "bytes": 104485,
+      "sha256": "810161C22F73FD2DA32E559D9D8C3C37A5D25767EAE58BB77CAA6011C6BFAAAB"
+    },
+    {
+      "name": "ptc-line-authenticated.png",
+      "bytes": 18124,
+      "sha256": "F750593D54758E116C36ECC2332FBF99E08B4FD8C9A7E881281A73E89C8DDA68"
+    },
+    {
+      "name": "ptc-northpole-after-refresh.png",
+      "bytes": 50447,
+      "sha256": "43E9F7699BFB08927D3A91AC48A2C3650FCBFF8C16EECC4EA90CD03F31A2F25A"
+    },
+    {
+      "name": "ptc-northpole.png",
+      "bytes": 50447,
+      "sha256": "43E9F7699BFB08927D3A91AC48A2C3650FCBFF8C16EECC4EA90CD03F31A2F25A"
+    }
+  ],
+  "limits": [
+    "No service restart or generation change",
+    "No test/TA mutation",
+    "No product source changes",
+    "No new native turn observed",
+    "No overall LINE pass claim",
+    "Historical images do not replace the fresh marker case"
+  ]
+}

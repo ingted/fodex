@@ -1,0 +1,13 @@
+# DevLog
+
+## 2026-12-31：以實際 LINE、服務 ACK 與對話投影分辨接線斷點
+
+`00351.iso` 指定先驗 prod 的 d9System_test2，再處理 test；本輪由 fodex 操作既有 CDP 9222 LINE 與已登入的 PTC `/line`。完整選定畫面與可重做讀取指令見 [驗證紀錄](../artifacts/line-v4/20261231-00351-prod-line/README.md)，機器欄位與圖片 hash 見同目錄 `evidence.json`。
+
+判斷分成四層：客戶端確實送出、後端入站／持久接單、native 產生結果、LINE 與 PTC 顯示回覆。原 Send 工具 exit 0 僅代表提交動作完成；本輪再以 LINE message ID 647388579655319808、NorthPole、2026-12-31T08:16:07.229Z 及綠色泡泡／Read 畫面確認客戶端送出。V4 Service `list` 可回應但 `data=[]`，不能據此建立新 wrapper 或宣稱 native ready。新 marker 尚未形成完整回覆證據，因此歷史圖片與 actor ACK 均不能把新 E2E 案例換成 PASS。
+
+PTC 對話頁最初選 d9System_test、清單為空；改選明確的 d9System_test2 後才看到 NorthPole 歷史。刷新會重設 account，但重新選回後 200 筆已載入資料／最大 ID 8377 仍在，故須區分選擇狀態與資料持久性。四張舊圖的 preview、原圖及關閉已驗；其中兩張是明示的傳輸 fixture，不能擴張成 native 生成截圖驗收。
+
+原圖關閉曾被誤判為 UI 遮罩問題。最小反例顯示 shell 原字串正確、UTF-8 管線對上 FSI stdin codepage 950，中文 selector 被轉壞；僅設定 PowerShell OutputEncoding 沒有修正子程序解碼。改用 ASCII F# Unicode escapes 並先核對碼點後，同一 aria-label、5 秒 action 上限與四張實際圖片均通過，產品未改。維護原則是先驗輸入資料及雙端編碼，再把 locator timeout 歸責於 UI；一般重做應用 UTF-8 腳本檔，避免不明編碼的互動 stdin。
+
+另有 COMM message submit 的 `response-parse / ingress-response-failed / CommitState=indeterminate`。辨識後不重發、不假造 message ID 或繞過正式入口；保留 request ID，將確認送達與待確認回報分開。這與新 LINE 入站缺口是否同根因尚未成立，由 PTC owner 續查。未啟停服務、改 generation、改產品程式或觸碰 test／TA；本輪仍維持 COMM 前景協作，未宣稱全部完成。
