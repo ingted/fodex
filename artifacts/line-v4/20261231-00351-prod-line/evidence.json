@@ -157,5 +157,19 @@
     "No new native turn observed",
     "No overall LINE pass claim",
     "Historical images do not replace the fresh marker case"
-  ]
+  ],
+  "afterBackendReopen": {
+    "observedAtUtc": "2026-12-31T09:20:14.8674228Z",
+    "coordinatorMessage": "msg-fsi-699275f254bd4b41a621354f71dc9cc1",
+    "coordinatorReported": "same-version SPA backend reopen using original PCSL",
+    "freshCommAck": {
+      "status": "ok",
+      "messageId": "msg-fsi-c6979c1185f44157aeed95c518bb5594"
+    },
+    "lineReadAfter": "647388579655319808",
+    "lineReceivedCount": 0,
+    "lineAdditionalSends": 0,
+    "oldIndeterminateReissued": false,
+    "scope": "New COMM submit confirmation only; original LINE E2E remains incomplete"
+  }
 }

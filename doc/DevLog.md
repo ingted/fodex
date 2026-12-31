@@ -11,3 +11,5 @@ PTC 對話頁最初選 d9System_test、清單為空；改選明確的 d9System_t
 原圖關閉曾被誤判為 UI 遮罩問題。最小反例顯示 shell 原字串正確、UTF-8 管線對上 FSI stdin codepage 950，中文 selector 被轉壞；僅設定 PowerShell OutputEncoding 沒有修正子程序解碼。改用 ASCII F# Unicode escapes 並先核對碼點後，同一 aria-label、5 秒 action 上限與四張實際圖片均通過，產品未改。維護原則是先驗輸入資料及雙端編碼，再把 locator timeout 歸責於 UI；一般重做應用 UTF-8 腳本檔，避免不明編碼的互動 stdin。
 
 另有 COMM message submit 的 `response-parse / ingress-response-failed / CommitState=indeterminate`。辨識後不重發、不假造 message ID 或繞過正式入口；保留 request ID，將確認送達與待確認回報分開。這與新 LINE 入站缺口是否同根因尚未成立，由 PTC owner 續查。未啟停服務、改 generation、改產品程式或觸碰 test／TA；本輪仍維持 COMM 前景協作，未宣稱全部完成。
+
+後續 checkpoint：00351.iso 在 09:18:56Z 回報同版本／同 PCSL 的 backend reopen；新 ACK 可提交（msg-fsi-c6979c1185f44157aeed95c518bb5594），而原 LINE 訊息之後的 received 仍為 0。這把『新提交可用』與『舊不確定操作是否執行／LINE 是否恢復』分開；沒有重送來換取綠燈，原始根因仍待 PTC owner 查證。

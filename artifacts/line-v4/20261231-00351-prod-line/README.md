@@ -44,3 +44,7 @@ dotnet fsi G:\PulseTrade.fs\misc\Read-Chrome-Line.fsx -- --port 9222 --sendTo "d
 本輪以 ASCII F# 原始碼中的 `"\u95dc\u9589\u5716\u7247"` 建立同一個「關閉圖片」字串，先驗碼點 `[38364;38281;22294;29255]`，再驗關閉與其他三張原圖。沒有改產品、expected、圖片資料或延長 5 秒 action/hidden 上限。這份結果撤回「可能是產品關閉失效」的推論；失敗 raw 仍保留於當時 E 槽診斷資料。
 
 後續可重做腳本應保存為明確 UTF-8 檔後交給 `dotnet fsi --exec`，或同時核實管線兩端編碼；不要只看 shell 端設定。E 槽原始診斷可清空，重要結論與選定畫面已保存在本目錄。
+
+## Backend reopen 後的只讀 checkpoint
+
+00351.iso 於 2026-12-31T09:18:56.9757994Z 通知原版本 SPA／原 PCSL 已完成 backend reopen。fodex 的新狀態 ACK 獲 status=ok、messageId=msg-fsi-c6979c1185f44157aeed95c518bb5594。其後只讀原 LINE message ID 之後的 received，仍為 0；沒有追加 LINE 輸入或重發舊 indeterminate。此為新 COMM 提交恢復的證據，不能推論 LINE 閉環或最早故障根因已修復。時間與欄位追加在 evidence.json 的 afterBackendReopen。
