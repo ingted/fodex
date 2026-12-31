@@ -1,0 +1,2 @@
+F:\fodex\Fodex.Line.V4\Fodex.Line.V4.fsproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.14 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [F:\fodex\Fodex.Line.V4.Tests\Fodex.Line.V4.Tests.fsproj]
+F:\fodex\Fodex.Line.V4.Tests\Fodex.Line.V4.Tests.fsproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.14 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg

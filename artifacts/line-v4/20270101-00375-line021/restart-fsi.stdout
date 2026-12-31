@@ -1,0 +1,14 @@
+[37m[[37m00:44:56 [37mINF[37m] [37mEXPECTO? Running tests...[37m [37m<[37mExpecto[37m>[37m
+[0m[1000D[?25h[INFO][12/31/2026 16:44:59.404Z][Thread 0007][CoordinatedShutdown (akka://v4-before-286a0eccf264404fb5eaf0201ec6cbf6)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[ERROR][12/31/2026 16:44:59.827Z][Thread 0009][akka://v4-after-a1f4e2e5c7f446edb9c1496ce96dbcfb/user/ordered] Ordered protocol operation failed route=617e995c-76c2-4301-8fd6-27e4120d4407
+Cause: System.InvalidOperationException: fixture-metadata-unavailable
+   at LineV4OrderedActor.clo@51-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 57
+   at LineV4OrderedActor.Pipe #2 input at line 90@91-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 92
+[0m[1000D[?25h[INFO][12/31/2026 16:45:00.038Z][Thread 0007][CoordinatedShutdown (akka://v4-after-a1f4e2e5c7f446edb9c1496ce96dbcfb)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[ERROR][12/31/2026 16:45:00.568Z][Thread 0014][akka://v4-metadata-0886044e0ec44de2a0794f9e103a3e5d/user/ordered] Ordered protocol operation failed route=a51383d5-56e2-4600-846e-ea2cc9ea7d3f
+Cause: System.TimeoutException: fixture-route-timeout
+   at LineV4OrderedActor.clo@51-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 57
+   at LineV4OrderedActor.Pipe #2 input at line 90@91-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 92
+[0m[1000D[?25h[INFO][12/31/2026 16:45:00.891Z][Thread 0007][CoordinatedShutdown (akka://v4-metadata-0886044e0ec44de2a0794f9e103a3e5d)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[37m[[37m00:45:00 [37mINF[37m] [37mEXPECTO! [36m3[37m tests run in [32m00:00:04.7642990[37m for [36mLINE v4 restart boundary[37m – [36m3[37m passed, [36m0[37m ignored, [36m0[37m failed, [36m0[37m errored. [36mSuccess![37m [37m<[37mExpecto[37m>[37m
+[0m

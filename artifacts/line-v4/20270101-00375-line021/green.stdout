@@ -1,0 +1,99 @@
+[37m[[37m00:43:45 [37mINF[37m] [37mEXPECTO? Running tests...[37m [37m<[37mExpecto[37m>[37m
+[0m[1000D[?25h[INFO][12/31/2026 16:43:53.549Z][Thread 0006][CoordinatedShutdown (akka://line-v4-test-71851229369d492fb1cc53a7a0be048f)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:43:55.594Z][Thread 0006][CoordinatedShutdown (akka://line-v4-test-4bf5f0a9f178492d9b9d0db9526796b4)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:43:56.699Z][Thread 0006][CoordinatedShutdown (akka://line-v4-test-071db7a9fdba419787a787f797c75143)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:43:57.372Z][Thread 0006][CoordinatedShutdown (akka://line-v4-test-2f03754928e942bda9c038d6b1bc7ef5)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:43:58.369Z][Thread 0006][CoordinatedShutdown (akka://line-v4-test-a1e18a1dfc2b41659595647cae541fc1)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:43:59.865Z][Thread 0006][CoordinatedShutdown (akka://line-v4-test-5eb7e85aa82e4f80a9d2974ef2f60e64)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:44:01.508Z][Thread 0006][CoordinatedShutdown (akka://line-v4-test-9442e249442748cdb2aa5b80b3044e6b)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:44:02.309Z][Thread 0006][CoordinatedShutdown (akka://line-v4-test-4c2c6694712c47afbaf75034928e0da9)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:44:03.245Z][Thread 0006][CoordinatedShutdown (akka://line-v4-test-0b4c112aaf9342d9993283ebde51a4af)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:44:04.297Z][Thread 0012][CoordinatedShutdown (akka://line-v4-test-de9c8adca7594b20a2521c55cc36b90f)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:44:07.489Z][Thread 0012][CoordinatedShutdown (akka://line-v4-display-test-e3b9333dcdb8496cbd0ccd01aa70c844)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:44:08.711Z][Thread 0009][CoordinatedShutdown (akka://v4-before-abc5362e83624c8f9a97cfb65e7681b8)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[ERROR][12/31/2026 16:44:08.813Z][Thread 0014][akka://v4-after-665ef82ea0e04ecaab44599bba118991/user/ordered] Ordered protocol operation failed route=ccdc90ea-89a8-4d53-af78-b98085fa0a65
+Cause: System.InvalidOperationException: fixture-metadata-unavailable
+   at LineV4OrderedActor.clo@51-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 57
+   at LineV4OrderedActor.Pipe #2 input at line 90@91-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 92
+[0m[1000D[?25h[INFO][12/31/2026 16:44:09.006Z][Thread 0009][CoordinatedShutdown (akka://v4-after-665ef82ea0e04ecaab44599bba118991)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[ERROR][12/31/2026 16:44:09.529Z][Thread 0006][akka://v4-metadata-ec98d4ce5b1144b4821e3e4f5267b1f1/user/ordered] Ordered protocol operation failed route=57cfde2b-4c4c-4779-a532-e9754bfbaf31
+Cause: System.TimeoutException: fixture-route-timeout
+   at LineV4OrderedActor.clo@51-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 57
+   at LineV4OrderedActor.Pipe #2 input at line 90@91-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 92
+[0m[1000D[?25h[INFO][12/31/2026 16:44:09.749Z][Thread 0014][CoordinatedShutdown (akka://v4-metadata-ec98d4ce5b1144b4821e3e4f5267b1f1)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[INFO][12/31/2026 16:44:13.810Z][Thread 0014][CoordinatedShutdown (akka://line-v4-test-bfbfbaa2d2304d83a76ad2c6d86535e4)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[37m[[37m00:44:18 [37mINF[37m] [37mEXPECTO! [36m68[37m tests run in [32m00:00:32.7278264[37m for [36mLINE v4[37m – [36m68[37m passed, [36m0[37m ignored, [36m0[37m failed, [36m0[37m errored. [36mSuccess![37m [37m<[37mExpecto[37m>[37m
+[0m[1000D[?25h[37m[[37m00:44:18 [37mINF[37m] [37mEXPECTO?! Summary...
+Passed: [36m 68
+	LINE v4.LINE v4 outgoing image regression.real SQL restart and next retain the unattempted image reference
+	LINE v4.LINE v4 outgoing image regression.worker publishes a completed image or a permanent failure without resending native work
+	LINE v4.LINE v4 outgoing image regression.prepared image output remains byte-identical through chunk replay
+	LINE v4.LINE v4 outgoing image regression.six images are paged within the protocol bound
+	LINE v4.LINE v4 outgoing image regression.SQL media and capability survive publisher disposal
+	LINE v4.LINE v4 outgoing image regression.missing and corrupt image produce a visible failure
+	LINE v4.LINE v4 outgoing image regression.outside path and external URL are rejected before publication
+	LINE v4.LINE v4 outgoing image regression.fenced Markdown examples are not published
+	LINE v4.LINE v4 outgoing image regression.plain answers retain the existing text pagination bytes
+	LINE v4.LINE v4 outgoing image regression.text and images preserve order and multiline Chinese
+	LINE v4.LINE v4 outgoing image regression.native image reference is delivered as an image, not a path
+	LINE v4.LINE v4 outgoing image regression.artifact instruction preserves input and isolates wrapper turns
+	LINE v4.LINE v4 deferred thumbnail.deferred preview still checks capability validity before loading image bytes
+	LINE v4.LINE v4 deferred thumbnail.publication cannot issue an unusable preview URL when thumbnail generation is deferred
+	LINE v4.LINE v4 deferred thumbnail.oversized preview remains unimplemented while original reads and stream budget remain available
+	LINE v4.LINE v4 deferred thumbnail.eligible preview serves the original bytes without re-encoding
+	LINE v4.LINE v4 presentation.actual native stderr owner logs through Akka NLog to files while stdout stderr remain empty
+	LINE v4.LINE v4 presentation.the observed hi answer remains readable with actual raw hub show and labels toggles
+	LINE v4.LINE v4 presentation.LINE batch display preserves sequence and has an image placeholder without exposing IDs or paths
+	LINE v4.LINE v4 presentation.LINE display decodes the envelope once per layer and preserves original Unicode and literal escapes
+	LINE v4.LINE v4 presentation.missing names are explicit and display line boundaries preserve bodies
+	LINE v4.LINE v4 presentation.LINE input uses the projected sender and inserts a group only for grouped conversations
+	LINE v4.LINE v4 presentation.cliinfo rules distinguish kinds and keep focused participant settings out of another wrapper
+	LINE v4.LINE v4 presentation.cliinfo uses Argu and the existing participant selector grammar
+	LINE v4.LINE v4 presentation.slow and out-of-order name reads preserve each input-answer pair without blocking other groups
+	LINE v4.LINE v4 presentation.zero argv uses the complete default argstring with shared deployment paths and sparse overrides
+	LINE v4.LINE v4 prompt history.redirected editor returns complete submissions and discards partial EOF input
+	LINE v4.LINE v4 prompt history.multiline layout places the caret correctly without emitting literal newlines in rows
+	LINE v4.LINE v4 prompt history.write failure is surfaced and leaves usable in-memory history
+	LINE v4.LINE v4 prompt history.corrupt history is reported and preserved while in-memory recall still works
+	LINE v4.LINE v4 prompt history.empty history arrows preserve input and empty submissions are not recorded
+	LINE v4.LINE v4 prompt history.history selection replaces a draft and remains editable without submitting
+	LINE v4.LINE v4 prompt history.whole prompts persist as readable UTF8 JSON and cycle both ways after reload
+	LINE v4.LINE v4 route database.packaged schema readiness requires operator-ignore archive and recovers through the official initializer
+	LINE v4.LINE v4 route database.explicit reader uses the same isolated database for route authority, decryption and settings fallback
+	LINE v4.LINE v4 route database.omitted route database retains the official production and special-test selection rules
+	LINE v4.LINE v4 restart boundary.metadata failure before first Admit persists no receipt, root or batch and same identity can retry
+	LINE v4.LINE v4 restart boundary.lost Admit reply, new actor system and a failed metadata read never duplicate batch or native send
+	LINE v4.LINE v4 restart boundary.explicit route database is accepted separately from the provider database
+	LINE v4.LINE v4 host closure.V36 occupied port fails before bootstrap and preserves the existing listener
+	LINE v4.LINE v4 host closure.LINE input display waits for the matching service ACK and never resends pending sends
+	LINE v4.LINE v4 host closure.asset root follows the explicit data directory and process configuration is restored on failure
+	LINE v4.LINE v4 host closure.V40 deployment paths resolve against application directory independently of native cwd
+	LINE v4.LINE v4 host closure.Evaluator 2.2.2 and FCS 43.12.403 evaluate and invoke the actual core quotation
+	LINE v4.LINE v4 host closure.display actor starts with its bounded mailbox and acknowledges the drain barrier
+	LINE v4.LINE v4 host closure.normal console keeps the editor writer identity; JSON keeps diagnostics separate and restores stdout on failure
+	LINE v4.LINE v4 host closure.cursor-owning editor quotation preserves the redirected reader writer fallback
+	LINE v4.LINE v4 recovery SQL.batch materialization holds the physical root lease through asset import and releases it while pending
+	LINE v4.LINE v4 recovery SQL.V33 old physical owner blocks lifecycle work, then release recovers the same root without sending
+	LINE v4.LINE v4 recovery SQL.V32 legacy root without provider evidence stays ambiguous until explicit verified migration
+	LINE v4.LINE v4 recovery SQL.V30 V31 frozen v3 roster, separate default/selection, SID and immutable output survive v4 initialization
+	LINE v4.LINE v4 CLI transcript.V20 cancelled partial turn emits no delta transcript and can still correlate later feedback
+	LINE v4.LINE v4 CLI transcript.SendAll journal correlation does not confuse its CLI command with the expanded draft prompt
+	LINE v4.LINE v4 CLI transcript.V21 cause zero never pairs the first available AgentEnd
+	LINE v4.LINE v4 CLI transcript.V21 delayed feedback appends to its proven old CLI operation after a different turn
+	LINE v4.LINE v4 CLI transcript.V17 V18 V19 V20 completion before ACK keeps original input and only full public response
+	LINE v4.LINE v4 CLI delivery SQL.V25 concurrent normal completion and next claim each CLI fragment once across independent stores
+	LINE v4.LINE v4 CLI delivery SQL.V34 operation id cannot change input or frozen target
+	LINE v4.LINE v4 CLI delivery SQL.V24 V26 normal output and CLI claim roll back together; replay preserves bytes
+	LINE v4.LINE v4 CLI delivery SQL.V23 V27 V28 next claims immutable pages, retries reuse output, and only Accepted delivers
+	LINE v4.LINE v4 focus.focus actor snapshots stay immutable when a later conversation is selected
+	LINE v4.LINE v4 focus.ambiguous existing roots fail without silently creating a replacement
+	LINE v4.LINE v4 focus.V08 V10 ordinary group traffic preserves focus and explicit setagent changes it after commit
+	LINE v4.LINE v4 focus.V06 V07 startup restores valid choice and does not guess among groups
+	LINE v4.LINE v4 scope.V03 another group's SID and prefix cannot select or target its wrapper
+	LINE v4.LINE v4 scope.V02 equal main topics in different groups keep separate wrappers and selections
+	LINE v4.LINE v4 scope.V04 V05 unauthorized or absent stable user id saves terminal Ignore with no roots or work
+	LINE v4.LINE v4 scope.V01 group, user and room use authoritative distinct conversation keys[37m
+Ignored: [36m 0[37m
+Failed: [36m  0[37m
+Errored: [36m 0[37m [37m<[37mExpecto[37m>[37m
+[0m

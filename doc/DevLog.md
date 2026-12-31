@@ -46,3 +46,9 @@ metadata 是接單前的原始資料 authority，讀取失敗可以早於 SQL �
 真正缺口是隔離選庫：V4 的 `--database` 是 provider/native/quotation SQL，LineStore 的 route/settings SQL 另按 catalog credential 的既有規則選 PTCLine。換 actor port、catalog 或 Describe 成功都不能證明 route 讀取到 test DB。現用 Line 0.1.20 已有 `createWithDatabase`，所以 4.0.9 只新增 `--line-route-database` 並讓所有 reader store 共用同一 factory；不升套件、不改 credential/account/settings authority。省略仍維持原預設，兩參數 CLR constructor 保留。真 SQL 加密 route 測試使用新生成 DB/login/key/credential，實際解密與 settings fallback 都指向 explicit DB，unknown route／跨 account 仍拒絕。
 
 完整 V4 67/67、兩檔獨立 FSI 3/3 和 2/2、VSTest discovery 67；scope、指令、權限、正式／隔離參數區分及失敗停止條件見 [00375 隔離紀錄](../artifacts/line-v4/20270101-00375-v4-isolation/README.md)。這是同 process 重建 ActorSystem，加 service Exchange fixture 的 native send 計數，不冒稱跨 process／真 native／LINE E2E。交付沿原 V4 executable 給 PTC owner 做跨 process 整合；本輪只建置 Debug 4.0.9，正式 4.0.8 Release、使用者 console/草稿與正式 DB 均未動。舊三筆忽略決策不由本支線重新送入 V4。
+
+### 同日續交付：library 已更新不代表部署 DB 已 readiness
+
+00351.iso 發布 Line0.1.21 後要求同步 active consumer，V4 續進4.0.10。該版把 operator-ignore 審計表納入 schema readiness；只看 restore/build 成功無法證明部署 DB 具備它。新增測試先在0.1.20的 packaged initializer 得到 archive table不存在的 RED，再於0.1.21驗完整初始化、缺表拒絕及沿原 initializer 修復。全程在生成 DB，沒有讓 reader／V4 startup偷偷跑 migration，也沒有直接修改正式 schema。正式 route DB 必須由 PTC owner 部署，未完成前不切 prod V4。
+
+正式本機 feed 與 restore nupkg hash一致；完整compiled68/68、獨立FSI3/3與3/3、discovery68。新候選與之前4.0.9用同一Debug輸出目錄，必須按本次version/hash辨識，不能把歷史capture當現用binary的證據。命令、限制與原始結果見 [Line0.1.21續交付](../artifacts/line-v4/20270101-00375-line021/README.md)；Release4.0.8仍未變。本項是schema相容性證據，RN端的技術重試／ACK／ignore語意與跨process整合由後續案例另外驗證。

@@ -93,6 +93,17 @@ let tests=testSequenced <| testList "LINE v4 route database" [
         Expect.throws (fun () -> reader.ReadMetadataAsync(Guid.NewGuid(),ct) |> wait |> ignore) "unknown route cannot use a caller-supplied event"
         sql cs "UPDATE dbo.PtcLineRoute SET Account='another-account'" []
         Expect.throws (fun () -> reader.ReadMetadataAsync(route,ct) |> wait |> ignore) "another account's route remains rejected"))
+    testCase "packaged schema readiness requires operator-ignore archive and recovers through the official initializer" <| fun () -> withDatabase(fun cs -> withCatalog cs (fun db config _ ->
+        // Provision only this generated DB with the package's actual migrations;
+        // the V4 reader never silently migrates a deployment's route database.
+        LineSchema.initialize cs
+        Expect.equal (scalar cs "SELECT CASE WHEN OBJECT_ID('dbo.PtcLineOperatorIgnoredWorkV1') IS NULL THEN 0 ELSE 1 END" |> Convert.ToInt32) 1 "the active package includes operator-ignore custody schema"
+        use store=LineStore.createWithDatabase (Some db) config
+        LineStore.validateSchemaAsync store ct |> finish
+        sql cs "DROP TABLE dbo.PtcLineOperatorIgnoredWorkV1" []
+        Expect.throwsT<InvalidOperationException> (fun () -> LineStore.validateSchemaAsync store ct |> finish) "missing archive is not a ready route database"
+        LineSchema.initialize cs
+        LineStore.validateSchemaAsync store ct |> finish))
 ]
 #if INTERACTIVE
 if runTestsWithCLIArgs [] (fsi.CommandLineArgs |> Array.skip 1) tests<>0 then failwith "LineV4RouteDatabaseTests failed"
