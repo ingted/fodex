@@ -1,0 +1,13 @@
+{
+  "receiver": "d9System_test2",
+  "port": 9222,
+  "exactMessage": "**listagent",
+  "baselineMessageId": "647430851629417346",
+  "baselineReturnedCount": 3,
+  "observedAtUtc": "2027-01-01T02:11:00.9761305+08:00",
+  "sendCount": 1,
+  "state": "single submit and one fresh LINE reply confirmed; no resend",
+  "sendAttemptUtc": "2027-01-01T02:11:20.7286633+08:00",
+  "sentMessageId": "647448512484606178",
+  "receivedMessageId": "647448519682031804"
+}

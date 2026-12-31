@@ -1,0 +1,25 @@
+{
+  "account": "d9System_test2",
+  "database": "FodexM018",
+  "observedUtc": "2026-12-31T18:17:49.8844044+00:00",
+  "queryKind": "exact parameterized SELECT COUNT",
+  "rows": [
+    {
+      "count": 0,
+      "inbound": 8383,
+      "route": "466828d084634f27ba6861e2f4fecbc1"
+    },
+    {
+      "count": 0,
+      "inbound": 8384,
+      "route": "f3167feed8284ac58498ccb4b49f2f54"
+    },
+    {
+      "count": 0,
+      "inbound": 8385,
+      "route": "960985e62626464083c57d87572600e6"
+    }
+  ],
+  "server": "localhost",
+  "total": 0
+}

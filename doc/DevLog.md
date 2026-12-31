@@ -52,3 +52,15 @@ metadata 是接單前的原始資料 authority，讀取失敗可以早於 SQL �
 00351.iso 發布 Line0.1.21 後要求同步 active consumer，V4 續進4.0.10。該版把 operator-ignore 審計表納入 schema readiness；只看 restore/build 成功無法證明部署 DB 具備它。新增測試先在0.1.20的 packaged initializer 得到 archive table不存在的 RED，再於0.1.21驗完整初始化、缺表拒絕及沿原 initializer 修復。全程在生成 DB，沒有讓 reader／V4 startup偷偷跑 migration，也沒有直接修改正式 schema。正式 route DB 必須由 PTC owner 部署，未完成前不切 prod V4。
 
 正式本機 feed 與 restore nupkg hash一致；完整compiled68/68、獨立FSI3/3與3/3、discovery68。新候選與之前4.0.9用同一Debug輸出目錄，必須按本次version/hash辨識，不能把歷史capture當現用binary的證據。命令、限制與原始結果見 [Line0.1.21續交付](../artifacts/line-v4/20270101-00375-line021/README.md)；Release4.0.8仍未變。本項是schema相容性證據，RN端的技術重試／ACK／ignore語意與跨process整合由後續案例另外驗證。
+
+### 同日：Node identity 與 live outbox 觀察不能用較弱 fixture 代替
+
+交給 00351.iso 的單檔整合案例使用真 RN registrar、request-aware SDK、Ingress/Composition/registered G、SQL、原 controller／PCSL，V4 只有可計數 Exchange fixture。單 ActorSystem 混 RN/provider role 會讓 SDK 的 registrar ActorIdentity 保持 local address，過不了與 cluster member address 的比對；改成兩個分離 ActorSystems、同一隔離 cluster 後保留並通過原 gate，沒有放寬 owner 驗證或 timeout。這是同 process 的實 TCP／SDK 測試，不能冒稱部署程序隔離或真 native。
+
+另一反例是 SQL 已 Admitted、consumer ConfirmSent=1/TaskFault=0，而另開 CommHub 的 outbox recovery reader仍 Pending1。它是該 Hub 的 stream snapshot，不是 writer 的 live follower。最小修正先只看原 consumer 自動 ACK，再用原 producer 對同 frozen envelope 的既有 confirmed replay 分支取 AdmissionConfirmed/EventsPersisted0，最後僅一次 fresh reader驗 durable Confirmed。不能靠再發工作喚醒恢復、循環開新 Hub、延 timeout 或改 expected。原 200ms budget過期後仍同 delivery/metadata、prepare1、fixture acceptance1；1/1由本方實跑後交接。00351.iso再重測1/1、High0/Medium0，並在 G repo `a226de33f`提交；正式證據由其維護於 `doc/20261006.REFACTOR/evidence/00373/20270101-line-recovery/`。
+
+### 同日：正常 LINE 驗收先確認語法，區分 protocol／runtime／可見回覆
+
+RN/LineNode切換由 coordinator執行，本方維持原前景 V4 不動，先驗同 UID 的 Describe（原provider/storage/v1/7caps）、Service list與原三 route精確COUNT0。不能把Node native binding或V4 image HTTP provider冒稱ordered endpoint的catalog解析；空runtime清單也不等於歷史消失。
+
+交辦中的 service_list並非目前LINE typed parser的合法控制，未知plain text可能進模型。確認後改用一筆精確 **listagent，不加破壞語法的marker，以新平台ID／時間追蹤。原Source分支為SQL immediate結果，真LINE約4.287秒實收，原生畫面已檢視且composer空白。沒有重送舊三筆、啟新V4或重建legacy root。指令、限制、安全欄位及收發／畫面證據見 [prod只讀與新LINE](../artifacts/line-v4/20270101-00375-prod-readiness/README.md)；PTC projection/carrier等由owner另驗，不以這份畫面代簽。

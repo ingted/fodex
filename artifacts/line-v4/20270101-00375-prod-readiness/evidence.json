@@ -1,0 +1,171 @@
+{
+  "date": "2027-01-01",
+  "participant": "fodex",
+  "coordinator": "00351.iso",
+  "authorizationMessages": [
+    "msg-fsi-fc97245a70b74f73ad1f725fbb5c4193",
+    "msg-fsi-8227494308d3418bba7fa8b2cb069ddc"
+  ],
+  "readiness": {
+    "actions": {
+      "admit": 0,
+      "consoleInput": 0,
+      "line": 0,
+      "newWrapper": 0,
+      "prompt": 0,
+      "register": 0,
+      "serviceRestart": 0
+    },
+    "observedUtc": "2027-01-01T02:02:18.9954815+08:00",
+    "ordered": {
+      "actorUid": 471391672,
+      "capabilities": [
+        "durable-admit-v1",
+        "binding-committed-v1",
+        "receive-only-result-v1",
+        "stable-output-ref-v1",
+        "monotonic-result-v1",
+        "durable-delivery-outcome-v1",
+        "receive-only-result-chunk-v1"
+      ],
+      "path": "akka.tcp://PulseTradeCommResourceNode@127.0.0.1:15979/user/line-fodex-v4-ordered",
+      "protocolVersions": [
+        1
+      ],
+      "providerId": "fodex-line-v3",
+      "requestRoute": "0211b96d-edd9-4ea8-a588-bceeb47f210d",
+      "storageIdentity": "fodex-line-v3:fdd758ab14de43fa934de7d792c4eeda"
+    },
+    "scope": "read-only; standalone client; no cluster join",
+    "service": {
+      "dataKind": "Array",
+      "ok": true,
+      "operation": "list",
+      "path": "akka.tcp://PulseTradeCommResourceNode@127.0.0.1:15979/user/fodex-supervisor",
+      "requestId": "5858479b23b6453f88a25237d60eeb7a",
+      "runtimeWrapperCount": 0
+    }
+  },
+  "originalAdmissionsBefore": {
+    "account": "d9System_test2",
+    "database": "FodexM018",
+    "observedUtc": "2027-01-01T02:06:19.3954257+08:00",
+    "queryKind": "exact parameterized SELECT COUNT",
+    "rows": [
+      {
+        "count": 0,
+        "inbound": 8383,
+        "route": "466828d084634f27ba6861e2f4fecbc1"
+      },
+      {
+        "count": 0,
+        "inbound": 8384,
+        "route": "f3167feed8284ac58498ccb4b49f2f54"
+      },
+      {
+        "count": 0,
+        "inbound": 8385,
+        "route": "960985e62626464083c57d87572600e6"
+      }
+    ],
+    "server": "localhost",
+    "total": 0
+  },
+  "originalAdmissionsAfter": {
+    "account": "d9System_test2",
+    "database": "FodexM018",
+    "observedUtc": "2027-01-01T02:17:49.8844044+08:00",
+    "queryKind": "exact parameterized SELECT COUNT",
+    "rows": [
+      {
+        "count": 0,
+        "inbound": 8383,
+        "route": "466828d084634f27ba6861e2f4fecbc1"
+      },
+      {
+        "count": 0,
+        "inbound": 8384,
+        "route": "f3167feed8284ac58498ccb4b49f2f54"
+      },
+      {
+        "count": 0,
+        "inbound": 8385,
+        "route": "960985e62626464083c57d87572600e6"
+      }
+    ],
+    "server": "localhost",
+    "total": 0
+  },
+  "line": {
+    "receiver": "d9System_test2",
+    "exactInput": "**listagent",
+    "sentMessageId": "647448512484606178",
+    "receivedMessageId": "647448519682031804",
+    "sentUtc": "2026-12-31T18:11:29.9810000+00:00",
+    "receivedUtc": "2026-12-31T18:11:34.2680000+00:00",
+    "platformElapsedMilliseconds": 4287.0,
+    "sentCount": 1,
+    "receivedCount": 1,
+    "textTruncated": false,
+    "replyUtf8Sha256": "321a7d882318010a4d097a6bc3b98effd5e4e09db08006a678fb025b606b603e",
+    "nativeScreenshotViewed": true,
+    "composerEmptyAfter": true,
+    "nativeClaim": "source-proven immediate SQL control; not model performance",
+    "ptcProjectionAndCarrier": "owned and separately verified by coordinator",
+    "notPerformed": [
+      "Admit old routes",
+      "restart V4",
+      "create new V4",
+      "send native prompt",
+      "open Chrome",
+      "resend LINE"
+    ]
+  },
+  "captures": [
+    {
+      "path": "line-chat.png",
+      "bytes": 14444,
+      "sha256": "f1a63df96604f90cab7143ee47f15819ca28598b558c29011d0d5d56530d013f"
+    },
+    {
+      "path": "line-new-pair.stdout",
+      "bytes": 957,
+      "sha256": "c20b5d50c7b591db3a071656b9b3b73076de14f3d5083e57fa2c016eef5bd676"
+    },
+    {
+      "path": "line-plan.json",
+      "bytes": 462,
+      "sha256": "0c814f6fed4a22aac9359344a2e2800e19295121feba25117264ffd5135fc0cc"
+    },
+    {
+      "path": "line-send.stdout",
+      "bytes": 67,
+      "sha256": "25af1a90ae4e459f1330a2558389ec0e66556a61a37f4366fc759998e96a61f2"
+    },
+    {
+      "path": "line-ui.json",
+      "bytes": 225,
+      "sha256": "8bc303e42fb0f0678287c975db45e3bfd717549ec4274962bb86d4a2d6aaf6a7"
+    },
+    {
+      "path": "original-admissions-after.json",
+      "bytes": 557,
+      "sha256": "305e760a57dbbbcbbed22e5493f29a185a1818ab023c6f8c5550b7dde942b800"
+    },
+    {
+      "path": "original-admissions-before.json",
+      "bytes": 557,
+      "sha256": "82666793e2d2a32eaae56d10aeebab684db21d14985ccdd2d4421bdeb61bd523"
+    },
+    {
+      "path": "readiness-before.json",
+      "bytes": 1171,
+      "sha256": "ae2bf80cdc4e02e53ae19e734b1e15b4e2c41ec6ce97f91d0469d5f2ce8bed82"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5209,
+      "sha256": "d89d441ca1d40fd2d788f96f52e546c92d500d5f1cd5e1510dda41daa898e4d2"
+    }
+  ]
+}
