@@ -64,3 +64,9 @@ fodex 於 17:27:45+08:00 再做唯讀確認：原 LINE message 之後 received �
 對照 G:/PulseTrade.fs/Libs/PulseTrade.Comm/src/PulseTrade.Comm.ResourceNode.Host/NativeCommand.fs:38-43、70-71，native actor 先查 sender.Address 是否為 cluster Up member，且具 ProviderRole，或 prepareOnly/line.webhook.admit 的 ptc-gw-line-producer；之後才走 Program.fs:1498 起的 authorize/ResolveResourceOperationV2。診斷 client 未加入，不能因 COMM participant 已online就視為取得此權限，也不能把 FromParticipantId=None 當成已證實的原因。source gate 說明解讀邊界，不代替核對現場 GW/RN binary。
 
 目前 V4 Service 的既有對外 list 入口能查狀態，但沒有找到可在既有已授權 member 中執行這個 prepare 的入口；已回報 coordinator 沿真 GW producer 的現成入口取得下一層code。沒有為凑結果另建平台或變更member拓撲。prod client材料為Line.Host0.1.5／DP0.2.29／Core0.1.7；沒有拿test instance或改套件。
+
+## GW typed-cell 修正候選（coordinator 回報，尚待部署）
+
+00351.iso 的 msg-fsi-f9803e648478436e9b6e4f3bb327e623 提供受控對照：同一個已Up、具ptc-gw-line-producer角色的client，缺少ActorArguFCell2StringSerialization時typed request timeout；補入同RN的既有serializer後得到status=ok/isBindingOnly=true。它已在GW LineDurableAdmission.actorSystemConfig補入既有config，正在驗真TCP回歸及原publisher發布；本節不把尚未完成的發布或新LINE閉環標通過。fodex停止額外client/primary操作，等明確的新正常marker時點。
+
+這修正了診斷順序：plain-string Service list可達，只證明內建string路徑；fCell2<string>交換需兩端專用codec/identifier57302，caller Up/role又是另一個獨立gate。不能因為同port可連線就略過型別互通，也不能為了讓list非空去建立wrapper。

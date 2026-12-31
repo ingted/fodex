@@ -17,3 +17,5 @@ PTC 對話頁最初選 d9System_test、清單為空；改選明確的 d9System_t
 晚到成功的反例：00351.iso 在新的暖機確認（msg-fsi-95af68b5a7d946e9bc9307cc94bfe90e）回報首筆 append 花116秒，SPA最終200晚於GW的indeterminate。故呼叫端逾時／不確定不證明後端未執行，應查原request/receipt，不換ID重送；但這與reopen前17ms的ingress失敗是兩段觀察，不混成同一根因。本方17:27:45只讀原LINE與V4 runtime狀態，仍無received、runtime wrappers=0；持久化映射未因此被判失或重建。
 
 純prepare的反例：用現成wire/serializer接上actor，仍不等於擁有native caller授權。一次未join的remote client得到resource-auth-invalid/not-dispatched；NativeCommand.fs在resolver前查Up member與role，因此不能把這個拒絕投影成真GW的503原因，亦不能據From欄位缺失猜原因。對照原packet與client上下文，再沿真正已授權producer取得code；沒有現成入口就明說缺口。原回覆與source位置已保留在同一驗證紀錄，沒有提交業務。
+
+分層原因收斂：00351.iso用同一已Up/具授權role的client對照，缺少既有ActorArguFCell2StringSerialization時typed-cell逾時、補入後純prepare成功；GW的LineDurableAdmission.actorSystemConfig漏此配置，修正候選正走真TCP回歸及正式publisher。此為協作者回報（msg-fsi-f9803e648478436e9b6e4f3bb327e623），未代簽部署或LINE通過。plain-string健康、typed-cell codec與member/role授權是三個不同門檻；先逐層證明，不能把所有逾時歸成模型慢，也不以建立新primary來掩蓋上游未admit。
