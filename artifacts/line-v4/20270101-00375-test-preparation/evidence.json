@@ -1,0 +1,145 @@
+{
+  "observedUtc": "2026-12-31T18:38:41.3660647+00:00",
+  "scope": "Configuration preparation only. No V4/native/AGY MCP management started; no DB provision or installed profile modification.",
+  "binary": {
+    "path": "F:/fodex/Fodex.Line.V4/bin/Debug/net10.0/win-x64/Fodex.Line.V4.dll",
+    "version": "4.0.10.0",
+    "sha256": "cfe9835435b383c30839cfb426e52d95d7f7d8fef5e40eedd5457ef0339efa8b"
+  },
+  "proposal": {
+    "bootstrap": "http://127.0.0.1:28999/resource-node/bootstrap",
+    "actorSystem": "PulseTradeComm00351Layout109",
+    "akkaPort": 25979,
+    "cache": "http://127.0.0.1:28825/mcp",
+    "routeDatabase": "PTC_00351_Rn109B",
+    "providerDatabase": "FodexLineV4Test00351",
+    "providerDatabaseVisible": false,
+    "routeDatabaseVisible": true,
+    "logicalBindingId": "fodex-line-v4-00351-test",
+    "bindingRevision": 1,
+    "storageIdentity": null,
+    "storageState": "obtain from new provider DB authority after approved startup",
+    "expectedLanGatewayOrigin": "http://localhost:28997",
+    "imagePublishing": "HTTPS gate prevents publication for HTTP; not validated",
+    "main": "agy/gemini-4-hydrogen-high/high",
+    "sub": "codex/gpt-6.2-sol/high/wrapper"
+  },
+  "approval": {
+    "path": "G:/PulseTrade.fs/deployment/process/test/Fodex.Line.V4/00351-line-recovery/config/ordered-bindings.json",
+    "sha256": "1f73027b88e6a9b71197e0ce888f2534ed434301d50b6261498811433840eeba"
+  },
+  "typedValidation": {
+    "options": 29,
+    "approvals": 1,
+    "hostStarted": false,
+    "databaseOpened": false,
+    "nativeInvoked": false
+  },
+  "blockers": [
+    "provider DB missing/unprovisioned",
+    "route schema and exact binding/storage alignment by owner",
+    "AGY fixed cache MCP name profile isolation unverified",
+    "owner startup window"
+  ],
+  "profiles": [
+    {
+      "service": "PulseTradeCommGw00351Layout109",
+      "path": "C:\\PTC-00351-Test\\deployment\\services\\test\\PulseTradeCommGw00351Layout109\\config\\service-config.json",
+      "sha256": "5f8569862b111456b5c4b874a3e16cb2086a68d8f6daf4481249ab6cfdbdcf5f",
+      "environment": "test",
+      "safeArguments": [
+        {
+          "option": "--listener",
+          "values": [
+            "local-compat|0.0.0.0|28997|none|http://localhost:28997"
+          ]
+        },
+        {
+          "option": "--public-base-url",
+          "values": [
+            "http://0.0.0.0:28997"
+          ]
+        },
+        {
+          "option": "--dynamic-rn-bootstrap-health-url",
+          "values": [
+            "http://127.0.0.1:28999/resource-node/bootstrap"
+          ]
+        },
+        {
+          "option": "--dynamic-rn-cluster-seed-nodes",
+          "values": [
+            "akka.tcp://PulseTradeComm00351Layout109@127.0.0.1:30779",
+            "akka.tcp://PulseTradeComm00351Layout109@127.0.0.1:30781"
+          ]
+        }
+      ]
+    },
+    {
+      "service": "PulseTradeCommRn00351Layout109",
+      "path": "C:\\PTC-00351-Test\\deployment\\services\\test\\PulseTradeCommRn00351Layout109\\config\\service-config.json",
+      "sha256": "d7b8e337e70358403a578d2918c9ac330b12c98a3677fe88306fa212b16bb7e7",
+      "environment": "test",
+      "safeArguments": [
+        {
+          "option": "--durable-proxy-actor-system-name",
+          "values": [
+            "PulseTradeComm00351Layout109"
+          ]
+        },
+        {
+          "option": "--durable-proxy-cluster-port",
+          "values": [
+            "30779"
+          ]
+        },
+        {
+          "option": "--durable-proxy-cluster-seed-nodes",
+          "values": [
+            "akka.tcp://PulseTradeComm00351Layout109@127.0.0.1:30779",
+            "akka.tcp://PulseTradeComm00351Layout109@127.0.0.1:30781",
+            "akka.tcp://PulseTradeComm00351Layout109@127.0.0.1:30789"
+          ]
+        }
+      ]
+    },
+    {
+      "service": "PulseTradeCommLineNode00351Layout109",
+      "path": "C:\\PTC-00351-Test\\deployment\\services\\test\\PulseTradeCommLineNode00351Layout109\\config\\service-config.json",
+      "sha256": "f2b7a5ee005ba7883e2bafa0e9da434f7a8e1656a07f39e66ad8ca2aba20576e",
+      "environment": "test",
+      "safeArguments": [
+        {
+          "option": "--bootstrap-health-url",
+          "values": [
+            "http://127.0.0.1:28999/resource-node/bootstrap"
+          ]
+        },
+        {
+          "option": "--cluster-port",
+          "values": [
+            "30789"
+          ]
+        },
+        {
+          "option": "--provider-id",
+          "values": [
+            "line-node-test-00351-109"
+          ]
+        },
+        {
+          "option": "--line-config-file",
+          "values": [
+            "C:\\PTC-00351-Test\\deployment\\services\\test\\PulseTradeCommLineNode00351Layout109\\config\\line-catalog.json"
+          ]
+        },
+        {
+          "option": "--sql-database",
+          "values": [
+            "PTC_00351_Rn109B"
+          ]
+        }
+      ]
+    }
+  ]
+}

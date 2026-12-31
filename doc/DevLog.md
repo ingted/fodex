@@ -64,3 +64,9 @@ metadata 是接單前的原始資料 authority，讀取失敗可以早於 SQL �
 RN/LineNode切換由 coordinator執行，本方維持原前景 V4 不動，先驗同 UID 的 Describe（原provider/storage/v1/7caps）、Service list與原三 route精確COUNT0。不能把Node native binding或V4 image HTTP provider冒稱ordered endpoint的catalog解析；空runtime清單也不等於歷史消失。
 
 交辦中的 service_list並非目前LINE typed parser的合法控制，未知plain text可能進模型。確認後改用一筆精確 **listagent，不加破壞語法的marker，以新平台ID／時間追蹤。原Source分支為SQL immediate結果，真LINE約4.287秒實收，原生畫面已檢視且composer空白。沒有重送舊三筆、啟新V4或重建legacy root。指令、限制、安全欄位及收發／畫面證據見 [prod只讀與新LINE](../artifacts/line-v4/20270101-00375-prod-readiness/README.md)；PTC projection/carrier等由owner另驗，不以這份畫面代簽。
+
+### 同日：test啟動設定的隔離須追到process外的authority
+
+00351.iso只要求準備test V4、不啟動；完整命令、approval與29個typed option／1個binding的純parse已交付於 [test startup runbook](LineV4.Test.00351.Startup.md)。實際test profile是PulseTradeComm00351Layout109／307xx／RN28999，不能以prodActorSystem名稱或猜測的297xx填入。route DB109B可見，但新provider DB未建，storage identity須由未來新DB初始化後取得，不複製prodGUID或用placeholder冒稱實值。
+
+只分開ports／資料夾仍有漏項：Service.StartOnNode無條件EnsureAgy，固定fodex_cache名稱並在同exe/user作用域檢查URL；異URL會拒絕而不覆寫。未核AGY原生profile機制之前，不以換cwd宣稱全隔離、不把test cache改接prod換綠，也不為填設定私自執行mcp管理。另一條界線是GW ProviderReady的image origin與catalog中既有HTTPS欄位不同：LAN HTTP可準備文字/readiness，但PublishImage仍要求HTTPS，不能把可登記說成圖片交付可用。這些都是現有入口的具體前置，非新增規範／工具；保留缺項交owner協調，不因CLI parse過就啟動。
