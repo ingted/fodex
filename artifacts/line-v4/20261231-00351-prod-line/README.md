@@ -70,3 +70,60 @@ fodex 於 17:27:45+08:00 再做唯讀確認：原 LINE message 之後 received �
 00351.iso 的 msg-fsi-f9803e648478436e9b6e4f3bb327e623 提供受控對照：同一個已Up、具ptc-gw-line-producer角色的client，缺少ActorArguFCell2StringSerialization時typed request timeout；補入同RN的既有serializer後得到status=ok/isBindingOnly=true。它已在GW LineDurableAdmission.actorSystemConfig補入既有config，正在驗真TCP回歸及原publisher發布；本節不把尚未完成的發布或新LINE閉環標通過。fodex停止額外client/primary操作，等明確的新正常marker時點。
 
 這修正了診斷順序：plain-string Service list可達，只證明內建string路徑；fCell2<string>交換需兩端專用codec/identifier57302，caller Up/role又是另一個獨立gate。不能因為同port可連線就略過型別互通，也不能為了讓list非空去建立wrapper。
+
+## 後續 cold/warm 證據：不要把不同案例換綠
+
+本節新增 `followup-evidence.json`、69-byte原文 `case2-frozen-output.json`、`case2-line.png` 與 `warm-ui.png`。舊的首個失敗案例及所有不確定操作仍保留。
+
+### GW修補後的 cold case
+
+新marker為 FDX00351_PROD_FIX_20261231_175212_a058f138，只由fodex發一次；LINE message 647398283748574104，平台時間09:52:31.483Z。GW已入站、route=da959ed2a0d948ddafb8e178f66efe9d，origin=de7c0f70316e445184924f6c4e1fdb67。V4為同一PID90292/4.0.8，沒有改程式或重啟。
+
+| 時點（2026-12-31 UTC） | 層次／證據 |
+|---|---|
+| 09:52:32.7746562 | PTC received，coordinator查原route |
+| 09:52:33.700 / 36.700 | V4 batch FirstAt / DueAt，保留3秒合批 |
+| 09:52:33.7777393 | V4 admission CreatedAt |
+| 09:52:48.9247217 | graph HumanInit stream2315記錄時間 |
+| 09:53:03.233 | 既有Codex session task_started |
+| 09:53:04.448 | turn_context：gpt-6.1-sol / high |
+| 09:53:07.911 | task_complete，exact marker，task跨度4.678秒 |
+| 09:53:08.1413488 / 08.1884536 | graph MessageCompleted / 最後AgentEnd記錄時間 |
+| 09:53:08.5663587 | Service journal UpdatedAt，Completed / After2314 / Cause2315 |
+| 09:53:08.6358510 | V4 admission UpdatedAt，Terminal / DispatchStarted，epoch4/attempts0 |
+| 09:53:08.6541479 | V4 batch UpdatedAt，Completed / epoch1 / generation1 |
+| 09:53:26.1927487 | PTC Output.CreatedAt，coordinator查原資料 |
+| 09:53:26.3650888 | carrier NeverAttempted / line-reply-window-expired；結果AvailableForNext |
+
+batch/sendRequestId=6e7dec0a878d4eda9ebde73d7ff125ce，wrapper=83ef32b4-52de-4dad-b407-ff552c6b5c85；原accepted cursor是2314，先前也以資料導出的2311成功做限定範圍公開讀取（completed=true/cursor2359/21 events/22,638 bytes）。不再用after0搬整段歷史，也沒有增加frame上限。
+
+凍結輸出逐byte讀回是 `[{"text":"FDX00351_PROD_FIX_20261231_175212_a058f138","type":"text"}]`，69 bytes；native與V4結果成功，LINE交付沒有通過。原137秒checkpoint未收到reply，不能冒稱精確在第60秒採樣。新入站已在PTC對話頁顯示為#8378；早先畫面max8377不能推成沒入DB。
+
+時間解讀必須按層：HumanInit到MessageCompleted的19.217秒不是純模型時間，native task只有4.678秒；PTC的Work/Output時間也不能代替V4自己的admission/batch時間。V4批次記錄到PTC Output約17.539秒仍需原trace細分。SQL UpdatedAt與名為CommittedAtUtc的欄位都是儲存的statement時間，不是當時即時量到的transaction可見時刻；不要據此憑空判某個sleep或commit阻塞。coordinator已確認PTC Output到carrier檢查只約0.172秒，先前「Ready後delivery睡30秒」假設撤回。
+
+本輪只做SELECT。`native_info`的legacy分支會呼叫VerifyLegacyProvider並可能UPDATE AgentType，因此沒有用它冒充只讀status。ConsoleHost的connection-string helper也有建庫路徑，未呼叫；已確認V4無argv覆寫，從執行中binary的defaults得到localhost/FodexM018，再用Windows驗證直接SELECT指定SID、Origin與時間窗。
+
+### coordinator的 warm case與本方UI驗證
+
+00351.iso自行發一個新的正常marker ISO00351_PROD_WARM_20261231_183300，不是重送舊prompt。route=8c9c511155c247c79439f6710d1fdc9e，origin=439f3c5f4ab44e56b4b72b1de659bcf4。它確認Received10:30:51.8757776Z、V4 C10:31:14.4715163Z、PTC Output10:31:18.5371366Z及carrier Accepted/line-200；原LINE讀取見message647402188511380077於10:31:18.895Z收到exact marker。約27秒的起點是RN received，不能從marker字樣183300推時鐘。
+
+fodex只補驗同一9222的prod PTC /line：未刷新前就出現完整一組新卡片，#8379/in/received（NorthPole 10:30:50.8866667Z）與#8380/out/accepted（test2 10:31:18.7419255Z），out文字exact marker。原生畫面 `warm-ui.png` 已人工視覺核對，兩卡可讀、無遮罩。右側訊息有更新；左側NorthPole摘要當時仍是前一個FDX文字，保留為獨立UI觀察，不推成資料遺失。
+
+這組確認prod真收發及對應UI；不追溯宣稱cold首輪通過、不代表test-folder或人類最後簽收。依coordinator最新指示，先前V4 worker的修改方向已撤回；V4沒有任何程式、generation、TTL或process變更。
+
+### 可重做的最小只讀查詢
+
+先核對當前程序的實際argv/defaults與DB authority；下列是本次localhost/FodexM018、Windows驗證、指定歷史Origin的只讀示例，不是建庫或修復指令。可在SSMS或既有SQLCMD執行：
+
+```sql
+SELECT Kind,State,WorkStage,CreatedAt,UpdatedAt,Epoch,Attempts,
+       JSON_VALUE(IntentJson,'$.batchId') AS BatchId
+FROM dbo.LineFodexV3OrderedAdmissions
+WHERE Origin='de7c0f70-316e-4451-8492-4f6c4e1fdb67';
+
+SELECT WrapperId,Generation,FirstAtUtc,DueAtUtc,State,SendRequestId,UpdatedAtUtc
+FROM dbo.LineFodexV3Batches
+WHERE BatchId='6e7dec0a-878d-4eda-9ebd-e73d7ff125ce';
+```
+
+Native時間只取該SID既有session尾端的event_msg task_started/task_complete與turn_context metadata，不輸出reasoning或response_item。PowerShell ConvertFrom-Json可能已把ISO字串轉成DateTime；應用 `[DateTimeOffset]$row.timestamp` 保留其UTC Kind，不要再Parse隱式ToString後丟掉時區。session_meta的CLI版本是歷史建立值，不能當目前binary版本。查不到或權限不足就保留未知，不呼叫初始化、VerifyLegacy或修改schema來湊結果。

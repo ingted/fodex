@@ -19,3 +19,13 @@ PTC 對話頁最初選 d9System_test、清單為空；改選明確的 d9System_t
 純prepare的反例：用現成wire/serializer接上actor，仍不等於擁有native caller授權。一次未join的remote client得到resource-auth-invalid/not-dispatched；NativeCommand.fs在resolver前查Up member與role，因此不能把這個拒絕投影成真GW的503原因，亦不能據From欄位缺失猜原因。對照原packet與client上下文，再沿真正已授權producer取得code；沒有現成入口就明說缺口。原回覆與source位置已保留在同一驗證紀錄，沒有提交業務。
 
 分層原因收斂：00351.iso用同一已Up/具授權role的client對照，缺少既有ActorArguFCell2StringSerialization時typed-cell逾時、補入後純prepare成功；GW的LineDurableAdmission.actorSystemConfig漏此配置，修正候選正走真TCP回歸及正式publisher。此為協作者回報（msg-fsi-f9803e648478436e9b6e4f3bb327e623），未代簽部署或LINE通過。plain-string健康、typed-cell codec與member/role授權是三個不同門檻；先逐層證明，不能把所有逾時歸成模型慢，也不以建立新primary來掩蓋上游未admit。
+
+## 2026-12-31：用分層時間線取代「模型慢」的總耗時推論
+
+GW補入既有typed-cell codec後，新cold案例已真正進入V4並產生69-byte exact marker，仍因安全reply window過期而沒有LINE交付。Native session公開metadata的task_started→task_complete只有4.678秒；graph HumanInit→MessageCompleted卻是19.217秒，兩者量的是不同階段。V4自己的admission/batch UpdatedAt在09:53:08.636/08.654，PTC Output.CreatedAt是09:53:26.193；不能把外層work時間拿來判V4尾段慢18秒，更不能把53秒全部當模型運算。原native時間、journal After2314/Cause2315及逐byte輸出保存在原case目錄的followup-evidence.json與case2-frozen-output.json。
+
+這改變下一步：先對齊相同Origin、batch/sendRequestId、SID、native turn與不同時鐘，再看真實reply deadline及probe/transport記錄。SQL欄位名稱CommittedAtUtc仍只是statement寫下的值，不是即時觀測到的transaction可見時刻；未取得commit/visibility證據就不指定假sleep。coordinator已撤回缺Wake與V4 worker修改的舊方向，本方沒有改碼或重啟。
+
+只讀也要核機制：native_info的legacy驗證可UPDATE，ConsoleHost connection-string helper可建庫；本輪均避開，改用已核authority的純SELECT。無scope的receive回舊史1.2MB而超出診斷frame，改用實際cursor與空requestId後只回22KB，不靠加frame或timeout換綠。Native metadata篩選另用typed DateTimeOffset cast避免JSON自動DateTime→ToString丟失UTC，保留最初空結果作為診斷誤差而非產品事實。
+
+後續coordinator自行送的warm案例真LINE收發約27秒；fodex在未刷新prod頁面前已看到#8379 received與#8380 accepted的exact echo，並檢視原生截圖。這證明該組prod閉環與UI一致；cold延遲、安全window、左側摘要及刷新帳號選擇觀察仍分開保留，test-folder未在此代簽。重做命令、只讀SQL、限制與選定畫面均放同一case README，沒有把E槽暫存當唯一證據。

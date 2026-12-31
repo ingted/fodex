@@ -1,0 +1,152 @@
+{
+  "recordedAtUtc": "2026-12-31T10:44:07.4706398+00:00",
+  "scope": "prod only; no V4 source change, restart, generation or TTL change",
+  "gateway": {
+    "release": "20261231-line-fcell2-r1",
+    "source": "285a8432c",
+    "reportedBy": "00351.iso",
+    "fix": "existing ActorArguFCell2StringSerialization in LINE actor client",
+    "typedTcpRegression": "coordinator reported red-to-green 1/1"
+  },
+  "coldPostFix": {
+    "marker": "FDX00351_PROD_FIX_20261231_175212_a058f138",
+    "lineSentId": "647398283748574104",
+    "lineSentUtc": "2026-12-31T09:52:31.483Z",
+    "route": "da959ed2a0d948ddafb8e178f66efe9d",
+    "origin": "de7c0f70316e445184924f6c4e1fdb67",
+    "conversationId": 12,
+    "ptcInboundMessage": 8378,
+    "receivedUtc": "2026-12-31T09:52:32.7746562Z",
+    "wrapperId": "83ef32b4-52de-4dad-b407-ff552c6b5c85",
+    "batchId": "6e7dec0a-878d-4eda-9ebd-e73d7ff125ce",
+    "batchFirstUtc": "2026-12-31T09:52:33.7000000Z",
+    "batchDueUtc": "2026-12-31T09:52:36.7000000Z",
+    "admissionCreatedUtc": "2026-12-31T09:52:33.7777393Z",
+    "humanInitStream": 2315,
+    "humanCommitUtc": "2026-12-31T09:52:48.9247217Z",
+    "nativeSid": "01a1f0a4-cbd5-79e0-9581-caf3bb46ea4d",
+    "nativeMetadata": [
+      {
+        "Timestamp": "2026-12-31T17:53:03.233+08:00",
+        "Type": "task_started",
+        "TurnId": "01a2cb84-6cd0-70d2-a2d7-9ba683cd18c1",
+        "Phase": null,
+        "ContainsCaseMarker": false,
+        "ExactMarker": false
+      },
+      {
+        "Timestamp": "2026-12-31T17:53:04.448+08:00",
+        "Type": "turn_context",
+        "TurnId": "01a2cb84-6cd0-70d2-a2d7-9ba683cd18c1",
+        "Model": "gpt-6.1-sol",
+        "Effort": "high"
+      },
+      {
+        "Timestamp": "2026-12-31T17:53:07.911+08:00",
+        "Type": "task_complete",
+        "TurnId": "01a2cb84-6cd0-70d2-a2d7-9ba683cd18c1",
+        "Phase": null,
+        "ContainsCaseMarker": true,
+        "ExactMarker": true
+      }
+    ],
+    "nativeTaskSeconds": 4.678,
+    "messageCompleteCommitUtc": "2026-12-31T09:53:08.1413488Z",
+    "lastAgentEndCommitUtc": "2026-12-31T09:53:08.1884536Z",
+    "serviceJournal": {
+      "state": "Completed",
+      "epoch": 1,
+      "after": 2314,
+      "cause": 2315,
+      "updatedUtc": "2026-12-31T09:53:08.5663587Z"
+    },
+    "admission": {
+      "state": "Terminal",
+      "workStage": "DispatchStarted",
+      "epoch": 4,
+      "attempts": 0,
+      "updatedUtc": "2026-12-31T09:53:08.6358510Z"
+    },
+    "batch": {
+      "state": "Completed",
+      "epoch": 1,
+      "updatedUtc": "2026-12-31T09:53:08.6541479Z"
+    },
+    "frozen": {
+      "file": "case2-frozen-output.json",
+      "bytes": 69,
+      "sha256": "99AB0A3F1246AA187D24BF89ABF813EA45BB63CE3CAA16CD0D5F26D8FE364295",
+      "exactOneMarker": true,
+      "outcome": "Succeeded"
+    },
+    "ptcOutputCreatedUtc": "2026-12-31T09:53:26.1927487Z",
+    "carrierCheckUtc": "2026-12-31T09:53:26.3650888Z",
+    "carrierState": "NeverAttempted",
+    "carrierCode": "line-reply-window-expired",
+    "subjectState": "AvailableForNext",
+    "replyPolicy": "coordinator source: min(received,eventTime)+50s; not changed",
+    "receivedCheckpointSecondsAfterSent": 137.0207296,
+    "receivedCheckpointCount": 0,
+    "checkpointLimitation": "No exact 60-second observation; actual read started at 137 seconds",
+    "scopedPublicRead": {
+      "after": 2311,
+      "requestIdEmpty": true,
+      "bytes": 22638,
+      "events": 21,
+      "completed": true,
+      "cursor": 2359
+    },
+    "status": "native succeeded; LINE delivery NOT PASSED",
+    "timeLimit": "SQL UpdatedAt/CommittedAtUtc are stored statement timestamps, not directly measured transaction commit visibility"
+  },
+  "warm": {
+    "sender": "00351.iso executed one additional authorized normal case",
+    "marker": "ISO00351_PROD_WARM_20261231_183300",
+    "route": "8c9c511155c247c79439f6710d1fdc9e",
+    "origin": "439f3c5f4ab44e56b4b72b1de659bcf4",
+    "receivedUtc": "2026-12-31T10:30:51.8757776Z",
+    "v4CompletionRecordedUtc": "2026-12-31T10:31:14.4715163Z",
+    "ptcOutputCreatedUtc": "2026-12-31T10:31:18.5371366Z",
+    "carrier": "Accepted / line-200 reported by coordinator",
+    "actualLineReply": {
+      "messageId": "647402188511380077",
+      "timestampUtc": "2026-12-31T10:31:18.895Z",
+      "exactMarker": true,
+      "source": "coordinator used original Read-Chrome-Line on same 9222"
+    },
+    "ui": {
+      "url": "https://my-ai.co.in:81/line",
+      "account": "d9System_test2",
+      "conversation": "NorthPole",
+      "visibleBeforeRefresh": true,
+      "cardCount": 2,
+      "inboundId": 8379,
+      "inboundUtc": "2026-12-31T10:30:50.8866667Z",
+      "outboundId": 8380,
+      "outboundUtc": "2026-12-31T10:31:18.7419255Z",
+      "outboundState": "accepted",
+      "exactReply": true,
+      "screenshot": "warm-ui.png",
+      "leftPreviewObservation": "still showed preceding FDX case text; separate UI observation"
+    },
+    "status": "real LINE roundtrip and matching prod UI pair confirmed; not cold-case or test-folder signoff"
+  },
+  "sources": [
+    "V4 running process has no argv overrides; compiled defaults gave localhost/FodexM018; only SELECT used",
+    "SQL EventJson projected to kind/time/marker booleans; no full old history emitted",
+    "Native session tail200: event_msg task_started/task_complete and turn_context metadata only; no reasoning/response_item emitted",
+    "Source coordinator messages retained by COMM; cold and warm cases kept separate"
+  ],
+  "files": [
+    {
+      "name": "case2-line.png",
+      "bytes": 19827,
+      "sha256": "98132A17B1A3EE91E97543FE0F73B86B16F37AD17781B4885918A83183FC6D25"
+    },
+    {
+      "name": "warm-ui.png",
+      "bytes": 48739,
+      "sha256": "E3C4706A9622F54BD2E430CF03DDBFC91A54CF40FE3C7077EA8E88C57154FFCC"
+    }
+  ]
+}
