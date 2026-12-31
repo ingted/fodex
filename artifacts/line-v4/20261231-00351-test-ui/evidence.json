@@ -1,0 +1,80 @@
+{
+  "observedAtUtc": "2026-12-31T11:03:10.4164979+00:00",
+  "participant": "fodex",
+  "coordinator": "00351.iso",
+  "authorizationMessage": "msg-fsi-aab1c95e33a74074a088762c5478ad5c",
+  "scope": "test-folder UI read-only; no platform LINE or configuration apply",
+  "reportedInstaller": {
+    "name": "PTC-1.0.44.msi",
+    "sha256": "B3BC255CF509BFB2F7A191987593AF1E61B99AAB7A2119A60170C733F77FD40A",
+    "source": "coordinator report, not an independent MSI hash check by fodex"
+  },
+  "browser": {
+    "cdpPort": 9222,
+    "existingContext": true,
+    "newChromeProcess": false,
+    "loginBypass": false,
+    "authObserved": "same-origin PTC pages with Logout and protected UI loaded"
+  },
+  "line": {
+    "url": "https://my-ai.co.in:28880/line",
+    "http": 200,
+    "uiVersion": "0.3.20",
+    "accountCount": 2,
+    "accounts": [
+      "d9System_test",
+      "d9System_test2"
+    ],
+    "accountStates": [
+      "enabled",
+      "enabled"
+    ],
+    "connectionLabel": "connected",
+    "scope": "UI data presence only, not actual test LINE roundtrip"
+  },
+  "management": {
+    "url": "https://my-ai.co.in:28880/management",
+    "http": 200,
+    "lineSectionUnique": true,
+    "accountCount": 2,
+    "fieldCount": 13,
+    "selectedAccount": "d9System_test",
+    "revisionVisible": 7,
+    "credentialReference": "d9System_test2",
+    "credentialReferenceOptionCount": 1,
+    "mode": "actor",
+    "modeOptionCount": 3,
+    "labelsAndNonSensitiveFieldsReadable": true,
+    "textareaContentsValidated": false,
+    "screenshotMasks": "password/sensitive inputs and textarea/pre; mask does not modify UI values",
+    "observedTargetPort": 15979,
+    "targetNote": "visible existing address includes known prod V4 listener port; not exercised or changed; coordinator review requested"
+  },
+  "actions": {
+    "platformLineSent": 0,
+    "saveApplyClicks": 0,
+    "serviceRestart": 0,
+    "nativeGenerationChange": 0,
+    "prodV4Changed": false,
+    "taTouched": false
+  },
+  "results": {
+    "linePage": "reachable/readable, two accounts loaded",
+    "providerForm": "reachable/readable labels and controls",
+    "actualTestLine": "NOT_RUN by scope",
+    "configurationPersistence": "NOT_TESTED",
+    "fullIsolation": "NOT_CLAIMED"
+  },
+  "files": [
+    {
+      "name": "line-accounts.png",
+      "bytes": 18108,
+      "sha256": "77167F1B0D77E2919A2979FF2809A7A16A77E81A915600104589E47CA16DF172"
+    },
+    {
+      "name": "line-provider-form.png",
+      "bytes": 18045,
+      "sha256": "907540E16D07016E5B5A812F35C437C12DAA898F1C3397DD8E306EFFA2204497"
+    }
+  ]
+}

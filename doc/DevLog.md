@@ -29,3 +29,6 @@ GW補入既有typed-cell codec後，新cold案例已真正進入V4並產生69-by
 只讀也要核機制：native_info的legacy驗證可UPDATE，ConsoleHost connection-string helper可建庫；本輪均避開，改用已核authority的純SELECT。無scope的receive回舊史1.2MB而超出診斷frame，改用實際cursor與空requestId後只回22KB，不靠加frame或timeout換綠。Native metadata篩選另用typed DateTimeOffset cast避免JSON自動DateTime→ToString丟失UTC，保留最初空結果作為診斷誤差而非產品事實。
 
 後續coordinator自行送的warm案例真LINE收發約27秒；fodex在未刷新prod頁面前已看到#8379 received與#8380 accepted的exact echo，並檢視原生截圖。這證明該組prod閉環與UI一致；cold延遲、安全window、左側摘要及刷新帳號選擇觀察仍分開保留，test-folder未在此代簽。重做命令、只讀SQL、限制與選定畫面均放同一case README，沒有把E槽暫存當唯一證據。
+## 2026-12-31：test UI可讀與執行路徑隔離分開驗
+
+00351.iso更新test-folder三Host後，本方只用既有9222context讀28880的LINE/Management：帳號資料載入後為兩項，LINE provider form有13個field且可讀；未送平台LINE、Save/Apply或變更prod/V4。既有test1表單卻可見指向已知prod V4 port15979的actor地址及test2 credential ref，因此UI可達不能推出業務執行已隔離。保留這個資料事實交coordinator判斷，不自行修設定或用業務探測掩蓋。原生圖及scope見 [test只讀UI紀錄](../artifacts/line-v4/20261231-00351-test-ui/README.md)；遮罩只用在證據截圖，不更動UI值或宣稱已驗私有prompt內容。
