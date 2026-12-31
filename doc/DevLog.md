@@ -32,3 +32,7 @@ GW補入既有typed-cell codec後，新cold案例已真正進入V4並產生69-by
 ## 2026-12-31：test UI可讀與執行路徑隔離分開驗
 
 00351.iso更新test-folder三Host後，本方只用既有9222context讀28880的LINE/Management：帳號資料載入後為兩項，LINE provider form有13個field且可讀；未送平台LINE、Save/Apply或變更prod/V4。既有test1表單卻可見指向已知prod V4 port15979的actor地址及test2 credential ref，因此UI可達不能推出業務執行已隔離。保留這個資料事實交coordinator判斷，不自行修設定或用業務探測掩蓋。原生圖及scope見 [test只讀UI紀錄](../artifacts/line-v4/20261231-00351-test-ui/README.md)；遮罩只用在證據截圖，不更動UI值或宣稱已驗私有prompt內容。
+
+## 2026-12-31：重啟後先分transport、協議與原請求重試
+
+使用者強殺舊V4後，新PID97388仍可join RN、開15979/18825；新actor UID及真DescribeProtocol都回原storage identity，故不能把『沒有重連字樣』或runtime wrapper=[]當作啟動失敗／SID遺失。Host原順序也證明已越過imageReady等待。反例是PTC原head135/136仍NotAdmitted而重試未前進；本方精確Route SELECT尚無V4 admission，協議健康不代替業務恢復。保留原queue/route、console草稿與lazy native設計，不以重啟或新wrapper掩蓋。純讀邊界、原Describe packet與限時Actor client清理已存原prod驗證紀錄，沒有產品碼改動。

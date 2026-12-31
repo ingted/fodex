@@ -127,3 +127,12 @@ WHERE BatchId='6e7dec0a-878d-4eda-9ebd-e73d7ff125ce';
 ```
 
 Native時間只取該SID既有session尾端的event_msg task_started/task_complete與turn_context metadata，不輸出reasoning或response_item。PowerShell ConvertFrom-Json可能已把ISO字串轉成DateTime；應用 `[DateTimeOffset]$row.timestamp` 保留其UTC Kind，不要再Parse隱式ToString後丟掉時區。session_meta的CLI版本是歷史建立值，不能當目前binary版本。查不到或權限不足就保留未知，不呼叫初始化、VerifyLegacy或修改schema來湊結果。
+## 使用者強制結束再啟動V4後的只讀分界
+
+00351.iso回報使用者終止原V4，再無argv啟同一exe。本方沒有重啟、create/attach、Save/Apply、Admit或LINE，也沒有碰使用者console輸入。`restart-checkpoint.json` 保存此時點PID97388、22:17:14啟動與端點證據；歷史PID不能當往後的停止命令。
+
+V4的新15979/18825均屬97388；NLog已見RN19779 Welcome。Actor Identify回新ordered endpoint UID471391672，Service list也ok/data=[]。再沿現成codec對同一ordered actor做Configuration test2、原logicalBindingId/rev1的DescribeProtocol，確實回Protocol、原provider/storage identity、v1與7項capability；原回覆另存，不只是TCP或Identify成功。
+
+由既有Host順序，ordered actor在await image ProviderReady之後建立，所以此時已越過imageReady等待。這版是V4加入RN、提供固定actor，再由LineNode依binding呼叫；沒有另一個專用V4主動撥LineNode socket的步驟。runtime wrapper空清單也符合首次輸入前lazy設計，不能推出持久SID遺失。
+
+業務仍另查：coordinator看到原head135/136停在NotAdmitted的retry/pending；本方只SELECT FodexM018精確兩Route，未見已提交V4 admission。這不授權繞過原queue/去重協議重送。協議可達不等於原請求已恢復，PTC owner繼續查AdmissionDispatch/DeliveryDeferred，Fodex source沒有根據而未修改。

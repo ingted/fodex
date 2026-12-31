@@ -1,0 +1,68 @@
+{
+  "observedAtUtc": "2026-12-31T14:34:06.5031624+00:00",
+  "trigger": "coordinator reports user killed old V4 and manually launched same exe",
+  "coordinatorMessage": "msg-fsi-9893f9fc3ebc469eb091e05f4a8a051e",
+  "process": {
+    "pid": 97388,
+    "startedLocal": "2026-12-31T22:17:14.770313+08:00",
+    "executable": "F:/fodex/Fodex.Line.V4/bin/Release/net10.0/win-x64/Fodex.Line.V4.exe",
+    "noArgOverrides": true,
+    "listeners": [
+      15979,
+      18825
+    ],
+    "listenerOwner": 97388,
+    "scope": "snapshot only, not a later stop target"
+  },
+  "startup": {
+    "rnWelcomeLocal": "2026-12-31T22:17:17.6984324+08:00",
+    "consolePrinterLocal": "2026-12-31T22:17:26.3578743+08:00",
+    "catalogFileExists": true,
+    "bindingFileExists": true,
+    "imageReadyEvidence": "ordered actor created after awaited mediaReady in existing Host startup path"
+  },
+  "ordered": {
+    "path": "akka.tcp://PulseTradeCommResourceNode@127.0.0.1:15979/user/line-fodex-v4-ordered",
+    "actorUid": 471391672,
+    "identifyReturned": true,
+    "describeDecoded": "Protocol",
+    "describeRoute": "6d898945-4769-4c3f-b17f-6cb9a6993177",
+    "configuration": "d9System_test2",
+    "logicalBindingId": "fodex-line-v3-ordered",
+    "bindingRevision": 1,
+    "providerId": "fodex-line-v3",
+    "storageIdentity": "fodex-line-v3:fdd758ab14de43fa934de7d792c4eeda",
+    "protocolVersions": [
+      1
+    ],
+    "capabilityCount": 7,
+    "replyFile": "restart-describe.reply.json",
+    "replySha256": "E88F5CEFF82A64A329C251357F1553F838411D02F77812221CC045FBBE1983FE"
+  },
+  "service": {
+    "requestId": "ded35f0e531c451c89844b3de1f7eb0d",
+    "ok": true,
+    "runtimeWrapperCount": 0,
+    "limit": "lazy materialization; not proof of persisted SID loss"
+  },
+  "business": {
+    "routes": [
+      "466828d084634f27ba6861e2f4fecbc1",
+      "f3167feed8284ac58498ccb4b49f2f54"
+    ],
+    "matchedCommittedV4Admissions": 0,
+    "readScope": "FodexM018, exact account and two routes, metadata SELECT",
+    "coordinatorObservation": "original PTC head135 RetryLater/provider-observation-unavailable/NotAdmitted; head136 Pending/NotAdmitted",
+    "status": "retry recovery unresolved; protocol reachability does not sign off business"
+  },
+  "actions": {
+    "sourceChanged": false,
+    "consoleInputTouched": false,
+    "restartedByFodex": false,
+    "newWrapper": false,
+    "lineSent": 0,
+    "saveApply": 0,
+    "admit": 0,
+    "generationChanged": false
+  }
+}
