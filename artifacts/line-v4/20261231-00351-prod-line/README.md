@@ -54,3 +54,13 @@ dotnet fsi G:\PulseTrade.fs\misc\Read-Chrome-Line.fsx -- --port 9222 --sendTo "d
 00351.iso 的訊息 msg-fsi-95af68b5a7d946e9bc9307cc94bfe90e 回報：同址 reopen 後，首筆新 append 花 116 秒，SPA 最終在 17:18:57 回 200，GW 已先回 indeterminate。這是協作者的後端觀察，並非本輪自行量測；不能拿它改寫 reopen 前 ce3914 只花約 17ms 的 ingress-response-failed。兩個階段都保留。
 
 fodex 於 17:27:45+08:00 再做唯讀確認：原 LINE message 之後 received 仍為 0；V4 PID90292 未變，新的 list request56cc3d52253a42fd89a67f1198e4575a 仍 ok=true/data=[]。回報已以新的 COMM message msg-fsi-83bfb13435da49ac94088e07b6959def 成功提交。空 runtime 清單不等於持久映射遺失，沒有為取得 ready 而 create/attach。
+
+## 純 prepare 的 caller 授權邊界
+
+依 00351.iso 的交辦（msg-fsi-f65f43eba02e48bf825ced9f7461b26b），沿現場 prod LineNode executables 的既有 ResourceNativeCommand codec 與 ActorArguFCell2StringSerialization 呼叫 19779/user/rn-operation-prepare。operation=line.webhook.admit、payload={}，request/correlation=7448fc20b448484893523d9c1ceec515。只有一個短命 remote 診斷 ActorSystem，沒有 join cluster、admit、native turn 或 LINE send。
+
+回覆原文另存 pure-prepare-denied.reply.json（SHA256 ED732C04E08463A9317FFC7F4EDE107BE0EDA2DAC9F08A9734B10EC2D3D66996）：resource-auth-invalid / not-dispatched，現成 parser 驗回原 operation/request/correlation。此碼只證明這個診斷 caller 被拒，**不是原 GW HTTP503 的根因證明**。
+
+對照 G:/PulseTrade.fs/Libs/PulseTrade.Comm/src/PulseTrade.Comm.ResourceNode.Host/NativeCommand.fs:38-43、70-71，native actor 先查 sender.Address 是否為 cluster Up member，且具 ProviderRole，或 prepareOnly/line.webhook.admit 的 ptc-gw-line-producer；之後才走 Program.fs:1498 起的 authorize/ResolveResourceOperationV2。診斷 client 未加入，不能因 COMM participant 已online就視為取得此權限，也不能把 FromParticipantId=None 當成已證實的原因。source gate 說明解讀邊界，不代替核對現場 GW/RN binary。
+
+目前 V4 Service 的既有對外 list 入口能查狀態，但沒有找到可在既有已授權 member 中執行這個 prepare 的入口；已回報 coordinator 沿真 GW producer 的現成入口取得下一層code。沒有為凑結果另建平台或變更member拓撲。prod client材料為Line.Host0.1.5／DP0.2.29／Core0.1.7；沒有拿test instance或改套件。

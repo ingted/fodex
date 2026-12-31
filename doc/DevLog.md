@@ -15,3 +15,5 @@ PTC 對話頁最初選 d9System_test、清單為空；改選明確的 d9System_t
 後續 checkpoint：00351.iso 在 09:18:56Z 回報同版本／同 PCSL 的 backend reopen；新 ACK 可提交（msg-fsi-c6979c1185f44157aeed95c518bb5594），而原 LINE 訊息之後的 received 仍為 0。這把『新提交可用』與『舊不確定操作是否執行／LINE 是否恢復』分開；沒有重送來換取綠燈，原始根因仍待 PTC owner 查證。
 
 晚到成功的反例：00351.iso 在新的暖機確認（msg-fsi-95af68b5a7d946e9bc9307cc94bfe90e）回報首筆 append 花116秒，SPA最終200晚於GW的indeterminate。故呼叫端逾時／不確定不證明後端未執行，應查原request/receipt，不換ID重送；但這與reopen前17ms的ingress失敗是兩段觀察，不混成同一根因。本方17:27:45只讀原LINE與V4 runtime狀態，仍無received、runtime wrappers=0；持久化映射未因此被判失或重建。
+
+純prepare的反例：用現成wire/serializer接上actor，仍不等於擁有native caller授權。一次未join的remote client得到resource-auth-invalid/not-dispatched；NativeCommand.fs在resolver前查Up member與role，因此不能把這個拒絕投影成真GW的503原因，亦不能據From欄位缺失猜原因。對照原packet與client上下文，再沿真正已授權producer取得code；沒有現成入口就明說缺口。原回覆與source位置已保留在同一驗證紀錄，沒有提交業務。
