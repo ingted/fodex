@@ -1,0 +1,158 @@
+{
+  "date": "2027-01-01",
+  "participant": "fodex",
+  "assignment": "00375 V4 isolation branch",
+  "baselineCommit": "51d3fce02925550f96db6ca5c83a1ca820eed38a",
+  "candidateVersion": "4.0.9",
+  "buildConfiguration": "Debug",
+  "sdk": "11.0.100",
+  "target": "net10.0/win-x64",
+  "logicalProcessorMask": 1,
+  "priority": "Normal",
+  "countParsing": "ANSI stripped for counts only; raw captures preserved byte-for-byte",
+  "compiledTests": {
+    "executed": 67,
+    "passed": 67,
+    "ignored": 0,
+    "failed": 0,
+    "errored": 0
+  },
+  "redTests": {
+    "executed": 3,
+    "passed": 2,
+    "ignored": 0,
+    "failed": 0,
+    "errored": 1
+  },
+  "restartFsi": {
+    "executed": 3,
+    "passed": 3,
+    "ignored": 0,
+    "failed": 0,
+    "errored": 0
+  },
+  "routeFsi": {
+    "executed": 2,
+    "passed": 2,
+    "ignored": 0,
+    "failed": 0,
+    "errored": 0
+  },
+  "vstestDiscovered": 67,
+  "scope": "Real isolated SQL; production GeneratorActor/Execution; native service Exchange fixture; ActorSystem reconstructed in one process. No cross-process/native/LINE E2E claim.",
+  "sources": [
+    {
+      "path": "Fodex.Line.V4/Fodex.Line.V4.fsproj",
+      "sha256": "b7b1a0d85bc69302c211abf62e37b516fb8356eb3ab229427be117fc7d57931c",
+      "bytes": 3590
+    },
+    {
+      "path": "Fodex.Line.V4/LineV4Options.fsx",
+      "sha256": "28b116118c9bdb4075a468df4628310ecc74acb3e5b1694a8314b25bde64a695",
+      "bytes": 6370
+    },
+    {
+      "path": "Fodex.Line.V4/LineV4Platform.fsx",
+      "sha256": "2c83783c88c95072bf583d2191b9885f21ba8876047d38af199ea3535f332b42",
+      "bytes": 9755
+    },
+    {
+      "path": "Fodex.Line.V4/LineV4Host.fsx",
+      "sha256": "de73a7951854d22ee6140adc6ebc36edd8f6f492be0a0d9018bf6de526d2f6a8",
+      "bytes": 35075
+    },
+    {
+      "path": "Fodex.Line.V4.Tests/Fodex.Line.V4.Tests.fsproj",
+      "sha256": "47dedb42d3710042ae1e60dc1484efeabb46e13bad85591c0b65cb22e86670b7",
+      "bytes": 2032
+    },
+    {
+      "path": "Fodex.Line.V4.Tests/Program.fs",
+      "sha256": "17aee8ac3e30aae35e8a35be2243848d18ded8e1de9e79bcd74557be2c199342",
+      "bytes": 472
+    },
+    {
+      "path": "Fodex.Line.V4.Tests/LineV4RestartTests.fsx",
+      "sha256": "ce5c5f51ad51ba2f34bd04c6721a433f043b88bd313e2696a523380325d0c5b5",
+      "bytes": 9510
+    },
+    {
+      "path": "Fodex.Line.V4.Tests/LineV4RouteDatabaseTests.fsx",
+      "sha256": "45dab577a5c162e7898e33d42ef3fd20cb5e5361008ca6431e8de5623f8b1697",
+      "bytes": 6900
+    }
+  ],
+  "binaries": [
+    {
+      "path": "Fodex.Line.V4/bin/Debug/net10.0/win-x64/Fodex.Line.V4.dll",
+      "fileVersion": "4.0.9.0",
+      "productVersion": "4.0.9+51d3fce02925550f96db6ca5c83a1ca820eed38a",
+      "sha256": "21484461bbca9520e03da6781ea89f7256ca11fd663f93084211c17792a68722",
+      "bytes": 1505792,
+      "lastWriteUtc": "2026-12-31T16:21:23.2006404Z"
+    },
+    {
+      "path": "Fodex.Line.V4/bin/Debug/net10.0/win-x64/Fodex.Line.V4.exe",
+      "fileVersion": "4.0.9.0",
+      "productVersion": "4.0.9+51d3fce02925550f96db6ca5c83a1ca820eed38a",
+      "sha256": "6be10044501d2ec2d3e472e24361927460d74e0cd51c000496fee4afecc94a2b",
+      "bytes": 162304,
+      "lastWriteUtc": "2026-12-31T16:21:23.3376693Z"
+    },
+    {
+      "path": "Fodex.Line.V4/bin/Release/net10.0/win-x64/Fodex.Line.V4.dll",
+      "fileVersion": "4.0.8.0",
+      "productVersion": "4.0.8+83f6c36fdc63a2d1f00442260ea895953f72a3cf",
+      "sha256": "910cded9158630dacf06e9391259c727c787c9c00869895f876b497ebcd9a160",
+      "bytes": 1409024,
+      "lastWriteUtc": "2026-12-26T12:07:49.6465632Z"
+    }
+  ],
+  "captures": [
+    {
+      "path": "build.stdout",
+      "sha256": "e264dddecfaf25988f51b38609437b94ac289b94a7d0aa6f0908f2b96623a6a9",
+      "bytes": 82
+    },
+    {
+      "path": "discovery.stdout",
+      "sha256": "758949e596f26ff180a0fd0b1e214e95e0eb7152d60445fff1d69feb6d57817d",
+      "bytes": 7430
+    },
+    {
+      "path": "green.stdout",
+      "sha256": "20030b0bf031a37796c47e00946ce90cbd98887b851b07b66fe5c670670c0456",
+      "bytes": 13238
+    },
+    {
+      "path": "red.stdout",
+      "sha256": "b1c28d48c7681870f6b935254f6e980f850abb18e0cb56ecf960d620d1cdb861",
+      "bytes": 9871
+    },
+    {
+      "path": "restart-fsi.stderr",
+      "sha256": "db02b03ec08051ab0ede5667f7a6d3c869e5dca8ddc0eebf7f8d830764efdfbb",
+      "bytes": 268
+    },
+    {
+      "path": "restart-fsi.stdout",
+      "sha256": "d693e3020cc6374763b882ab32e7cd149eed8f316d7aac93b77c0f6ac4272a46",
+      "bytes": 2897
+    },
+    {
+      "path": "route-fsi.stderr",
+      "sha256": "db02b03ec08051ab0ede5667f7a6d3c869e5dca8ddc0eebf7f8d830764efdfbb",
+      "bytes": 268
+    },
+    {
+      "path": "route-fsi.stdout",
+      "sha256": "70e2677f85856c0dec9d40d2e695be897a4709d219ca3da60e716d39cef56e90",
+      "bytes": 399
+    }
+  ],
+  "runtimePulseTradeLibraries": [
+    "PulseTrade.Comm.ResourceNode.DurableProxy/0.2.29",
+    "PulseTrade.Comm.ResourceNode.Dynamic/0.1.18",
+    "PulseTrade.Comm.ResourceNode.Line/0.1.20"
+  ]
+}

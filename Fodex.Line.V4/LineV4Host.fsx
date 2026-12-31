@@ -113,7 +113,7 @@ let run (parsed:ParseResults<Options.Argument>) (input:TextReader) (output:TextW
             display<-Some print
             while backlog.Count>0 do let show,text=backlog.Dequeue() in print show text)
         {new IDisposable with member _.Dispose()=lock displayGate (fun () -> display<-None)}
-    use reader=new LineV4Platform.RouteEventReader(catalog,account)
+    use reader=new LineV4Platform.RouteEventReader(catalog,account,parsed.TryGetResult Options.Line_Route_Database)
     let mutable node:ActorSystem option=None
     let mutable service:IAsyncDisposable option=None
     let mutable provider:LineV4OrderedHost.OrderedHost option=None

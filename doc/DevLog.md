@@ -36,3 +36,13 @@ GW補入既有typed-cell codec後，新cold案例已真正進入V4並產生69-by
 ## 2026-12-31：重啟後先分transport、協議與原請求重試
 
 使用者強殺舊V4後，新PID97388仍可join RN、開15979/18825；新actor UID及真DescribeProtocol都回原storage identity，故不能把『沒有重連字樣』或runtime wrapper=[]當作啟動失敗／SID遺失。Host原順序也證明已越過imageReady等待。反例是PTC原head135/136仍NotAdmitted而重試未前進；本方精確Route SELECT尚無V4 admission，協議健康不代替業務恢復。保留原queue/route、console草稿與lazy native設計，不以重啟或新wrapper掩蓋。純讀邊界、原Describe packet與限時Actor client清理已存原prod驗證紀錄，沒有產品碼改動。
+
+## 2027-01-01：接單去重、派工恢復與 route DB 隔離是三個不同契約
+
+00375 的 RN 修復由 00351.iso 負責；V4 支線用隔離 SQL、真 GeneratorActor 和原 Execution 對原假設作反例驗證。刻意丟棄首次 Admit 回應，在 SQL 已接單且實際 fixture native send 一次後終止 ActorSystem，重建 Store/ActorSystem仍回同 Origin；Sending/DispatchStarted 用新 lease epoch 接手時只 receive 原 operation，舊 lease 被 fence。不能用『Admit 被呼叫幾次』替代『batch/native send 發生幾次』。新測試在改產品前已通過，故沒有為修 RN 的誤終局問題改 V4 worker 或加自動 resend。
+
+metadata 是接單前的原始資料 authority，讀取失敗可以早於 SQL 去重；這不是一份合法拒絕或已接單收據。測試分開證明首次失敗的 admission/root/batch=0，以及已接單後重試 metadata 失敗不新增副作用；恢復後沿原 canonical ID 讀回原收據。它不證明 prod 的原始 135 一定是 metadata 失敗，也不代替 RN 對暫時失敗的持久化完成判定。
+
+真正缺口是隔離選庫：V4 的 `--database` 是 provider/native/quotation SQL，LineStore 的 route/settings SQL 另按 catalog credential 的既有規則選 PTCLine。換 actor port、catalog 或 Describe 成功都不能證明 route 讀取到 test DB。現用 Line 0.1.20 已有 `createWithDatabase`，所以 4.0.9 只新增 `--line-route-database` 並讓所有 reader store 共用同一 factory；不升套件、不改 credential/account/settings authority。省略仍維持原預設，兩參數 CLR constructor 保留。真 SQL 加密 route 測試使用新生成 DB/login/key/credential，實際解密與 settings fallback 都指向 explicit DB，unknown route／跨 account 仍拒絕。
+
+完整 V4 67/67、兩檔獨立 FSI 3/3 和 2/2、VSTest discovery 67；scope、指令、權限、正式／隔離參數區分及失敗停止條件見 [00375 隔離紀錄](../artifacts/line-v4/20270101-00375-v4-isolation/README.md)。這是同 process 重建 ActorSystem，加 service Exchange fixture 的 native send 計數，不冒稱跨 process／真 native／LINE E2E。交付沿原 V4 executable 給 PTC owner 做跨 process 整合；本輪只建置 Debug 4.0.9，正式 4.0.8 Release、使用者 console/草稿與正式 DB 均未動。舊三筆忽略決策不由本支線重新送入 V4。

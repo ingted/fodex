@@ -1,0 +1,128 @@
+[37m[[37m00:19:44 [37mINF[37m] [37mEXPECTO? Running tests...[37m [37m<[37mExpecto[37m>[37m
+[0m[1000D[?25h[37m[[37m00:19:44 [31mERR[37m] [36mLINE v4.LINE v4 restart boundary.explicit route database is accepted separately from the provider database[37m errored in [32m00:00:00.3260000[37m [37m<[37mExpecto[37m>[37m
+Argu.ArguParseException: ERROR: unrecognized argument: '--line-route-database'.
+USAGE: Fodex.Line.V4 [--help] [--line-account <string>] [--akkaport <int>]
+                     [--line-conversation <int64>] [--line-catalog <string>]
+                     [--bootstrap-health-url <string>] [--cluster-host <string>]
+                     [--data-directory <string>] [--bindings <string>]
+                     [--allowed-line-reply-user-id <string>]
+                     [--cache-url <string>] [--sql-server <string>]
+                     [--database <string>] [--working-directory <string>]
+                     [--output-directory <string>] [--shutdown-seconds <int>]
+                     [--mainagent-type <string>] [--subagent-type <string>]
+                     [--subagent-mode <string>] [--model <string>]
+                     [--effort <string>] [--native-adapter <string>]
+                     [--agy-exe <string>] [--sub-codex-model <string>]
+                     [--sub-codex-effort <string>] [--sub-agy-model <string>]
+                     [--sub-agy-effort <string>] [--fast <bool>]
+                     [--memory <bool>] [--labels <bool>] [--json]
+
+OPTIONS:
+
+    --line-account <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --akkaport <int>      Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --line-conversation <int64>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --line-catalog <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --bootstrap-health-url <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --cluster-host <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --data-directory <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --bindings <string>   Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --allowed-line-reply-user-id <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --cache-url <string>  Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --sql-server <string> Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --database <string>   Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --working-directory <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --output-directory <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --shutdown-seconds <int>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --mainagent-type <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --subagent-type <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --subagent-mode <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --model <string>      Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --effort <string>     Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --native-adapter <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --agy-exe <string>    Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --sub-codex-model <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --sub-codex-effort <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --sub-agy-model <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --sub-agy-effort <string>
+                          Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --fast <bool>         Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --memory <bool>       Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --labels <bool>       Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --json                Shared CLI/LINE v4 host; deployment identity and
+                          paths are startup configuration.
+    --help                display this list of options.
+
+[37m   at Argu.ExceptionExiter.Argu.IExiter.Exit[a](String msg, ErrorCode errorCode) in G:\coldfar_py\sharftrade9\Libs\Argu\src\Argu\Types.fs:line 63[37m
+[37m   at Argu.ArgumentParser`1.ParseCommandLine(FSharpOption`1 inputs, FSharpOption`1 ignoreMissing, FSharpOption`1 ignoreUnrecognized, FSharpOption`1 raiseOnUsage) in G:\coldfar_py\sharftrade9\Libs\Argu\src\Argu\ArgumentParser.fs:line 143[37m
+[37m   at LineV4RestartTests.tests@43.Invoke(Unit unitVar0) in F:\fodex\Fodex.Line.V4.Tests\LineV4RestartTests.fsx:line 44[37m
+[37m   at Expecto.Impl.execTestAsync@584-1.Invoke(Unit unitVar)[37m
+[37m   at Microsoft.FSharp.Control.AsyncPrimitives.CallThenInvoke[T,TResult](AsyncActivation`1 ctxt, TResult result1, FSharpFunc`2 part2) in F:\1\s\src\fsharp\src\FSharp.Core\async.fs:line 509[37m
+[37m   at Microsoft.FSharp.Control.Trampoline.Execute(FSharpFunc`2 firstAction) in F:\1\s\src\fsharp\src\FSharp.Core\async.fs:line 112[37m
+[0m[1000D[?25h[1000D[?25h[INFO][12/31/2026 16:19:48.410Z][Thread 0006][CoordinatedShutdown (akka://v4-before-6f912c61d8464371953e0d1eecfd24f9)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[ERROR][12/31/2026 16:19:48.591Z][Thread 0011][akka://v4-after-1ac4444fde3b4aee9532b3479b4b3386/user/ordered] Ordered protocol operation failed route=9a46ba45-db82-429e-b928-10825b113fff
+Cause: System.InvalidOperationException: fixture-metadata-unavailable
+   at LineV4OrderedActor.clo@51-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 57
+   at LineV4OrderedActor.Pipe #2 input at line 90@91-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 92
+[0m[1000D[?25h[INFO][12/31/2026 16:19:48.833Z][Thread 0006][CoordinatedShutdown (akka://v4-after-1ac4444fde3b4aee9532b3479b4b3386)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[ERROR][12/31/2026 16:19:49.928Z][Thread 0009][akka://v4-metadata-6b2d255214624af58eac1c5205dfc2b0/user/ordered] Ordered protocol operation failed route=3e649e89-6806-4236-8fb1-0b7c870c4fc5
+Cause: System.TimeoutException: fixture-route-timeout
+   at LineV4OrderedActor.clo@51-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 57
+   at LineV4OrderedActor.Pipe #2 input at line 90@91-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 92
+[0m[1000D[?25h[INFO][12/31/2026 16:19:50.140Z][Thread 0006][CoordinatedShutdown (akka://v4-metadata-6b2d255214624af58eac1c5205dfc2b0)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[37m[[37m00:19:50 [37mINF[37m] [37mEXPECTO! [36m3[37m tests run in [32m00:00:06.0272316[37m for [36mLINE v4.LINE v4 restart boundary[37m – [36m2[37m passed, [36m0[37m ignored, [36m0[37m failed, [36m1[37m errored. [36m[37m [37m<[37mExpecto[37m>[37m
+[0m[1000D[?25h[37m[[37m00:19:50 [37mINF[37m] [37mEXPECTO?! Summary...
+Passed: [36m 2
+	LINE v4.LINE v4 restart boundary.metadata failure before first Admit persists no receipt, root or batch and same identity can retry
+	LINE v4.LINE v4 restart boundary.lost Admit reply, new actor system and a failed metadata read never duplicate batch or native send[37m
+Ignored: [36m0[37m
+Failed: [36m 0[37m
+Errored: [36m1
+	LINE v4.LINE v4 restart boundary.explicit route database is accepted separately from the provider database[37m [37m<[37mExpecto[37m>[37m
+[0m

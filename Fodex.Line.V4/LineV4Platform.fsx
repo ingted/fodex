@@ -97,10 +97,15 @@ let readProjectedImageAsync (connectionString: string) (account: string) (route:
 
 /// All reads use the official catalog/settings authority and the original durable
 /// encrypted RN route. No caller-supplied prompt substitutes for that event.
-type RouteEventReader(catalogPath:string,expectedAccount:string) =
+/// database overrides only the catalog credential's InitialCatalog through the
+/// official LineStore API. It does not alter provider/quotation SQL, account,
+/// encryption keys or settings authority. All read paths share this same factory.
+/// Example: RouteEventReader(catalog,"test",Some "PTC_00351_Rn109B").
+type RouteEventReader(catalogPath:string,expectedAccount:string,database:string option) =
     let configs=loadConfigCatalog catalogPath
     let provisioned=configs |> List.map(fun config -> config.Account,config) |> Map.ofList
-    let primary=LineStore.create configs.Head
+    let createStore=LineStore.createWithDatabase database
+    let primary=createStore configs.Head
     let settings=LineSettingsStore.create primary
     let configForAccount ct=task {
         let! entry=LineSettingsStore.readEntryAsync settings expectedAccount ct
@@ -111,7 +116,12 @@ type RouteEventReader(catalogPath:string,expectedAccount:string) =
         let! account=LineStore.accountForRouteAsync primary route ct
         if account<>Some expectedAccount then invalidOp "LINE route account differs from this provider instance"
         let! config=configForAccount ct
-        return LineStore.create {config with Account=expectedAccount} }
+        return createStore {config with Account=expectedAccount} }
+
+    /// Keep the existing two-argument constructor (including its CLR signature).
+    /// Omission retains LineStore's production default/special-test selection;
+    /// callers opting into another route DB must explicitly pass Some database.
+    new(catalogPath:string,expectedAccount:string)=RouteEventReader(catalogPath,expectedAccount,None)
 
     member _.ReadMetadataAsync(route,ct)=task {
         use! store=storeForRoute route ct
@@ -137,12 +147,12 @@ type RouteEventReader(catalogPath:string,expectedAccount:string) =
 
     member _.ConversationsAsync(cursor,ct)=task {
         let! config=configForAccount ct
-        use store=LineStore.create config
+        use store=createStore config
         return! LineConversationStore.conversationsAsync (LineConversationStore.create store.ConnectionString) expectedAccount cursor 200 ct }
 
     member _.MediaConnectionStringAsync ct=task {
         let! config=configForAccount ct
-        use store=LineStore.create config
+        use store=createStore config
         return store.ConnectionString }
 
     /// Read names and original input from the official inbound projection for this

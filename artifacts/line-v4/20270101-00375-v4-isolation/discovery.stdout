@@ -1,0 +1,69 @@
+Test run for F:\fodex\Fodex.Line.V4.Tests\bin\Debug\net10.0\win-x64\Fodex.Line.V4.Tests.dll (.NETCoreApp,Version=v10.0)
+The following Tests are available:
+    LINE v4 outgoing image regression.artifact instruction preserves input and isolates wrapper turns
+    LINE v4 outgoing image regression.native image reference is delivered as an image, not a path
+    LINE v4 outgoing image regression.text and images preserve order and multiline Chinese
+    LINE v4 outgoing image regression.plain answers retain the existing text pagination bytes
+    LINE v4 outgoing image regression.fenced Markdown examples are not published
+    LINE v4 outgoing image regression.outside path and external URL are rejected before publication
+    LINE v4 outgoing image regression.missing and corrupt image produce a visible failure
+    LINE v4 outgoing image regression.SQL media and capability survive publisher disposal
+    LINE v4 outgoing image regression.six images are paged within the protocol bound
+    LINE v4 outgoing image regression.prepared image output remains byte-identical through chunk replay
+    LINE v4 outgoing image regression.worker publishes a completed image or a permanent failure without resending native work
+    LINE v4 outgoing image regression.real SQL restart and next retain the unattempted image reference
+    LINE v4 deferred thumbnail.eligible preview serves the original bytes without re-encoding
+    LINE v4 deferred thumbnail.oversized preview remains unimplemented while original reads and stream budget remain available
+    LINE v4 deferred thumbnail.publication cannot issue an unusable preview URL when thumbnail generation is deferred
+    LINE v4 deferred thumbnail.deferred preview still checks capability validity before loading image bytes
+    LINE v4 presentation.zero argv uses the complete default argstring with shared deployment paths and sparse overrides
+    LINE v4 presentation.slow and out-of-order name reads preserve each input-answer pair without blocking other groups
+    LINE v4 presentation.cliinfo uses Argu and the existing participant selector grammar
+    LINE v4 presentation.cliinfo rules distinguish kinds and keep focused participant settings out of another wrapper
+    LINE v4 presentation.LINE input uses the projected sender and inserts a group only for grouped conversations
+    LINE v4 presentation.missing names are explicit and display line boundaries preserve bodies
+    LINE v4 presentation.LINE display decodes the envelope once per layer and preserves original Unicode and literal escapes
+    LINE v4 presentation.LINE batch display preserves sequence and has an image placeholder without exposing IDs or paths
+    LINE v4 presentation.the observed hi answer remains readable with actual raw hub show and labels toggles
+    LINE v4 presentation.actual native stderr owner logs through Akka NLog to files while stdout stderr remain empty
+    LINE v4 prompt history.whole prompts persist as readable UTF8 JSON and cycle both ways after reload
+    LINE v4 prompt history.history selection replaces a draft and remains editable without submitting
+    LINE v4 prompt history.empty history arrows preserve input and empty submissions are not recorded
+    LINE v4 prompt history.corrupt history is reported and preserved while in-memory recall still works
+    LINE v4 prompt history.write failure is surfaced and leaves usable in-memory history
+    LINE v4 prompt history.multiline layout places the caret correctly without emitting literal newlines in rows
+    LINE v4 prompt history.redirected editor returns complete submissions and discards partial EOF input
+    LINE v4 route database.omitted route database retains the official production and special-test selection rules
+    LINE v4 route database.explicit reader uses the same isolated database for route authority, decryption and settings fallback
+    LINE v4 restart boundary.explicit route database is accepted separately from the provider database
+    LINE v4 restart boundary.lost Admit reply, new actor system and a failed metadata read never duplicate batch or native send
+    LINE v4 restart boundary.metadata failure before first Admit persists no receipt, root or batch and same identity can retry
+    LINE v4 host closure.cursor-owning editor quotation preserves the redirected reader writer fallback
+    LINE v4 host closure.normal console keeps the editor writer identity; JSON keeps diagnostics separate and restores stdout on failure
+    LINE v4 host closure.display actor starts with its bounded mailbox and acknowledges the drain barrier
+    LINE v4 host closure.Evaluator 2.2.2 and FCS 43.12.403 evaluate and invoke the actual core quotation
+    LINE v4 host closure.V40 deployment paths resolve against application directory independently of native cwd
+    LINE v4 host closure.asset root follows the explicit data directory and process configuration is restored on failure
+    LINE v4 host closure.LINE input display waits for the matching service ACK and never resends pending sends
+    LINE v4 host closure.V36 occupied port fails before bootstrap and preserves the existing listener
+    LINE v4 recovery SQL.V30 V31 frozen v3 roster, separate default/selection, SID and immutable output survive v4 initialization
+    LINE v4 recovery SQL.V32 legacy root without provider evidence stays ambiguous until explicit verified migration
+    LINE v4 recovery SQL.V33 old physical owner blocks lifecycle work, then release recovers the same root without sending
+    LINE v4 recovery SQL.batch materialization holds the physical root lease through asset import and releases it while pending
+    LINE v4 CLI transcript.V17 V18 V19 V20 completion before ACK keeps original input and only full public response
+    LINE v4 CLI transcript.V21 delayed feedback appends to its proven old CLI operation after a different turn
+    LINE v4 CLI transcript.V21 cause zero never pairs the first available AgentEnd
+    LINE v4 CLI transcript.SendAll journal correlation does not confuse its CLI command with the expanded draft prompt
+    LINE v4 CLI transcript.V20 cancelled partial turn emits no delta transcript and can still correlate later feedback
+    LINE v4 CLI delivery SQL.V23 V27 V28 next claims immutable pages, retries reuse output, and only Accepted delivers
+    LINE v4 CLI delivery SQL.V24 V26 normal output and CLI claim roll back together; replay preserves bytes
+    LINE v4 CLI delivery SQL.V34 operation id cannot change input or frozen target
+    LINE v4 CLI delivery SQL.V25 concurrent normal completion and next claim each CLI fragment once across independent stores
+    LINE v4 focus.V06 V07 startup restores valid choice and does not guess among groups
+    LINE v4 focus.V08 V10 ordinary group traffic preserves focus and explicit setagent changes it after commit
+    LINE v4 focus.ambiguous existing roots fail without silently creating a replacement
+    LINE v4 focus.focus actor snapshots stay immutable when a later conversation is selected
+    LINE v4 scope.V01 group, user and room use authoritative distinct conversation keys
+    LINE v4 scope.V04 V05 unauthorized or absent stable user id saves terminal Ignore with no roots or work
+    LINE v4 scope.V02 equal main topics in different groups keep separate wrappers and selections
+    LINE v4 scope.V03 another group's SID and prefix cannot select or target its wrapper

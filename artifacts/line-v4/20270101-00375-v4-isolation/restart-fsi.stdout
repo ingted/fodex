@@ -1,0 +1,22 @@
+25:[0m[1000D[?25h[37m[[37m00:23:13 [37mINF[37m] [37mEXPECTO! [36m67[37m tests run in [32m00:00:34.6982184[37m for [36mLINE v4[37m – [36m67[37m passed, [36m0[37m ignored, [36m0[37m failed, [36m0[37m errored. [36mSuccess![37m [37m<[37mExpecto[37m>[37m
+27:Passed: [36m 67
+95:Ignored: [36m 0[37m
+96:Failed: [36m  0[37m
+97:Errored: [36m 0[37m [37m<[37mExpecto[37m>[37m
+[37m[[37m00:24:11 [37mINF[37m] [37mEXPECTO? Running tests...[37m [37m<[37mExpecto[37m>[37m
+[0m[1000D[?25h[INFO][12/31/2026 16:24:13.924Z][Thread 0007][CoordinatedShutdown (akka://v4-before-a1e78680211d4ba78d03e386a34234ba)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[ERROR][12/31/2026 16:24:14.098Z][Thread 0005][akka://v4-after-048c5d090a53442799f73feab59166af/user/ordered] Ordered protocol operation failed route=0d07588d-a0fa-4529-9cea-660528746124
+Cause: System.InvalidOperationException: fixture-metadata-unavailable
+   at LineV4OrderedActor.clo@51-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 57
+   at LineV4OrderedActor.Pipe #2 input at line 90@91-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 92
+   at FSI_0002.send(IActorRef actor, Request request) in F:\fodex\Fodex.Line.V4.Tests\LineV4RestartTests.fsx:line 29
+   at FSI_0002.tests@90-3.Invoke(Unit unitVar0) in F:\fodex\Fodex.Line.V4.Tests\LineV4RestartTests.fsx:line 90
+   at Expecto.Expect.throws(FSharpFunc`2 f, String message)
+[0m[1000D[?25h[INFO][12/31/2026 16:24:14.467Z][Thread 0007][CoordinatedShutdown (akka://v4-after-048c5d090a53442799f73feab59166af)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[ERROR][12/31/2026 16:24:15.071Z][Thread 0015][akka://v4-metadata-fc84bfed9df94601bf744197c9e891a5/user/ordered] Ordered protocol operation failed route=00963b03-d258-4258-a33a-67c9e3a117f4
+Cause: System.TimeoutException: fixture-route-timeout
+   at LineV4OrderedActor.clo@51-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 57
+   at LineV4OrderedActor.Pipe #2 input at line 90@91-1.MoveNext() in F:\fodex\Fodex.Line.V4\LineV4OrderedActor.fsx:line 92
+[0m[1000D[?25h[INFO][12/31/2026 16:24:15.302Z][Thread 0007][CoordinatedShutdown (akka://v4-metadata-fc84bfed9df94601bf744197c9e891a5)] CoordinatedShutdown invoked due to [Reason:Akka.Actor.CoordinatedShutdown+ActorSystemTerminateReason]. Exiting with [ExitCode:0].
+[0m[1000D[?25h[37m[[37m00:24:15 [37mINF[37m] [37mEXPECTO! [36m3[37m tests run in [32m00:00:04.0727821[37m for [36mLINE v4 restart boundary[37m – [36m3[37m passed, [36m0[37m ignored, [36m0[37m failed, [36m0[37m errored. [36mSuccess![37m [37m<[37mExpecto[37m>[37m
+[0m

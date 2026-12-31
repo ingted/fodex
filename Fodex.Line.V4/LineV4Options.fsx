@@ -12,7 +12,7 @@ open LoggerUtil
 
 type Argument =
     | Line_Account of string | Akkaport of int | Line_Conversation of int64
-    | Line_Catalog of string | Bootstrap_Health_Url of string | Cluster_Host of string
+    | Line_Catalog of string | Line_Route_Database of string | Bootstrap_Health_Url of string | Cluster_Host of string
     | Data_Directory of string | Bindings of string | Allowed_Line_Reply_User_Id of string
     | Cache_Url of string | Sql_Server of string | Database of string
     | Working_Directory of string | Output_Directory of string | Shutdown_Seconds of int
