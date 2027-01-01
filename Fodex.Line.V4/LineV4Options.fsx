@@ -15,12 +15,13 @@ type Argument =
     | Line_Catalog of string | Line_Route_Database of string | Bootstrap_Health_Url of string | Cluster_Host of string
     | Data_Directory of string | Bindings of string | Allowed_Line_Reply_User_Id of string
     | Cache_Url of string | Sql_Server of string | Database of string
+    | Sql_Connection_Encrypted_File of string | Sql_Private_Key_Path of string
     | Working_Directory of string | Output_Directory of string | Shutdown_Seconds of int
     | Mainagent_Type of string | Subagent_Type of string | Subagent_Mode of string
     | Model of string | Effort of string | Native_Adapter of string | Agy_Exe of string
     | Sub_Codex_Model of string | Sub_Codex_Effort of string
     | Sub_Agy_Model of string | Sub_Agy_Effort of string
-    | Fast of bool | Memory of bool | Labels of bool | Json
+    | Fast of bool | Memory of bool | Labels of bool | Json | Initialize_Database
     interface IArgParserTemplate with
         member _.Usage="Shared CLI/LINE v4 host; deployment identity and paths are startup configuration."
 
@@ -42,6 +43,28 @@ let defaultArgumentsText="""
 let defaults=parser.ParseCommandLine(global.PL.parseLine [|' '|] (Some '"') None true (defaultArgumentsText.ReplaceLineEndings(" ")))
 let resolvePath (value:string)=Path.GetFullPath(if Path.IsPathRooted value then value else Path.Combine(AppContext.BaseDirectory,value))
 let choose (parsed:ParseResults<Argument>) (selector:Quotations.Expr<'T -> Argument>)=parsed.TryGetResult selector |> Option.orElseWith(fun () -> defaults.TryGetResult selector) |> Option.get
+
+/// An installed component must not fall back to the developer machine's deployment defaults.
+let requireInstalledArguments (parsed:ParseResults<Argument>) =
+    let selected=
+        ["line-account",parsed.TryGetResult Line_Account |> Option.isSome
+         "line-catalog",parsed.TryGetResult Line_Catalog |> Option.isSome
+         "line-route-database",parsed.TryGetResult Line_Route_Database |> Option.isSome
+         "bootstrap-health-url",parsed.TryGetResult Bootstrap_Health_Url |> Option.isSome
+         "akkaport",parsed.TryGetResult Akkaport |> Option.isSome
+         "cluster-host",parsed.TryGetResult Cluster_Host |> Option.isSome
+         "data-directory",parsed.TryGetResult Data_Directory |> Option.isSome
+         "bindings",parsed.TryGetResult Bindings |> Option.isSome
+         "allowed-line-reply-user-id",parsed.TryGetResult Allowed_Line_Reply_User_Id |> Option.isSome
+         "database",parsed.TryGetResult Database |> Option.isSome
+         "sql-connection-encrypted-file",parsed.TryGetResult Sql_Connection_Encrypted_File |> Option.isSome
+         "sql-private-key-path",parsed.TryGetResult Sql_Private_Key_Path |> Option.isSome
+         "cache-url",parsed.TryGetResult Cache_Url |> Option.isSome
+         "working-directory",parsed.TryGetResult Working_Directory |> Option.isSome
+         "output-directory",parsed.TryGetResult Output_Directory |> Option.isSome]
+    let missing=selected |> List.choose(fun (name,present) -> if present then None else Some name)
+    if not missing.IsEmpty then
+        invalidArg "installed-instance" ("Use the installed instance shortcut/profile; explicit settings are missing: "+String.concat ", " missing)
 
 let nativeImageRoot parsed=Path.Combine(choose parsed <@ Data_Directory @> |> resolvePath,"native-images")
 /// V107 already reads this process-local, non-secret configuration. One v4
@@ -99,3 +122,23 @@ let connectionString (options:ParseResults<ConsoleArgumentV405>) =
     builder.Pooling<-false
     builder.ConnectTimeout<-5
     builder.ConnectionString
+
+/// Installed instances use the selected encrypted authority; no secret enters argv or environment.
+/// The installer owns database creation. This path never creates or silently substitutes a database.
+let encryptedConnectionString (parsed:ParseResults<Argument>) encrypted key =
+    try
+        let text=PulseTrade.Comm.Security.readEncryptedTextFile 2048 (resolvePath key) (resolvePath encrypted) None
+        let builder=SqlConnectionStringBuilder text
+        if String.IsNullOrWhiteSpace builder.DataSource then invalidOp "Missing SQL server."
+        builder.InitialCatalog<-choose parsed <@ Database @>
+        builder.Pooling<-false
+        builder.ConnectTimeout<-5
+        builder.ConnectionString
+    with _ -> invalidOp "Provider SQL configuration failed; check the selected encrypted file, private key and database."
+
+let connectionStringFor (parsed:ParseResults<Argument>) (options:ParseResults<ConsoleArgumentV405>) =
+    match parsed.TryGetResult Sql_Connection_Encrypted_File,parsed.TryGetResult Sql_Private_Key_Path with
+    | None,None -> connectionString options
+    | Some encrypted,Some key ->
+        encryptedConnectionString parsed encrypted key
+    | _ -> invalidArg "sql-connection-encrypted-file/sql-private-key-path" "Select both encrypted SQL and private key paths."

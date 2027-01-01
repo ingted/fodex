@@ -70,3 +70,10 @@ RN/LineNode切換由 coordinator執行，本方維持原前景 V4 不動，先�
 00351.iso只要求準備test V4、不啟動；完整命令、approval與29個typed option／1個binding的純parse已交付於 [test startup runbook](LineV4.Test.00351.Startup.md)。實際test profile是PulseTradeComm00351Layout109／307xx／RN28999，不能以prodActorSystem名稱或猜測的297xx填入。route DB109B可見，但新provider DB未建，storage identity須由未來新DB初始化後取得，不複製prodGUID或用placeholder冒稱實值。
 
 只分開ports／資料夾仍有漏項：Service.StartOnNode無條件EnsureAgy，固定fodex_cache名稱並在同exe/user作用域檢查URL；異URL會拒絕而不覆寫。未核AGY原生profile機制之前，不以換cwd宣稱全隔離、不把test cache改接prod換綠，也不為填設定私自執行mcp管理。另一條界線是GW ProviderReady的image origin與catalog中既有HTTPS欄位不同：LAN HTTP可準備文字/readiness，但PublishImage仍要求HTTPS，不能把可登記說成圖片交付可用。這些都是現有入口的具體前置，非新增規範／工具；保留缺項交owner協調，不因CLI parse過就啟動。
+
+
+## 2027-01-01 / 00351 installed RN provider checkpoint
+
+Fodex 4.0.11 source checkpoint, not a deployed release. Explicit encrypted SQL/key plus database are accepted by the CLI; --initialize-database initializes only the selected existing DB and returns its stable ordered-store descriptor without starting native/actors. Installed payload marker requires explicit instance arguments. Non-default cache ports receive distinct MCP aliases; optional client registration failure no longer blocks valid execute work or borrowed-host startup. Invalid model/effort/stale catalog and caller cancellation still fail.
+
+SDK11.0.100 targeting net10/win-x64: V4 tests 71/71 with isolated real SQL; native preflight 10/10; Service on node V102 3/3; previous MCP 5/5. Retained partial-startup recovery test now reserves the actual cache HTTP listener, then releases it and retries the same node, rather than relying on removed mandatory AGY registration. The normal borrowed-host test supplies a failing AGY registrar and proves startup independent of it. No production V4 process was rebuilt or restarted; Release 4.0.8 left intact. RN provider service/shortcut lifecycle and native MSI remain pending in G:/PulseTrade.fs/Libs/PulseTrade.Comm/Installer/README.md. Reproduce via the existing test fsproj and same-name DLL under bin/Debug/net10.0/win-x64; do not substitute source/unit results for live LINE proof.

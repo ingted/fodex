@@ -27,7 +27,8 @@ let tests = testSequenced <| testList "Service on node V102" [
         Expect.isFalse node.WhenTerminated.IsCompleted "borrowed node remains alive")
     testCase "real borrowed host owns three cold roots and releases them without terminating node" <| fun () -> withDatabase(fun cs -> withNode(fun node ->
         let options=coreSettings ("E:/deletable/fodex/v4-tests/host/"+Guid.NewGuid().ToString("N"))
-        FodexFunRegistry.register node NativeMcpConfigurationFodexFunV100.targetAgy (System.Version(1,0,0)) cacheRegistrationQuotation
+        // Native client setup is optional at host startup; even a failing AGY registrar is not invoked here.
+        FodexFunRegistry.register node NativeMcpConfigurationFodexFunV100.targetAgy (System.Version(1,0,0)) failedRegistrationQuotation
         let start=evaluated<ServiceOnNodeInputV100,Task<Result<IActorRef*IAsyncDisposable,exn>>> "1.0.2" node "Service.StartOnNode"
         let endpoint=Uri(ServiceWrapperFodexFunV108.freeUrl()+"/mcp")
         let root,resource=start(node,ctx,cs,options,endpoint,(fun _ _ -> ()),(fun _ _ -> ()),CancellationToken.None) |> required |> wait |> required
@@ -47,8 +48,12 @@ let tests = testSequenced <| testList "Service on node V102" [
         let start=evaluated<ServiceOnNodeInputV100,Task<Result<IActorRef*IAsyncDisposable,exn>>> "1.0.2" node "Service.StartOnNode"
         let endpoint=Uri(ServiceWrapperFodexFunV108.freeUrl()+"/mcp")
         let input=node,ctx,cs,options,endpoint,(fun _ _ -> ()),(fun _ _ -> ()),CancellationToken.None
-        FodexFunRegistry.register node NativeMcpConfigurationFodexFunV100.targetAgy (System.Version(1,0,0)) failedRegistrationQuotation
-        Expect.isError (start input |> required |> wait) "startup failure surfaced"
+        // Occupy the actual HTTP listener to fail after the cache actor acquired its SQL lease.
+        // MCP registration is no longer a mandatory startup stage and cannot inject this failure.
+        use occupied=new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback,endpoint.Port)
+        occupied.Start()
+        try Expect.isError (start input |> required |> wait) "real cache listener failure surfaced"
+        finally occupied.Stop()
         Expect.isFalse node.WhenTerminated.IsCompleted "caller survives partial cleanup"
         FodexFunRegistry.register node NativeMcpConfigurationFodexFunV100.targetAgy (System.Version(1,0,0)) cacheRegistrationQuotation
         let _,resource=start input |> required |> wait |> required

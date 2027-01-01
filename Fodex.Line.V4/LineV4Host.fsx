@@ -73,6 +73,30 @@ let startDisplay (system:ActorSystem) receive =
     system.Settings.InjectTopLevelFallback(ConfigurationFactory.ParseString "line-v4-display {mailbox-type=\"Akka.Dispatch.BoundedMailbox, Akka\",mailbox-capacity=1024,mailbox-push-timeout-time=0s}")
     system.ActorOf(Props.Create(fun () -> DisplayActor receive).WithMailbox("line-v4-display"),"line-v4-display")
 
+/// Installer-only SQL initialization. No ActorSystem, native CLI, prompt or LINE request.
+let initializeDatabase (parsed:ParseResults<Options.Argument>) = task {
+    let database=parsed.GetResult Options.Database
+    if String.IsNullOrWhiteSpace database || List.contains (database.ToLowerInvariant()) ["master";"model";"msdb";"tempdb"] then
+        invalidArg "database" "Select the explicit installer-owned application database."
+    let file=parsed.GetResult Options.Sql_Connection_Encrypted_File
+    let key=parsed.GetResult Options.Sql_Private_Key_Path
+    let connection=Options.encryptedConnectionString parsed file key
+    let store=new LineV4StoreAsync.AsyncStore(connection)
+    let ordered=LineV4OrderedStore.OrderedStore(store,"fodex-line-v3")
+    do! ordered.InitializeAsync(CancellationToken.None)
+    let descriptor=ordered.Descriptor
+    let header:PulseTrade.Comm.ResourceNode.Line.LineGeneratorProtocol.Header=
+        {RequestRoute=Guid.NewGuid();LogicalBindingId="installed-fodex-store";BindingRevision=1L
+         Scope=PulseTrade.Comm.ResourceNode.Line.LineGeneratorProtocol.ProtocolScope.Configuration(Options.choose parsed <@ Options.Line_Account @>)}
+    let protocolReply=
+        PulseTrade.Comm.ResourceNode.Line.LineGeneratorProtocol.replyText
+            (PulseTrade.Comm.ResourceNode.Line.LineGeneratorProtocol.Reply.Protocol(header,descriptor))
+        |> Result.defaultWith(fun _ -> invalidOp "Installed Fodex store descriptor could not be encoded.")
+    return System.Text.Json.JsonSerializer.Serialize
+        {|schema="fodex.line.installed-store.v1";providerId=descriptor.ProviderId;storageIdentity=descriptor.StorageIdentity
+          protocolVersions=descriptor.ProtocolVersions;capabilities=descriptor.Capabilities;limits=descriptor.Limits;protocolReply=protocolReply|}
+}
+
 /// Owns composition only. Service supervisor V107 is the sole wrapper manager;
 /// every input uses its local JSON bridge and the same IAgent/native session.
 let run (parsed:ParseResults<Options.Argument>) (input:TextReader) (output:TextWriter) (diagnostics:TextWriter) (ct:CancellationToken) = task {
@@ -80,7 +104,7 @@ let run (parsed:ParseResults<Options.Argument>) (input:TextReader) (output:TextW
     let ctx=UniLogger.toCtx(toUL(UniversalLogger<_>(logger)),"Fodex.Line.V4")
     let options=Options.common ctx parsed |> required
     let account=Options.choose parsed <@ Options.Line_Account @>
-    let cs=Options.connectionString options
+    let cs=Options.connectionStringFor parsed options
     let json=options.Contains ConsoleArgumentV405.Json
     let mutable labels=if options.GetResult ConsoleArgumentV405.Labels then 1 else 0
     let infoGate=obj()

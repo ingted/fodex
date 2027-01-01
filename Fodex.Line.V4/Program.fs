@@ -12,7 +12,12 @@ let main argv=
         let banner=sprintf "Fodex LINE v4 %O" version
         (if options.Contains LineV4Options.Argument.Json then Console.Error else standardOutput).WriteLine banner
         if options.IsUsageRequested then Console.WriteLine(LineV4Options.parser.PrintUsage());0
+        elif options.Contains LineV4Options.Initialize_Database then
+            LineV4Host.initializeDatabase options |> _.GetAwaiter().GetResult() |> Console.WriteLine
+            0
         else
+            if IO.File.Exists(IO.Path.Combine(AppContext.BaseDirectory,"ptc-rn-provider.json")) then
+                LineV4Options.requireInstalledArguments options
             LineV4Logging.configure (LineV4Options.choose options <@ LineV4Options.Output_Directory @> |> LineV4Options.resolvePath)
             use cancellation=new CancellationTokenSource()
             use finished=new CancellationTokenSource()

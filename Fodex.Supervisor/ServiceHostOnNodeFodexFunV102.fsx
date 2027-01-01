@@ -85,10 +85,8 @@ module ServiceHostOnNodeFodexFunV102 =
             let cache=FodexFunBinding.pin<SharedCacheMcpStartInputV100,Task<Result<IAsyncDisposable,exn>>> node (Some "1.0.0") SharedCacheMcpFodexFunV100.target
             let! resource=FodexFunBinding.invokeAsync cache (node,ctx,cacheEndpoint.GetLeftPart(UriPartial.Authority),shared)
             cacheHost<-Some(required resource)
-            let ensure=FodexFunBinding.pin<NativeAgyCacheInputV100,Task<Result<unit,exn>>> node (Some "1.0.0") NativeMcpConfigurationFodexFunV100.targetAgy
-            let executable=options.GetResult(ConsoleArgumentV405.Agy_Exe,defaultValue=NativeAgyModelCatalogFodexFunV300.defaultExecutable())
-            let! configured=FodexFunBinding.invokeAsync ensure (node,ctx,executable,options.GetResult ConsoleArgumentV405.Working_Directory,cacheEndpoint.AbsoluteUri,ct)
-            required configured
+            // Native preflight owns client-specific MCP setup when that client is used.
+            // Starting the RN/CLI service must not mutate or require an AGY configuration.
             let make:ServiceCreateV107=fun input ->
                 // registry SQL 的首次 resolve 也屬於 bootstrap，不占 shared worker。
                 Ok(Task.Factory.StartNew(System.Func<_>(fun () -> task {

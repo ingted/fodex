@@ -65,7 +65,11 @@ module NativePreflightFodexFunV100 =
                 let ensure=FodexFunBinding.pin<NativeAgyCacheInputV100,Task<Result<unit,exn>>> node (Some "1.0.0") NativeMcpConfigurationFodexFunV100.targetAgy
                 let url=node.Settings.Config.GetString("fodex.shared-cache.url","http://127.0.0.1:18825/mcp")
                 let! registered=FodexFunBinding.invokeAsync ensure (node,ctx,executable,directory,url,ct)
-                required registered
+                match registered with
+                | Ok () -> ()
+                | Error _ when ct.IsCancellationRequested -> ct.ThrowIfCancellationRequested()
+                | Error error ->
+                    NLog.LogManager.GetLogger("Fodex.Native.MCP").Warn("Cache MCP registration unavailable; ordinary native execution continues. Error type: {0}",error.GetType().Name)
             return Ok models
         with error -> return Error error }
 

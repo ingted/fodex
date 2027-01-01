@@ -67,6 +67,37 @@ let withCatalog cs action =
 
 [<Tests>]
 let tests=testSequenced <| testList "LINE v4 route database" [
+    testCase "installed instances reject implicit developer defaults and accept a complete explicit configuration" <| fun () ->
+        Expect.throws (fun () -> LineV4Options.requireInstalledArguments(LineV4Options.parser.ParseCommandLine [||])) "no installed instance falls back to the developer deployment"
+        let values=LineV4Options.defaults.GetAllResults() @
+                    [LineV4Options.Line_Route_Database "PTC_InstallerFixture"
+                     LineV4Options.Sql_Connection_Encrypted_File "D:/fixture/sql.enc"
+                     LineV4Options.Sql_Private_Key_Path "D:/fixture/key.xml"]
+        let parsed=LineV4Options.parser.ParseCommandLine(LineV4Options.parser.PrintCommandLineArguments values)
+        LineV4Options.requireInstalledArguments parsed
+    testCase "installed provider SQL uses selected encrypted authority and explicit database" <| fun () -> withDatabase(fun cs -> withCatalog cs (fun db config _ ->
+        let parsed=LineV4Options.parser.ParseCommandLine
+                        [|"--database";db;"--sql-connection-encrypted-file";config.SqlConnectionEncryptedFile
+                          "--sql-private-key-path";config.PrivateKeyPath|]
+        let selected=LineV4Options.encryptedConnectionString parsed config.SqlConnectionEncryptedFile config.PrivateKeyPath |> SqlConnectionStringBuilder
+        Expect.equal selected.InitialCatalog db "database is explicit, not an encrypted file's stale catalog"
+        Expect.isFalse selected.IntegratedSecurity "the selected encrypted login is retained"
+        Expect.isTrue (selected.UserID.StartsWith("FodexRouteFixture_",StringComparison.Ordinal)) "only the case-owned SQL authority is used"
+        Expect.isTrue (not(String.IsNullOrWhiteSpace selected.Password)) "the selected credential is present without logging it"))
+    testCase "installer mode initializes one real store authority idempotently without a native host" <| fun () -> withDatabase(fun cs -> withCatalog cs (fun db config _ ->
+        PulseTrade.Comm.Security.writeEncryptedTextFile 2048 config.GatewayPublicKeyPath config.SqlConnectionEncryptedFile cs None
+        let parsed=LineV4Options.parser.ParseCommandLine
+                        [|"--initialize-database";"--database";db;"--line-account";"test"
+                          "--sql-connection-encrypted-file";config.SqlConnectionEncryptedFile
+                          "--sql-private-key-path";config.PrivateKeyPath|]
+        let initialize()=
+            use result=JsonDocument.Parse(LineV4Host.initializeDatabase parsed |> wait)
+            Expect.equal (result.RootElement.GetProperty("schema").GetString()) "fodex.line.installed-store.v1" "structured initializer result"
+            result.RootElement.GetProperty("storageIdentity").GetString()
+        let first=initialize()
+        Expect.equal (initialize()) first "the producer owns one stable storage identity"
+        Expect.equal (scalar cs "SELECT COUNT(*) FROM dbo.LineFodexV3OrderedAuthority" |> Convert.ToInt32) 1 "no second authority"
+        Expect.equal (scalar cs "SELECT COUNT(*) FROM dbo.LineFodexV3OrderedAdmissions" |> Convert.ToInt32) 0 "no Admit/native work was created"))
     testCase "omitted route database retains the official production and special-test selection rules" <| fun () ->
         let parsed=LineV4Options.parser.ParseCommandLine [||]
         Expect.isNone (parsed.TryGetResult LineV4Options.Line_Route_Database) "no new default overrides deployed catalogs"

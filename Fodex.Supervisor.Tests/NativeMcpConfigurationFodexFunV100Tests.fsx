@@ -53,6 +53,18 @@ let tests=testList "Native cache MCP configuration V100" [
             Expect.isError (merge(url,original)) "do not overwrite another server with the same fixed name"
         let disabled=dictionary ["mcp_servers",box(dictionary ["fodex_cache",box(dictionary ["url",box url;"enabled",box false])])]
         Expect.equal ((child (child (merge(url,disabled) |> required) "mcp_servers") "fodex_cache")["enabled"]) (box true) "same endpoint can be enabled")
+    testCase "a second instance has its own stable alias without replacing the deployed cache" <| fun () -> withNode(fun node ->
+        let merge=evaluated<string*IDictionary<string,obj>,IDictionary<string,obj>> "1.0.0" node "NativeMcpConfiguration.Codex"
+        let secondary="http://127.0.0.1:28825/mcp"
+        let original=dictionary ["mcp_servers",box(dictionary ["fodex_cache",box(dictionary ["url",box url;"enabled",box true])])]
+        let updated=merge(secondary,original) |> required
+        let servers=child updated "mcp_servers"
+        Expect.equal ((child servers "fodex_cache")["url"]) (box url) "deployed cache configuration is preserved"
+        Expect.equal ((child servers "fodex_cache_28825")["url"]) (box secondary) "secondary alias targets only its own endpoint"
+        let plan=evaluated<string*string,AgyCacheRegistrationV100> "1.0.0" node "NativeMcpConfiguration.AgyPlan"
+        let existing="NAME TYPE STATUS COMMAND/URL\nfodex_cache http enabled "+url+"\n"
+        Expect.equal (plan(secondary,existing) |> required) Missing "a different instance is not a collision with the selected alias"
+        Expect.equal (plan(secondary,existing+"fodex_cache_28825 http enabled "+secondary) |> required) Enabled "the selected alias and endpoint agree")
     testCase "AGY listing gives deterministic add enable or no-op and refuses conflicts" <| fun () -> withNode(fun node ->
         let plan=evaluated<string*string,AgyCacheRegistrationV100> "1.0.0" node "NativeMcpConfiguration.AgyPlan"
         let header="NAME  TYPE  STATUS   COMMAND/URL\n"

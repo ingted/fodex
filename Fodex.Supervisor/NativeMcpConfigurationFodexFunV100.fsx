@@ -31,6 +31,16 @@ module NativeMcpConfigurationFodexFunV100 =
         if not(uri.IsAbsoluteUri) || not(List.contains uri.Scheme ["http";"https"]) || uri.AbsolutePath<>"/mcp" || uri.Query<>"" || uri.Fragment<>"" || uri.UserInfo<>"" then
             invalidArg "url" "Expected explicit HTTP cache /mcp endpoint without credentials/query"
         uri.AbsoluteUri
+    /// Keep the deployed default alias. Separate local endpoints receive stable aliases.
+    /// This is connection naming, not an inference of production/test environment.
+    let nameForEndpoint text =
+        let uri=Uri(endpoint text)
+        if uri.IsLoopback && uri.Port=18825 then name
+        elif uri.IsLoopback then sprintf "%s_%d" name uri.Port
+        else
+            let authority=uri.GetLeftPart(UriPartial.Authority).ToLowerInvariant()
+            let suffix=SHA256.HashData(Encoding.UTF8.GetBytes authority) |> Convert.ToHexString
+            sprintf "%s_%d_%s" name uri.Port (suffix.Substring(0,8).ToLowerInvariant())
     let clone (source:IDictionary<string,obj>)=
         let result=Dictionary<string,obj>(StringComparer.Ordinal)
         if not(isNull source) then for KeyValue(key,value) in source do result.Add(key,value)
@@ -45,6 +55,7 @@ module NativeMcpConfigurationFodexFunV100 =
     let codex (url,configuration:IDictionary<string,obj>)=
         try
             let url=endpoint url
+            let name=nameForEndpoint url
             let result=clone configuration
             let servers=match result.TryGetValue "mcp_servers" with true,value -> clone(objectMap value) | _ -> clone null
             let server=
@@ -68,6 +79,7 @@ module NativeMcpConfigurationFodexFunV100 =
     let agyPlan (url,text:string)=
         try
             let expected=endpoint url
+            let name=nameForEndpoint expected
             let lines=text.Split '\n' |> Array.map(fun line -> line.Trim()) |> Array.filter(String.IsNullOrWhiteSpace >> not)
             if lines.Length=0 || Regex.Split(lines[0],"\\s+")<>[|"NAME";"TYPE";"STATUS";"COMMAND/URL"|] then invalidOp "Unsupported AGY MCP listing format"
             let matches=ResizeArray<string array>()
@@ -104,6 +116,7 @@ module NativeMcpConfigurationFodexFunV100 =
     let ensureAgy ((node,ctx,executable,directory,url,ct):NativeAgyCacheInputV100)=task {
         try
             let url=endpoint url
+            let name=nameForEndpoint url
             let verify=FodexFunBinding.pin<string,Task<Result<unit,exn>>> node (Some "1.0.0") "SharedCache.CheckEndpoint"
             let! verified=FodexFunBinding.invokeAsync verify url
             required verified

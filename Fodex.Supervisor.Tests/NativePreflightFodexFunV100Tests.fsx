@@ -52,9 +52,10 @@ let tests=testList "Native preflight V100" [
         Expect.equal (prepare(input node "agy" "unknown" true CancellationToken.None) |> required |> wait |> errorMessage) "指定的模型錯誤，該 native 為 agy" "validate before MCP"
         FodexFunRegistry.register node "NativeModels.List" (System.Version(1,0,0)) stale
         Expect.equal (prepare(input node "agy" "known" true CancellationToken.None) |> required |> wait |> errorMessage) "模型清單暫時無法取得" "stale cannot approve generation")
-    testCase "first AGY generation must await successful MCP registration" <| fun () -> withNode(fun node ->
+    testCase "unavailable optional cache MCP does not reject an ordinary valid AGY turn" <| fun () -> withNode(fun node ->
         let prepare=setup node fresh
-        Expect.equal (prepare(input node "agy" "known" true CancellationToken.None) |> required |> wait |> errorMessage) "FixtureMcpRejected" "registration awaited instead of ignored")
+        let result=prepare(input node "agy" "known" true CancellationToken.None) |> required |> wait
+        Expect.isOk result "model validation succeeds even when the optional cache configuration is unavailable")
     testCase "already-cancelled turn never reaches preflight side effects" <| fun () -> withNode(fun node ->
         let prepare=setup node fresh
         use cancel=new CancellationTokenSource()

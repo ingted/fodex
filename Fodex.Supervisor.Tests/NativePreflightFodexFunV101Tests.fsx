@@ -40,12 +40,12 @@ let tests=testList "Native preflight V101" [
     testCase "Codex priority and ultra flow through the new validator without generating" <| fun () -> withNode(fun node ->
         let prepare=setup node fresh
         Expect.isOk (prepare(input node "codex" (settings "gpt-6.2-sol" "ultra" true) true CancellationToken.None) |> required |> wait) "no AGY MCP or native executable")
-    testCase "AGY strict pair is checked before first-turn MCP registration" <| fun () -> withNode(fun node ->
+    testCase "AGY strict pair is checked before optional first-turn MCP configuration" <| fun () -> withNode(fun node ->
         let prepare=setup node fresh
         let invalid=prepare(input node "agy" (settings "gemini-4-hydrogen-medium" "high" false) true CancellationToken.None) |> required |> wait |> errorMessage
         Expect.stringContains invalid "requires effort medium" "MCP sentinel was not reached"
-        let valid=prepare(input node "agy" (settings "gemini-4-hydrogen-medium" "medium" false) true CancellationToken.None) |> required |> wait |> errorMessage
-        Expect.equal valid "MCP_SENTINEL" "valid pair awaits first MCP configuration"
+        let valid=prepare(input node "agy" (settings "gemini-4-hydrogen-medium" "medium" false) true CancellationToken.None) |> required |> wait
+        Expect.isOk valid "a valid ordinary turn may continue when its optional cache configuration is unavailable"
         Expect.isOk (prepare(input node "agy" (settings "gemini-4-hydrogen-high" "high" false) false CancellationToken.None) |> required |> wait) "already configured; no generation")
     testCase "stale cannot approve settings and cancellation prevents late work" <| fun () -> withNode(fun node ->
         let prepare=setup node stale
